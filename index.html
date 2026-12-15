@@ -805,13 +805,9 @@
 
         <div id="payGate" class="pay-sheet">
           <p style="margin:0;font-family:'Jua',sans-serif;font-size:17px;">🔒 490원 전체 풀이 열기</p>
-          <p style="margin:4px 0 0;font-size:12px;color:var(--ink-soft);">커피 한 모금 가격으로 지금 바로 확인해 보세요</p>
-          <div class="pay-row">
-            <button type="button" class="pm-btn active">💛 카카오페이</button>
-            <button type="button" class="pm-btn">💙 토스페이</button>
-            <button type="button" class="pm-btn">💳 카드</button>
-          </div>
-          <button type="button" class="btn-cta" id="unlockPayBtn" style="margin-top:4px;">490원 결제하고 열기 (데모)</button>
+          <p style="margin:4px 0 10px;font-size:12px;color:var(--ink-soft);">카카오페이로 490원 송금 후 아래 완료 버튼을 눌러 주세요!</p>
+          <a id="kakaoPayLink" href="https://qr.kakaopay.com/Ej795j5ht" target="_blank" rel="noopener noreferrer" class="btn-cta" style="display:block;text-decoration:none;background:#FEE500;color:#191919;margin-top:4px;">💛 카카오페이 490원 송금하기</a>
+          <button type="button" class="btn-cta" id="unlockPayBtn" style="margin-top:8px;background:var(--ink);color:var(--bg);">✅ 송금 완료! 전체 풀이 열기</button>
         </div>
 
         <div id="paidContent" class="hidden"></div>
