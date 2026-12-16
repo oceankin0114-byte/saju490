@@ -1108,7 +1108,7 @@
     .planet-table th, .planet-table td { padding: 8px 6px; text-align: left; border-bottom: 1px solid var(--line-soft); }
     .planet-table thead th { font-size: 10px; font-weight: 800; color: var(--ink-soft); letter-spacing: 0.03em; }
     .planet-table tbody th { font-weight: 800; color: var(--ink); width: 62px; }
-    .planet-table .pl-sign { color: var(--literals, var(--ink)); font-weight: 700; }
+    .planet-table .pl-sign { color: var(--ink); font-weight: 700; }
     .planet-table .pl-deg { text-align: right; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
     .planet-table tbody tr:last-child th, .planet-table tbody tr:last-child td { border-bottom: none; color: var(--aqua-deep); }
     .wheel-wrap { margin-top: 10px; }
@@ -1751,16 +1751,6 @@
       <div id="outputArea" class="hidden">
         <div id="freeLine" class="res-block"></div>
         <div id="manseryeokBox" class="ms-wrap"></div>
-
-        <div id="payGate" class="pay-sheet">
-          <p style="margin:0;font-family:'Jua',sans-serif;font-size:17px;">🔒 490원 전체 풀이 열기</p>
-          <p style="margin:4px 0 10px;font-size:12px;color:var(--ink-soft);">카카오페이로 490원 송금 후 아래 완료 버튼을 눌러 주세요!</p>
-          <a id="kakaoPayLink" href="https://qr.kakaopay.com/Ej795j5ht" target="_blank" rel="noopener noreferrer" class="btn-cta" style="display:block;text-decoration:none;background:#FEE500;color:#191919;margin-top:4px;">💛 카카오페이 490원 송금하기</a>
-          <button type="button" class="btn-cta" id="unlockPayBtn" style="margin-top:8px;background:var(--ink);color:var(--bg);">✅ 송금 완료! 전체 풀이 열기</button>
-        </div>
-
-        <div id="paidContent" class="hidden"></div>
-      </div>
 
         <div id="payGate" class="pay-sheet">
           <p style="margin:0;font-family:'Jua',sans-serif;font-size:17px;">🔒 490원 전체 풀이 열기</p>
@@ -3060,20 +3050,26 @@
     h += '<div class="donut-box">' + renderDonut(ssItems, ssTop.name) + '<div class="dl">십성</div></div>';
     h += '</div>';
 
-    function tagOf(p) { return p >= 30 ? "발달" : (p >= 14 ? "적정" : "부족"); }
+    var orderE = items.slice().sort(function (a, b) { return b.pct - a.pct; });
+    var orderS = ssItems.slice().sort(function (a, b) { return b.pct - a.pct; });
+    function tagOf(it, arr) {
+      if (it === arr[0]) return "발달";
+      if (it === arr[arr.length - 1]) return "부족";
+      return "적정";
+    }
 
     h += '<div class="ratio-grid">';
     items.forEach(function (it) {
       h += '<div class="ratio-card' + (it.pct < 0.5 ? " zero" : "") + '" style="background:' + it.color + '">' +
         '<span>' + it.name + ELH[ELI[it.name]] + '</span>' +
         '<span>' + it.pct.toFixed(1) + '%</span>' +
-        '<span class="rt">' + tagOf(it.pct) + '</span></div>';
+        '<span class="rt">' + tagOf(it, items.indexOf(it) >= 0 ? orderE : orderS) + '</span></div>';
     });
     ssItems.forEach(function (it) {
       h += '<div class="ratio-card' + (it.pct < 0.5 ? " zero" : "") + '" style="background:' + it.color + '">' +
         '<span style="color:#fff">' + it.name + '</span>' +
         '<span style="color:#fff">' + it.pct.toFixed(1) + '%</span>' +
-        '<span class="rt">' + tagOf(it.pct) + '</span></div>';
+        '<span class="rt">' + tagOf(it, items.indexOf(it) >= 0 ? orderE : orderS) + '</span></div>';
     });
     h += '</div>';
     return h;
@@ -3102,7 +3098,7 @@
       var yr = ch.y + d.startAge + k;
       var s = mod(yr - 4, 10), b = mod(yr - 4, 12);
       var on = (yr === curYear);
-      h += '<div class="du-card' + (on ? " on" : "") + '">';
+      h += '<div class="du-card static' + (on ? " on" : "") + '">';
       h += '<div class="du-age">' + yr + '</div>';
       h += '<div class="du-ss">' + tenGod(ch.dS, s) + '</div>';
       h += '<div class="du-mini elbg-' + ELCN[SEL[s]] + '"><div class="hj">' + SH[s] + '</div><div class="el">' + (SYANG[s] ? "+" : "-") + SEL[s] + '</div></div>';
@@ -4645,7 +4641,7 @@
     var jojasi = $("uJojasi") ? $("uJojasi").checked : false;
     var hasTime = hv >= 0;
     var raw = hasTime ? mod(hv * 60 + mv, 1440) : null;
-    var eff = hasTime ? mod(raw - (trueSolar ? offset : 0), 1440) : null;
+    var eff = hasTime ? mod(raw + (trueSolar ? offset : 0), 1440) : null;
     var rawIdx = hasTime ? Math.floor(mod(raw + 30, 1440) / 120) : -1;
     var adjIdx = hasTime ? Math.floor(mod(eff + 30, 1440) / 120) : -1;
     var dayShift = (jojasi && hasTime && hv >= 23) ? 1 : 0;
