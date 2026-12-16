@@ -4111,18 +4111,19 @@
     var main = mainStars.length ? STARS[mainStars[0]] : null;
 
     /* 명반 배치 (4×4) */
-    var LAYOUT = [4, 5, 6, 7, 3, -1, -1, 8, 2, -1, -1, 9, 1, 0, 11, 10];
+    var GRID = { 5: [1, 1], 6: [1, 2], 7: [1, 3], 8: [1, 4], 4: [2, 1], 9: [2, 4], 3: [3, 1], 10: [3, 4], 2: [4, 1], 1: [4, 2], 0: [4, 3], 11: [4, 4] };
+    var ORDER = [5, 6, 7, 8, 4, 9, 3, 10, 2, 1, 0, 11];
     var cellHtml = "";
-    LAYOUT.forEach(function (b) {
-      if (b === -1) return;
+    ORDER.forEach(function (b) {
+      var g = GRID[b];
       var gungName = GUNG[((myeong - b) % 12 + 12) % 12];
       var stars = (pos[b] || []).slice();
       var isMyeong = (b === myeong);
       var isSin = (b === sin);
-      cellHtml += '<div class="zw-cell' + (isMyeong ? " myeong" : "") + '" data-b="' + b + '">' +
+      cellHtml += '<div class="zw-cell' + (isMyeong ? " myeong" : "") + '" style="grid-row:' + g[0] + ';grid-column:' + g[1] + '">' +
         '<span class="zw-gung">' + gungName + (isSin ? '<i class="zw-sin">身</i>' : '') + '</span>' +
         '<span class="zw-branch">' + M.BH[b] + '</span>' +
-        '<span class="zw-stars">' + (stars.length ? stars.map(function (s) { return s; }).join(" · ") : "－") + '</span>' +
+        '<span class="zw-stars">' + (stars.length ? stars.join(" · ") : "－") + '</span>' +
         '</div>';
     });
 
