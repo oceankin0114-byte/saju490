@@ -745,7 +745,15 @@
       color: var(--aqua-ink);
       line-height: 1.1;
     }
-    .pc .pc-zi { display: block; line-height: 0; margin: 0 auto 1px; opacity: 0.95; }
+    .pc .pc-zi {
+      display: grid;
+      place-items: center;
+      width: 21px; height: 21px;
+      margin: 0 auto 2px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      line-height: 0;
+    }
     .pc .hj {
       font-family: "Hahmlet", "Apple SD Gothic Neo", serif;
       font-size: 23px;
@@ -994,7 +1002,14 @@
       justify-content: center;
       gap: 1px;
     }
-    .du-mini .du-zi { line-height: 0; opacity: 0.95; }
+    .du-mini .du-zi {
+      display: grid;
+      place-items: center;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      line-height: 0;
+    }
     .du-mini .hj { font-family: "Hahmlet", serif; font-size: 17px; font-weight: 800; letter-spacing: 0; }
     .du-mini .el { font-size: 8.5px; font-weight: 800; opacity: 0.72; letter-spacing: 0; }
     .du-sub { font-size: 9px; font-weight: 700; color: var(--ink-soft); line-height: 1.4; letter-spacing: 0; }
