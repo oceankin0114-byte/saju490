@@ -12,7 +12,7 @@
       /* 브랜드 */
       --aqua: #85CED1;           /* PANTONE 14-4812 Aqua Splash */
       --aqua-2: #A9DFE1;
-      --aqua-deep: #2B8E93;
+      --aqua-deep: #1F7378;
       --aqua-ink: #0F292B;
 
       /* 배경 · 표면 */
@@ -67,7 +67,6 @@
         --bg: #0D1A1B;
         --bg-2: #10201F;
         --grid-line: rgba(133, 206, 209, 0.07);
-        --surface: #13262 7;
         --surface: #142728;
         --surface-soft: #1A3031;
         --surface-tint: #1B3536;
@@ -91,11 +90,11 @@
         --card-peach: #2E271F;
         --card-gray: #1D2A2B;
 
-        --el-wood: #5E8F76;
-        --el-fire: #A96B63;
-        --el-earth: #A88652;
-        --el-metal: #7C7B76;
-        --el-water: #6B6880;
+        --el-wood: #2A6249;
+        --el-fire: #8A4A44;
+        --el-earth: #7A5E2E;
+        --el-metal: #54544F;
+        --el-water: #4A4768;
 
         --shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
         --shadow-soft: 0 6px 18px rgba(0, 0, 0, 0.35);
@@ -371,7 +370,7 @@
       white-space: nowrap;
       letter-spacing: 0;
     }
-    .coin-pill s { opacity: 0.45; }
+    .coin-pill s { opacity: 0.6; }
     .m-desc {
       margin: 4px 0 0;
       font-size: 11px;
@@ -605,7 +604,6 @@
       font-weight: 700;
       letter-spacing: 0.03em;
       color: var(--ink-soft);
-      opacity: 0.75;
     }
 
     /* =========================================================
@@ -634,7 +632,7 @@
       font-family: "JetBrains Mono", ui-monospace, monospace;
       font-size: 10px;
       font-weight: 800;
-      color: var(--aqua);
+      color: var(--aqua-deep);
       letter-spacing: 0.02em;
       line-height: 1;
     }
@@ -650,7 +648,6 @@
       font-size: 10px;
       font-weight: 700;
       color: var(--ink-soft);
-      opacity: 0.85;
       text-align: right;
       letter-spacing: 0;
     }
@@ -1453,6 +1450,95 @@
     .check-row label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; letter-spacing: -0.01em; }
     .check-row input { width: 15px; height: 15px; accent-color: #2B8E93; }
     .region-hint { font-size: 9.5px; color: var(--ink-soft); font-weight: 700; margin-top: 4px; letter-spacing: 0; }
+    /* ---------- 12지신 띠별 오늘 운세 ---------- */
+    .ddi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .ddi-chip {
+      display: flex; flex-direction: column; align-items: center; gap: 1px;
+      padding: 7px 2px 6px;
+      border-radius: 14px;
+      border: 1px solid var(--line-soft);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .ddi-chip:active { transform: scale(.955); }
+    .ddi-chip .cv { line-height: 0; }
+    .ddi-chip b { font-size: 10.5px; font-weight: 800; color: var(--ink); letter-spacing: 0; }
+    .ddi-chip i { font-style: normal; font-size: 8.5px; font-weight: 800; color: var(--ink-soft); letter-spacing: 0; }
+    .ddi-chip.on { background: var(--surface-tint); border-color: var(--aqua); box-shadow: 0 6px 14px rgba(43, 142, 147, 0.16); }
+    .ddi-chip.on b { color: var(--aqua-deep); }
+    .ddi-detail {
+      margin-top: 11px;
+      padding: 13px;
+      border-radius: 16px;
+      background: linear-gradient(150deg, var(--surface-tint), var(--surface) 78%);
+      border: 1px solid var(--line-soft);
+    }
+    .ddi-top { display: flex; align-items: center; gap: 10px; }
+    .ddi-top .cv { flex: 0 0 auto; line-height: 0; }
+    .ddi-who { min-width: 0; flex: 1 1 auto; }
+    .ddi-who b { display: block; font-family: "Jua", sans-serif; font-size: 14.5px; color: var(--ink); letter-spacing: -.01em; }
+    .ddi-who span { display: block; font-size: 10px; font-weight: 700; color: var(--ink-soft); }
+    .ddi-score { flex: 0 0 auto; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 15px; font-weight: 800; color: var(--aqua-deep); }
+    .ddi-say { margin: 10px 0 0; font-size: 12.5px; line-height: 1.62; color: var(--ink); letter-spacing: -.01em; }
+    .ddi-luck { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+    .ddi-luck > div { background: rgba(255, 255, 255, 0.62); border-radius: 11px; padding: 7px 5px; text-align: center; }
+    .ddi-luck span { display: block; font-size: 9px; font-weight: 800; color: var(--aqua-deep); letter-spacing: 0; }
+    .ddi-luck b { display: block; font-size: 11.5px; color: var(--ink); margin-top: 2px; letter-spacing: 0; }
+    .ddi-line { margin: 9px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--ink-soft); }
+    .ddi-line b { color: var(--ink); font-weight: 800; }
+
+    /* =========================================================
+       나이트 모드 보정 — 밝은 고정색 위/아래 글씨가 사라지지 않도록
+       ========================================================= */
+    @media (prefers-color-scheme: dark) {
+      /* 반투명 흰색을 얹던 카드 → 어두운 표면 */
+      .ident-block { background: rgba(255, 255, 255, 0.06); }
+      .corr-row { background: rgba(255, 255, 255, 0.05); }
+      .winter-box { background: rgba(255, 255, 255, 0.05); }
+      .ddi-luck > div { background: rgba(255, 255, 255, 0.06); }
+      .coin-pill { background: var(--surface-soft); color: var(--ink); }
+      .ratio-card .rt { background: rgba(0, 0, 0, 0.10); }
+
+      /* 밝은 고정 배경 → 어두운 표면 */
+      .winter { background: linear-gradient(165deg, var(--surface-soft), var(--surface) 55%); }
+      .ny-sum { background: linear-gradient(168deg, var(--surface-soft) 0%, var(--surface-tint) 100%); }
+      .ny-core li { background: var(--surface-soft); }
+      .ny-step.on { background: linear-gradient(150deg, var(--surface-tint), var(--surface) 82%); border-color: rgba(133, 206, 209, 0.38); }
+
+      /* 경고 상자 · 금기 태그 */
+      .ny-avoid li { background: rgba(224, 140, 128, 0.14); border-color: rgba(224, 140, 128, 0.42); }
+      .ny-avoid li b { color: #F3B3A8; }
+      .mr-tag.bad { background: rgba(224, 140, 128, 0.20); color: #F3B3A8; }
+
+      /* 밝은 배경 위 흰 글씨 → 어두운 글씨 */
+      .btn-cta { color: var(--aqua-ink); }
+      .tag-new { background: var(--aqua); color: var(--aqua-ink); }
+      .badge i { color: var(--aqua-ink); }
+
+      /* 오행 파스텔 위 글씨 (기둥 · 용신 · 대운) */
+      .pc, .yong-card, .du-mini { color: #F4FBFA; }
+      .pc .el, .du-mini .el { opacity: 0.85; }
+
+      /* 비율 칩 글씨색은 파스텔 밝기에 맞춰 스크립트가 정한다 (inkOn) */
+
+      /* 오행 이름 색 */
+      .el-wood { color: #9ADFBD; }
+      .el-fire { color: #F3B0A6; }
+      .el-earth { color: #EBC57E; }
+      .el-metal { color: #C9D1D1; }
+      .el-water { color: #BBB6E0; }
+
+      /* 오행 분포 막대 — 파스텔을 어둡게 눌러 글씨가 읽히게 */
+      .ofill { opacity: 0.42; }
+    }
+
   </style>
 </head>
 <body>
@@ -1814,6 +1900,14 @@
       <!-- 결과 출력 -->
       <div id="outputArea" class="hidden">
         <div id="freeLine" class="res-block"></div>
+        <div id="ddiBox" class="ms-card hidden">
+          <div class="ms-head">
+            <h3 class="ms-title">12지신 띠별 오늘의 운세</h3>
+            <span class="ms-sub">띠를 눌러 확인</span>
+          </div>
+          <div class="ddi-grid" id="ddiGrid"></div>
+          <div class="ddi-detail" id="ddiDetail"></div>
+        </div>
         <div id="manseryeokBox" class="ms-wrap"></div>
 
         <div id="payGate" class="pay-sheet">
@@ -2070,194 +2164,279 @@
 (function () {
   "use strict";
 
-  var INK = "#162A2C";
-  var BL = "#F7AFA8";
-  var WT = "#FFFFFF";
+  /* ===================================================================
+     12지신 SD 캐릭터 — 1.6~1.9등신 전신 인형 (인라인 SVG 전용)
+     · 큰 머리 + 작은 A자 몸통 + 짧고 둥근 팔다리(손가락 없음)
+     · 이목구비는 얼굴 하단 35~40%에 모아 이마를 넓게
+     · 큰 눈 + 흰 하이라이트 2개 + 볼터치
+     · 동물마다 다른 컬러 트레이스 선화 + 1단 그림자 + 스티커 흰 테두리
+     =================================================================== */
 
   var NAMES = ["쥐", "소", "호랑이", "토끼", "용", "뱀", "말", "양", "원숭이", "닭", "개", "돼지"];
   var HAN = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
 
-  function eyes(lx, rx, y) {
-    function one(x) {
-      return '<ellipse cx="' + x + '" cy="' + y + '" rx="3.2" ry="3.9" fill="' + INK + '"/>' +
-        '<circle cx="' + (x + 1.1) + '" cy="' + (y - 1.4) + '" r="1.25" fill="' + WT + '"/>' +
-        '<circle cx="' + (x - 1) + '" cy="' + (y + 1.3) + '" r="0.62" fill="' + WT + '" opacity="0.85"/>';
-    }
-    return one(lx) + one(rx);
+  var EYE = "#2E2637";
+  var RIM = 2.5;          /* 스티커 흰 테두리 두께 */
+  var uidSeq = 0;
+
+  /* 동물별 팔레트: base 몸색 · shade 1단 그림자 · line 컬러 트레이스 · acc 포인트 */
+  var PAL = [
+    { base: "#E3DEEC", shade: "#C6BFDC", line: "#6E6486", acc: "#F7C6CC" }, /* 쥐 */
+    { base: "#FBF1DD", shade: "#E9D9BC", line: "#A98457", acc: "#FBE0E4" }, /* 소 */
+    { base: "#F2BE92", shade: "#DDA06D", line: "#A56C3D", acc: "#FFFCF6" }, /* 호랑이 */
+    { base: "#FFFDF9", shade: "#E9E0D2", line: "#9C8E81", acc: "#F9C9CF" }, /* 토끼 */
+    { base: "#B7E6D4", shade: "#8FCBB4", line: "#4A8B76", acc: "#E6F7F0" }, /* 용 */
+    { base: "#C8ECD3", shade: "#A2D4B5", line: "#578C6E", acc: "#C4585B" }, /* 뱀 */
+    { base: "#F2D9B6", shade: "#DCBC93", line: "#A27A4B", acc: "#B98C5C" }, /* 말 */
+    { base: "#FFFDF8", shade: "#EADFCD", line: "#9E866E", acc: "#F0DCC4" }, /* 양 */
+    { base: "#CFA075", shade: "#B7865A", line: "#7B5335", acc: "#F6E2C9" }, /* 원숭이 */
+    { base: "#FBEFC9", shade: "#EBDAA6", line: "#AF9552", acc: "#DE6E60" }, /* 닭 */
+    { base: "#EDD5B0", shade: "#D8BB92", line: "#9D7B54", acc: "#FFFCF4" }, /* 개 */
+    { base: "#F9D2D8", shade: "#EDB7C1", line: "#B07484", acc: "#F5B3BF" }  /* 돼지 */
+  ];
+
+  /* ---------- 공통 부품 ---------- */
+
+  /* 눈: 큰 눈동자 + 큰 흰 하이라이트 + 작은 반짝이 */
+  function eye(x, y) {
+    return '<ellipse cx="' + x + '" cy="' + y + '" rx="3.15" ry="3.95" fill="' + EYE + '"/>' +
+      '<circle cx="' + (x + 1.0) + '" cy="' + (y - 1.5) + '" r="1.5" fill="#FFFFFF"/>' +
+      '<circle cx="' + (x - 1.2) + '" cy="' + (y + 1.2) + '" r="0.66" fill="#FFFFFF" opacity=".92"/>' +
+      '<circle cx="' + (x + 1.4) + '" cy="' + (y + 1.1) + '" r="0.42" fill="#FFFFFF" opacity=".7"/>';
   }
-  function blush(y) {
-    return '<ellipse cx="18.6" cy="' + y + '" rx="3.5" ry="2.3" fill="' + BL + '" opacity="0.72"/>' +
-      '<ellipse cx="45.4" cy="' + y + '" rx="3.5" ry="2.3" fill="' + BL + '" opacity="0.72"/>';
+  function eyes(dx, y) {
+    var d = dx || 5.9;
+    return eye(32 - d, y) + eye(32 + d, y);
   }
-  function mouth(y, w) {
-    var hw = w || 2.3;
-    return '<path d="M' + (32 - hw) + ' ' + y + 'q' + hw + ' 2.2 ' + (hw * 2) + ' 0" stroke="' + INK +
-      '" stroke-width="1.5" fill="none" stroke-linecap="round"/>';
+  function blush(y, rx) {
+    var r = rx || 3.2, yy = y || 34.6;
+    return '<ellipse cx="' + (32 - 11.4) + '" cy="' + yy + '" rx="' + r + '" ry="2.05" fill="#F79FA6" opacity=".6"/>' +
+      '<ellipse cx="' + (32 + 11.4) + '" cy="' + yy + '" rx="' + r + '" ry="2.05" fill="#F79FA6" opacity=".6"/>';
   }
-  function gloss(cx, cy, r) {
-    return '<path d="M' + (cx - r * 0.62) + ' ' + (cy - r * 0.55) + 'a' + r + ' ' + r + ' 0 0 1 ' + (r * 0.9) + ' -' + (r * 0.28) +
-      '" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.55"/>';
+  function mouth(y, w, color) {
+    var hw = w || 1.9;
+    return '<path d="M' + (32 - hw) + ' ' + (y || 36.4) + 'q' + hw + ' 2.1 ' + (hw * 2) +
+      ' 0" stroke="' + (color || EYE) + '" stroke-width="1.4" fill="none" stroke-linecap="round"/>';
   }
 
+  /* 몸통 실루엣(흰 테두리용) — 발 · 몸통 · 짧은 팔 */
+  function bodySil() {
+    var w = 6.4;
+    return '<ellipse cx="27.2" cy="54.6" rx="3.7" ry="2.7" stroke-width="' + w + '"/>' +
+      '<ellipse cx="36.8" cy="54.6" rx="3.7" ry="2.7" stroke-width="' + w + '"/>' +
+      '<path d="M27.8 41.6 23.3 48.4" stroke-width="' + (5.4 + RIM * 2).toFixed(1) + '"/>' +
+      '<path d="M36.2 41.6 40.7 48.4" stroke-width="' + (5.4 + RIM * 2).toFixed(1) + '"/>' +
+      '<path d="M27.4 39.6h9.2l4.5 11.6c.5 1.5-.5 2.5-2 2.5H24.9c-1.5 0-2.5-1-2-2.5z" stroke-width="' + w + '"/>';
+  }
+
+  /* 몸통 본체 — 발 · 짧은 팔(손가락 없음) · A자 몸통 + 밑단 그림자 */
+  function bodyArt(P) {
+    return '<g stroke-linejoin="round" stroke-linecap="round">' +
+      '<ellipse cx="27.2" cy="54.6" rx="3.7" ry="2.7" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.5"/>' +
+      '<ellipse cx="36.8" cy="54.6" rx="3.7" ry="2.7" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.5"/>' +
+      '<path d="M27.8 41.6 23.3 48.4" stroke="' + P.line + '" stroke-width="5.4" fill="none"/>' +
+      '<path d="M36.2 41.6 40.7 48.4" stroke="' + P.line + '" stroke-width="5.4" fill="none"/>' +
+      '<path d="M27.8 41.6 23.3 48.4" stroke="' + P.base + '" stroke-width="3.9" fill="none"/>' +
+      '<path d="M36.2 41.6 40.7 48.4" stroke="' + P.base + '" stroke-width="3.9" fill="none"/>' +
+      '<path d="M27.4 39.6h9.2l4.5 11.6c.5 1.5-.5 2.5-2 2.5H24.9c-1.5 0-2.5-1-2-2.5z" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.6"/>' +
+      '<path d="M23.2 50.2c5.9 2.5 11.9 2.5 17.8 0l1 2.7c-6.6 2.6-13.2 2.6-19.8 0z" fill="' + P.shade + '" opacity=".9"/>' +
+      '</g>';
+  }
+
+  /* 머리 본체 — 큰 동그란 얼굴 + 아래쪽 1단 그림자 + 윗광 */
+  function headArt(P) {
+    var uid = "zh" + (++uidSeq);
+    return '<circle cx="32" cy="25" r="14.5" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.7"/>' +
+      '<clipPath id="' + uid + '"><circle cx="32" cy="25" r="14.5"/></clipPath>' +
+      '<g clip-path="url(#' + uid + ')">' +
+      '<ellipse cx="32" cy="44.5" rx="16" ry="9.5" fill="' + P.shade + '" opacity=".95"/>' +
+      '</g>' +
+      '<path d="M21.8 16.4c2.4-4.3 6.6-6.8 11.2-7.1" stroke="#FFFFFF" stroke-width="2.4" opacity=".5" fill="none" stroke-linecap="round"/>';
+  }
+
+  function headSil() {
+    return '<circle cx="32" cy="25" r="14.5" stroke-width="6.4"/>';
+  }
+
+  /* ---------- 동물별 ---------- */
+  /* each: { sil: 추가 실루엣, pre: 머리 뒤 요소, art: 얼굴/장식 } */
+
   var ART = [
-    /* 0 子 쥐 */
-    function () {
-      return '<path d="M47 46c9 1.5 10 9.5 3.4 12.4" fill="none" stroke="#C6C2D4" stroke-width="3" stroke-linecap="round"/>' +
-        '<circle cx="18.5" cy="16" r="8.4" fill="#D7D3E3" stroke="' + INK + '" stroke-width="2"/>' +
-        '<circle cx="45.5" cy="16" r="8.4" fill="#D7D3E3" stroke="' + INK + '" stroke-width="2"/>' +
-        '<circle cx="18.5" cy="16" r="4.2" fill="#F7C6CC"/>' +
-        '<circle cx="45.5" cy="16" r="4.2" fill="#F7C6CC"/>' +
-        '<circle cx="32" cy="35" r="17.6" fill="#DEDBEA" stroke="' + INK + '" stroke-width="2"/>' +
-        gloss(32, 35, 17.6) +
-        '<ellipse cx="32" cy="42" rx="8.4" ry="5.6" fill="#FDFBFF"/>' +
-        '<circle cx="32" cy="38.6" r="2.2" fill="#C4585B"/>' +
-        '<path d="M22 39.5h-8M23 43l-6.6 3M42 39.5h8M41 43l6.6 3" stroke="' + INK + '" stroke-width="1.1" opacity=".45" fill="none" stroke-linecap="round"/>' +
-        eyes(25.4, 38.6, 33) + blush(41) + mouth(45.5, 2.2);
+    /* 0 子 쥐 — 동그란 귀 + 수염 + 꼬리 */
+    function (P) {
+      return {
+        sil: '<circle cx="20.6" cy="12.4" r="6.6" stroke-width="6.4"/><circle cx="43.4" cy="12.4" r="6.6" stroke-width="6.4"/>',
+        pre: '<circle cx="20.6" cy="12.4" r="6.6" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.6"/>' +
+          '<circle cx="43.4" cy="12.4" r="6.6" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.6"/>' +
+          '<circle cx="20.6" cy="12.4" r="3.3" fill="' + P.acc + '"/>' +
+          '<circle cx="43.4" cy="12.4" r="3.3" fill="' + P.acc + '"/>' +
+          '<path d="M42.6 50.6c6.4 1.6 7 8.4 1.6 9.4" fill="none" stroke="' + P.line + '" stroke-width="2.6" stroke-linecap="round"/>',
+        art: '<ellipse cx="32" cy="34.2" rx="7.6" ry="5" fill="' + P.acc + '" opacity=".75"/>' +
+          '<circle cx="32" cy="31.6" r="2" fill="#C4585B"/>' +
+          '<path d="M22.4 32.4h-7M23.2 35.8l-6 2.6M41.6 32.4h7M40.8 35.8l6 2.6" stroke="' + P.line + '" stroke-width="1" opacity=".55" fill="none" stroke-linecap="round"/>',
+        face: eyes() + blush(34.6) + mouth(38.4, 2)
+      };
     },
-    /* 1 丑 소 */
-    function () {
-      return '<path d="M19 21c-4-3.6-6-7.6-4.4-10.4 2 1.6 4.2 1.8 6.2 1.4" fill="#F6E7C6" stroke="' + INK + '" stroke-width="2" stroke-linecap="round"/>' +
-        '<path d="M45 21c4-3.6 6-7.6 4.4-10.4-2 1.6-4.2 1.8-6.2 1.4" fill="#F6E7C6" stroke="' + INK + '" stroke-width="2" stroke-linecap="round"/>' +
-        '<ellipse cx="13.6" cy="31" rx="6.6" ry="4" fill="#F6E7C6" stroke="' + INK + '" stroke-width="2" transform="rotate(-16 13.6 31)"/>' +
-        '<ellipse cx="50.4" cy="31" rx="6.6" ry="4" fill="#F6E7C6" stroke="' + INK + '" stroke-width="2" transform="rotate(16 50.4 31)"/>' +
-        '<circle cx="32" cy="35" r="17.6" fill="#FBF1DD" stroke="' + INK + '" stroke-width="2"/>' +
-        gloss(32, 35, 17.6) +
-        '<path d="M26 17.5c2-2.6 10-2.6 12 0" stroke="' + INK + '" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".45"/>' +
-        '<ellipse cx="32" cy="42" rx="10.6" ry="6.8" fill="#FBE0E4"/>' +
-        '<ellipse cx="28.4" cy="42" rx="1.5" ry="1.1" fill="' + INK + '" opacity=".55"/>' +
-        '<ellipse cx="35.6" cy="42" rx="1.5" ry="1.1" fill="' + INK + '" opacity=".55"/>' +
-        eyes(25, 39, 32) + blush(39.5) + mouth(46.6, 2);
+    /* 1 丑 소 — 짧은 뿔 + 큰 주둥이 */
+    function (P) {
+      return {
+        sil: '<path d="M21.8 13.6C18.6 10.4 17 6.6 18.6 4.4" stroke-width="7.4" fill="none"/>' +
+          '<path d="M42.2 13.6C45.4 10.4 47 6.6 45.4 4.4" stroke-width="7.4" fill="none"/>',
+        pre: '<ellipse cx="19.4" cy="20.4" rx="5.2" ry="3.6" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.5" transform="rotate(-16 19.4 20.4)"/>' +
+          '<ellipse cx="44.6" cy="20.4" rx="5.2" ry="3.6" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.5" transform="rotate(16 44.6 20.4)"/>' +
+          '<path d="M21.8 13.6C18.6 10.4 17 6.6 18.6 4.4" fill="none" stroke="' + P.line + '" stroke-width="3.4" stroke-linecap="round"/>' +
+          '<path d="M42.2 13.6C45.4 10.4 47 6.6 45.4 4.4" fill="none" stroke="' + P.line + '" stroke-width="3.4" stroke-linecap="round"/>',
+        art: '<ellipse cx="32" cy="34.6" rx="9.2" ry="5.6" fill="' + P.acc + '"/>' +
+          '<ellipse cx="28.8" cy="34.4" rx="1.5" ry="1.1" fill="' + P.line + '" opacity=".7"/>' +
+          '<ellipse cx="35.2" cy="34.4" rx="1.5" ry="1.1" fill="' + P.line + '" opacity=".7"/>',
+        face: eyes(6.2, 31.4) + blush(35.4) + mouth(38.6, 2.1)
+      };
     },
-    /* 2 寅 호랑이 */
-    function () {
-      return '<circle cx="18.6" cy="16.6" r="6.8" fill="#EFB183" stroke="' + INK + '" stroke-width="2"/>' +
-        '<circle cx="45.4" cy="16.6" r="6.8" fill="#EFB183" stroke="' + INK + '" stroke-width="2"/>' +
-        '<circle cx="18.6" cy="16.6" r="3.2" fill="#F7C6CC"/>' +
-        '<circle cx="45.4" cy="16.6" r="3.2" fill="#F7C6CC"/>' +
-        '<circle cx="32" cy="35" r="17.6" fill="#F0B98D" stroke="' + INK + '" stroke-width="2"/>' +
-        gloss(32, 35, 17.6) +
-        '<path d="M29 20.5v4.4M32 19.6v4.8M35 20.5v4.4" stroke="' + INK + '" stroke-width="2.1" stroke-linecap="round" opacity=".8"/>' +
-        '<path d="M16.4 31.5l4.4 1.6M16.6 36l4.6 1M47.6 31.5l-4.4 1.6M47.4 36l-4.6 1" stroke="' + INK + '" stroke-width="1.9" stroke-linecap="round" opacity=".7"/>' +
-        '<ellipse cx="32" cy="42.6" rx="9.6" ry="6" fill="#FFFCF6"/>' +
-        '<path d="M29.6 38.4c.9-1 3.9-1 4.8 0" stroke="' + INK + '" stroke-width="1.5" fill="none" stroke-linecap="round"/>' +
-        '<path d="M27.4 46.4l1.6 2.6 1.6-2.6M32.8 46.4l1.6 2.6 1.6-2.6" fill="#FFFFFF" stroke="' + INK + '" stroke-width="1.1" stroke-linejoin="round"/>' +
-        eyes(24.6, 39.4, 32.6) + blush(40.5);
+    /* 2 寅 호랑이 — 둥근 귀 + 줄무늬 */
+    function (P) {
+      return {
+        sil: '<circle cx="19.8" cy="13.2" r="6.2" stroke-width="6.4"/><circle cx="44.2" cy="13.2" r="6.2" stroke-width="6.4"/>',
+        pre: '<circle cx="19.8" cy="13.2" r="6.2" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.6"/>' +
+          '<circle cx="44.2" cy="13.2" r="6.2" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.6"/>' +
+          '<circle cx="19.8" cy="13.2" r="3" fill="' + P.acc + '"/>' +
+          '<circle cx="44.2" cy="13.2" r="3" fill="' + P.acc + '"/>',
+        art: '<path d="M29 12.6v4M32 11.6v5M35 12.6v4" stroke="' + P.line + '" stroke-width="1.9" stroke-linecap="round" opacity=".75"/>' +
+          '<path d="M18.4 24.6l4 1.4M18.6 28.4l4.2.8M45.6 24.6l-4 1.4M45.4 28.4l-4.2.8" stroke="' + P.line + '" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>' +
+          '<ellipse cx="32" cy="34.4" rx="8" ry="5" fill="' + P.acc + '" opacity=".9"/>' +
+          '<path d="M29.4 31.6c.9-.9 4.3-.9 5.2 0" stroke="' + P.line + '" stroke-width="1.3" fill="none" stroke-linecap="round"/>',
+        face: eyes(6, 31.8) + blush(35) + mouth(38.4, 2)
+      };
     },
-    /* 3 卯 토끼 */
-    function () {
-      return '<ellipse cx="23.6" cy="11.6" rx="5.2" ry="12" fill="#FFFDF8" stroke="' + INK + '" stroke-width="2" transform="rotate(-9 23.6 11.6)"/>' +
-        '<ellipse cx="40.4" cy="11.6" rx="5.2" ry="12" fill="#FFFDF8" stroke="' + INK + '" stroke-width="2" transform="rotate(9 40.4 11.6)"/>' +
-        '<ellipse cx="23.6" cy="12" rx="2.5" ry="7.6" fill="#F9C9CF" transform="rotate(-9 23.6 12)"/>' +
-        '<ellipse cx="40.4" cy="12" rx="2.5" ry="7.6" fill="#F9C9CF" transform="rotate(9 40.4 12)"/>' +
-        '<circle cx="32" cy="36" r="17.6" fill="#FFFDF8" stroke="' + INK + '" stroke-width="2"/>' +
-        gloss(32, 36, 17.6) +
-        '<ellipse cx="32" cy="40.4" rx="2.1" ry="1.7" fill="#F296A0"/>' +
-        '<path d="M32 42.2v2.2" stroke="' + INK + '" stroke-width="1.3" stroke-linecap="round"/>' +
-        '<rect x="29.6" y="44.6" width="4.8" height="4" rx="1.4" fill="#FFFFFF" stroke="' + INK + '" stroke-width="1.2"/>' +
-        '<path d="M32 44.6v4" stroke="' + INK + '" stroke-width="1" opacity=".6"/>' +
-        eyes(25.2, 38.8, 34) + blush(41);
+    /* 3 卯 토끼 — 긴 귀 + 앞니 */
+    function (P) {
+      return {
+        sil: '<ellipse cx="24.6" cy="8.6" rx="4.6" ry="9.4" transform="rotate(-9 24.6 8.6)" stroke-width="6.4"/>' +
+          '<ellipse cx="39.4" cy="8.6" rx="4.6" ry="9.4" transform="rotate(9 39.4 8.6)" stroke-width="6.4"/>',
+        pre: '<ellipse cx="24.6" cy="8.8" rx="4.6" ry="9.4" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.6" transform="rotate(-9 24.6 8.8)"/>' +
+          '<ellipse cx="39.4" cy="8.8" rx="4.6" ry="9.4" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.6" transform="rotate(9 39.4 8.8)"/>' +
+          '<ellipse cx="24.8" cy="9.6" rx="2.3" ry="6.2" fill="' + P.acc + '" transform="rotate(-9 24.8 9.6)"/>' +
+          '<ellipse cx="39.2" cy="9.6" rx="2.3" ry="6.2" fill="' + P.acc + '" transform="rotate(9 39.2 9.6)"/>',
+        art: '<ellipse cx="32" cy="33" rx="2.1" ry="1.7" fill="#F296A0"/>' +
+          '<path d="M32 34.7v2" stroke="' + P.line + '" stroke-width="1.2" stroke-linecap="round"/>' +
+          '<rect x="29.9" y="36.8" width="4.2" height="3.4" rx="1.2" fill="#FFFFFF" stroke="' + P.line + '" stroke-width="1.1"/>' +
+          '<path d="M32 36.8v3.4" stroke="' + P.line + '" stroke-width=".9" opacity=".55"/>',
+        face: eyes(6.2, 31.2) + blush(35)
+      };
     },
-    /* 4 辰 용 */
-    function () {
-      return '<path d="M20 20c-3.2-4.4-3-8-.6-9.6 1.6 1.6 3.4 2.6 5.4 2.8" fill="#A6DECB" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>' +
-        '<path d="M44 20c3.2-4.4 3-8 .6-9.6-1.6 1.6-3.4 2.6-5.4 2.8" fill="#A6DECB" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>' +
-        '<path d="M14.6 27.4l-2.6-4 4.2-.6 1.4-4 3 3.4" fill="#8FD3C0" stroke="' + INK + '" stroke-width="1.6" stroke-linejoin="round" opacity=".95"/>' +
-        '<path d="M49.4 27.4l2.6-4-4.2-.6-1.4-4-3 3.4" fill="#8FD3C0" stroke="' + INK + '" stroke-width="1.6" stroke-linejoin="round" opacity=".95"/>' +
-        '<circle cx="32" cy="35" r="17.6" fill="#B4E4D2" stroke="' + INK + '" stroke-width="2"/>' +
-        gloss(32, 35, 17.6) +
-        '<path d="M24 24.4c2-2 6-2.4 8-1M40 24.4c-2-2-6-2.4-8-1" stroke="' + INK + '" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".4"/>' +
-        '<ellipse cx="32" cy="42.4" rx="9.4" ry="5.8" fill="#E6F7F0"/>' +
-        '<ellipse cx="28.6" cy="41.6" rx="1.3" ry="1" fill="' + INK + '" opacity=".55"/>' +
-        '<ellipse cx="35.4" cy="41.6" rx="1.3" ry="1" fill="' + INK + '" opacity=".55"/>' +
-        '<path d="M22.6 43.4c-4 .6-6.4 2.6-7.6 5M41.4 43.4c4 .6 6.4 2.6 7.6 5" stroke="' + INK + '" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".5"/>' +
-        eyes(24.8, 39.2, 32.6) + blush(39.6) + mouth(46.6, 2);
+    /* 4 辰 용 — 뿔 + 볼지느러미 + 수염 */
+    function (P) {
+      return {
+        sil: '<path d="M22.2 14.2c-3.4-4-3.4-7.6-1-9.4 1.8 1.6 3.8 2.4 5.8 2.6" stroke-width="6.6" fill="none"/>' +
+          '<path d="M41.8 14.2c3.4-4 3.4-7.6 1-9.4-1.8 1.6-3.8 2.4-5.8 2.6" stroke-width="6.6" fill="none"/>' +
+          '<path d="M17.6 26.6l-3-3.6 4.6-.8 1-3.8 3 3.4" stroke-width="6" />' +
+          '<path d="M46.4 26.6l3-3.6-4.6-.8-1-3.8-3 3.4" stroke-width="6" />',
+        pre: '<path d="M17.6 26.6l-3-3.6 4.6-.8 1-3.8 3 3.4z" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.4" stroke-linejoin="round"/>' +
+          '<path d="M46.4 26.6l3-3.6-4.6-.8-1-3.8-3 3.4z" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.4" stroke-linejoin="round"/>' +
+          '<path d="M22.2 14.2c-3.4-4-3.4-7.6-1-9.4 1.8 1.6 3.8 2.4 5.8 2.6" fill="' + P.acc + '" stroke="' + P.line + '" stroke-width="1.5" stroke-linejoin="round"/>' +
+          '<path d="M41.8 14.2c3.4-4 3.4-7.6 1-9.4-1.8 1.6-3.8 2.4-5.8 2.6" fill="' + P.acc + '" stroke="' + P.line + '" stroke-width="1.5" stroke-linejoin="round"/>',
+        art: '<path d="M24 17.6c2-1.8 5.6-2.2 8-1M40 17.6c-2-1.8-5.6-2.2-8-1" stroke="' + P.line + '" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".45"/>' +
+          '<ellipse cx="32" cy="34.4" rx="7.6" ry="5" fill="' + P.acc + '" opacity=".9"/>' +
+          '<ellipse cx="28.6" cy="34" rx="1.2" ry="1" fill="' + P.line + '" opacity=".6"/>' +
+          '<ellipse cx="35.4" cy="34" rx="1.2" ry="1" fill="' + P.line + '" opacity=".6"/>' +
+          '<path d="M24.6 35.4c-3.4.4-5.6 2-6.6 4.2M39.4 35.4c3.4.4 5.6 2 6.6 4.2" stroke="' + P.acc + '" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
+        face: eyes(6, 31.6) + blush(35.2) + mouth(38.6, 2)
+      };
     },
-    /* 5 巳 뱀 */
-    function () {
-      return '<path d="M46 44c6 3 5 12-4 12-7 0-9-5-14-5" fill="none" stroke="#8FCBA9" stroke-width="7" stroke-linecap="round"/>' +
-        '<path d="M46 44c6 3 5 12-4 12-7 0-9-5-14-5" fill="none" stroke="' + INK + '" stroke-width="1.4" stroke-linecap="round" opacity=".25"/>' +
-        '<ellipse cx="32" cy="34" rx="18.4" ry="16.4" fill="#C6EBD1" stroke="' + INK + '" stroke-width="2"/>' +
-        gloss(32, 34, 18) +
-        '<path d="M24.6 22.4c2.4-1.8 5-2.4 7.4-2.4s5 .6 7.4 2.4" stroke="' + INK + '" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".35"/>' +
-        '<path d="M32 44.6v3.6M32 48.2l-2.8 3M32 48.2l2.8 3" stroke="#C4585B" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
-        eyes(25, 39, 32.6) + blush(39.6);
+    /* 5 巳 뱀 — 후드 + 갈라진 혀 */
+    function (P) {
+      return {
+        sil: '<path d="M32 6.4c8.4 0 14.2 6 14.2 13.4 0 4-2 7.4-5 9.4H22.8c-3-2-5-5.4-5-9.4C17.8 12.4 23.6 6.4 32 6.4z" stroke-width="6.4"/>',
+        pre: '<path d="M32 7.6c7.8 0 13 5.6 13 12.4 0 3.6-1.8 6.8-4.6 8.6H23.6c-2.8-1.8-4.6-5-4.6-8.6 0-6.8 5.2-12.4 13-12.4z" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.6" stroke-linejoin="round"/>' +
+          '<path d="M23 22.4c2.4-1.6 5-2.2 9-2.2s6.6.6 9 2.2" stroke="' + P.line + '" stroke-width="1.2" fill="none" opacity=".35"/>' +
+          '<path d="M43.6 48.6c5.6 2.2 5.4 9.4-.6 10.4-6 .9-8.4-3.6-12.6-3.6" fill="none" stroke="' + P.base + '" stroke-width="6.4" stroke-linecap="round"/>' +
+          '<path d="M43.6 48.6c5.6 2.2 5.4 9.4-.6 10.4-6 .9-8.4-3.6-12.6-3.6" fill="none" stroke="' + P.line + '" stroke-width="1.5" stroke-linecap="round" opacity=".35"/>',
+        art: '<path d="M32 32.6v2.6M32 35.2l-2.2 2.4M32 35.2l2.2 2.4" stroke="' + P.acc + '" stroke-width="1.7" fill="none" stroke-linecap="round"/>',
+        face: eyes(6, 30.6) + blush(34)
+      };
     },
-    /* 6 午 말 */
-    function () {
-      return '<path d="M22 22c-2-4.4-1.6-7.4.8-8.6 1.6 1.8 3 2.8 4.4 3" fill="#E4C69C" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>' +
-        '<path d="M42 22c2-4.4 1.6-7.4-.8-8.6-1.6 1.8-3 2.8-4.4 3" fill="#E4C69C" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>' +
-        '<path d="M44 18.4c4 2.6 5.6 8 4.4 14-1 4.6-4 6-6.4 4.4" fill="#B98C5C" stroke="' + INK + '" stroke-width="1.8" stroke-linejoin="round"/>' +
-        '<path d="M41 21c2.6 3 3.4 7 2.6 11" stroke="' + INK + '" stroke-width="1.2" fill="none" opacity=".35"/>' +
-        '<ellipse cx="32" cy="35.6" rx="16.4" ry="17.6" fill="#F0D6B2" stroke="' + INK + '" stroke-width="2"/>' +
-        gloss(32, 35.6, 17) +
-        '<ellipse cx="32" cy="44.4" rx="8.6" ry="5.2" fill="#FBEEDC"/>' +
-        '<ellipse cx="28.6" cy="44" rx="1.4" ry="1.1" fill="' + INK + '" opacity=".5"/>' +
-        '<ellipse cx="35.4" cy="44" rx="1.4" ry="1.1" fill="' + INK + '" opacity=".5"/>' +
-        eyes(24.6, 39.4, 33.4) + blush(41);
+    /* 6 午 말 — 뾰족 귀 + 갈기 */
+    function (P) {
+      return {
+        sil: '<path d="M22.4 14.4c-2.4-4.2-2-7.6.2-9.4 1.6 1.8 3.4 2.8 5 3.2" stroke-width="6.4" fill="none"/>' +
+          '<path d="M41.6 14.4c2.4-4.2 2-7.6-.2-9.4-1.6 1.8-3.4 2.8-5 3.2" stroke-width="6.4" fill="none"/>' +
+          '<path d="M45.4 20c3.6 3 4.4 8.2 2.6 13.2-1 2.8-3.4 4.4-5.6 3.4" stroke-width="6.2" fill="none"/>',
+        pre: '<path d="M22.4 14.4c-2.4-4.2-2-7.6.2-9.4 1.6 1.8 3.4 2.8 5 3.2" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.5" stroke-linejoin="round"/>' +
+          '<path d="M41.6 14.4c2.4-4.2 2-7.6-.2-9.4-1.6 1.8-3.4 2.8-5 3.2" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.5" stroke-linejoin="round"/>' +
+          '<path d="M45.6 20.6c3.4 2.8 4 7.8 2.2 12.6-1 2.6-3.2 4-5.2 3.2" fill="' + P.acc + '" stroke="' + P.line + '" stroke-width="1.5" stroke-linejoin="round"/>' +
+          '<path d="M22.6 16.8c2.6 1.4 4.6 3.4 6 6" stroke="' + P.acc + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
+        art: '<ellipse cx="32" cy="34.6" rx="8" ry="5.2" fill="' + P.acc + '" opacity=".85"/>' +
+          '<ellipse cx="29" cy="34.4" rx="1.3" ry="1" fill="' + P.line + '" opacity=".55"/>' +
+          '<ellipse cx="35" cy="34.4" rx="1.3" ry="1" fill="' + P.line + '" opacity=".55"/>',
+        face: eyes(6, 31.4) + blush(35.2)
+      };
     },
-    /* 7 未 양 */
-    function () {
-      return '<circle cx="17.4" cy="26.6" r="8.6" fill="#FFFDF7" stroke="' + INK + '" stroke-width="2"/>' +
-        '<circle cx="46.6" cy="26.6" r="8.6" fill="#FFFDF7" stroke="' + INK + '" stroke-width="2"/>' +
-        '<circle cx="32" cy="18.6" r="9.4" fill="#FFFDF7" stroke="' + INK + '" stroke-width="2"/>' +
-        '<path d="M15.4 32c-3.4 1.4-4.6 4.6-3 7" fill="none" stroke="#C9A98A" stroke-width="3.4" stroke-linecap="round"/>' +
-        '<path d="M48.6 32c3.4 1.4 4.6 4.6 3 7" fill="none" stroke="#C9A98A" stroke-width="3.4" stroke-linecap="round"/>' +
-        '<ellipse cx="16.6" cy="31.4" rx="5.6" ry="4.2" fill="#F0DCC4" stroke="' + INK + '" stroke-width="1.8" transform="rotate(-24 16.6 31.4)"/>' +
-        '<ellipse cx="47.4" cy="31.4" rx="5.6" ry="4.2" fill="#F0DCC4" stroke="' + INK + '" stroke-width="1.8" transform="rotate(24 47.4 31.4)"/>' +
-        '<ellipse cx="32" cy="37" rx="14.6" ry="14.4" fill="#F6E6D3" stroke="' + INK + '" stroke-width="2"/>' +
-        gloss(32, 37, 14.4) +
-        '<ellipse cx="32" cy="44" rx="7.4" ry="4.6" fill="#FFFDF7" opacity=".8"/>' +
-        eyes(25.2, 38.8, 34.6) + blush(42.4) + mouth(46.6, 2);
+    /* 7 未 양 — 구름 털 + 말린 뿔 */
+    function (P) {
+      return {
+        sil: '<circle cx="20" cy="16" r="7.4" stroke-width="6.4"/><circle cx="44" cy="16" r="7.4" stroke-width="6.4"/>' +
+          '<circle cx="32" cy="11.4" r="7" stroke-width="6.4"/>',
+        pre: '<circle cx="20" cy="16" r="7.4" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.5"/>' +
+          '<circle cx="44" cy="16" r="7.4" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.5"/>' +
+          '<circle cx="32" cy="11.4" r="7" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.5"/>' +
+          '<path d="M17.4 24.4c-3.6 1.4-4.8 4.8-3 7.4" fill="none" stroke="' + P.line + '" stroke-width="3" stroke-linecap="round"/>' +
+          '<path d="M46.6 24.4c3.6 1.4 4.8 4.8 3 7.4" fill="none" stroke="' + P.line + '" stroke-width="3" stroke-linecap="round"/>' +
+          '<ellipse cx="17.6" cy="23.6" rx="5" ry="3.8" fill="' + P.acc + '" stroke="' + P.line + '" stroke-width="1.4" transform="rotate(-24 17.6 23.6)"/>' +
+          '<ellipse cx="46.4" cy="23.6" rx="5" ry="3.8" fill="' + P.acc + '" stroke="' + P.line + '" stroke-width="1.4" transform="rotate(24 46.4 23.6)"/>',
+        art: '<ellipse cx="32" cy="34" rx="7" ry="4.6" fill="#FFFFFF" opacity=".8"/>',
+        face: eyes(6, 31.4) + blush(35.2) + mouth(38, 2)
+      };
     },
-    /* 8 申 원숭이 */
-    function () {
-      return '<circle cx="13.6" cy="33.6" r="7.2" fill="#E7C49E" stroke="' + INK + '" stroke-width="2"/>' +
-        '<circle cx="50.4" cy="33.6" r="7.2" fill="#E7C49E" stroke="' + INK + '" stroke-width="2"/>' +
-        '<circle cx="13.6" cy="33.6" r="3.2" fill="#F7C6CC"/>' +
-        '<circle cx="50.4" cy="33.6" r="3.2" fill="#F7C6CC"/>' +
-        '<circle cx="32" cy="35" r="17.4" fill="#C99A6E" stroke="' + INK + '" stroke-width="2"/>' +
-        '<ellipse cx="32" cy="37.4" rx="12" ry="12.6" fill="#F6E2C9"/>' +
-        gloss(32, 33, 16) +
-        '<ellipse cx="28.8" cy="43.4" rx="1.3" ry="1" fill="' + INK + '" opacity=".45"/>' +
-        '<ellipse cx="35.2" cy="43.4" rx="1.3" ry="1" fill="' + INK + '" opacity=".45"/>' +
-        eyes(25.4, 38.6, 33.4) + blush(41.4) + mouth(46.4, 2);
+    /* 8 申 원숭이 — 큰 옆귀 + 밝은 얼굴 */
+    function (P) {
+      return {
+        sil: '<circle cx="16.8" cy="24.6" r="6.4" stroke-width="6.4"/><circle cx="47.2" cy="24.6" r="6.4" stroke-width="6.4"/>',
+        pre: '<circle cx="16.8" cy="24.6" r="6.4" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.5"/>' +
+          '<circle cx="47.2" cy="24.6" r="6.4" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.5"/>' +
+          '<circle cx="16.8" cy="24.6" r="3" fill="' + P.acc + '"/>' +
+          '<circle cx="47.2" cy="24.6" r="3" fill="' + P.acc + '"/>',
+        art: '<ellipse cx="32" cy="30.4" rx="10.4" ry="10.6" fill="' + P.acc + '"/>',
+        face: eyes(5.6, 32.6) + blush(36.6) + mouth(38.8, 1.9)
+      };
     },
-    /* 9 酉 닭 */
-    function () {
-      return '<path d="M26.4 16.6c0-3.6 2.4-6 5.6-6s5.6 2.4 5.6 6" fill="#DE6E60" stroke="' + INK + '" stroke-width="1.8" stroke-linejoin="round"/>' +
-        '<circle cx="24.6" cy="15.6" r="3.2" fill="#DE6E60" stroke="' + INK + '" stroke-width="1.6"/>' +
-        '<circle cx="39.4" cy="15.6" r="3.2" fill="#DE6E60" stroke="' + INK + '" stroke-width="1.6"/>' +
-        '<circle cx="32" cy="14.6" r="3.6" fill="#DE6E60" stroke="' + INK + '" stroke-width="1.6"/>' +
-        '<circle cx="32" cy="35.4" r="17.4" fill="#FBEFC9" stroke="' + INK + '" stroke-width="2"/>' +
-        gloss(32, 35.4, 17.4) +
-        '<path d="M32 36.6l7.6 4-7.6 4-7.6-4z" fill="#F0A24E" stroke="' + INK + '" stroke-width="1.6" stroke-linejoin="round"/>' +
-        '<ellipse cx="32" cy="47.4" rx="2.4" ry="3.2" fill="#DE6E60" stroke="' + INK + '" stroke-width="1.2"/>' +
-        eyes(25, 39, 30.6) + blush(38.6);
+    /* 9 酉 닭 — 벼슬 + 부리 */
+    function (P) {
+      return {
+        sil: '<path d="M26.6 9.4c0-3.6 2.4-6 5.4-6s5.4 2.4 5.4 6" stroke-width="6.4" fill="none"/>' +
+          '<circle cx="23.8" cy="10.2" r="3.6" stroke-width="6"/>' +
+          '<circle cx="40.2" cy="10.2" r="3.6" stroke-width="6"/>',
+        pre: '<path d="M27 9.8c0-3.2 2.2-5.4 5-5.4s5 2.2 5 5.4" fill="' + P.acc + '" stroke="' + P.line + '" stroke-width="1.5" stroke-linejoin="round"/>' +
+          '<circle cx="23.8" cy="10.2" r="3.6" fill="' + P.acc + '" stroke="' + P.line + '" stroke-width="1.4"/>' +
+          '<circle cx="40.2" cy="10.2" r="3.6" fill="' + P.acc + '" stroke="' + P.line + '" stroke-width="1.4"/>',
+        art: '<path d="M32 32.8l6.4 3.4-6.4 3.4-6.4-3.4z" fill="#F0A24E" stroke="' + P.line + '" stroke-width="1.4" stroke-linejoin="round"/>' +
+          '<ellipse cx="32" cy="41.4" rx="2.2" ry="2.8" fill="' + P.acc + '" stroke="' + P.line + '" stroke-width="1.1"/>',
+        face: eyes(6, 30.2) + blush(33.8)
+      };
     },
-    /* 10 戌 개 */
-    function () {
-      return '<ellipse cx="15.4" cy="30.6" rx="6.4" ry="11.4" fill="#DDBD93" stroke="' + INK + '" stroke-width="2" transform="rotate(-14 15.4 30.6)"/>' +
-        '<ellipse cx="48.6" cy="30.6" rx="6.4" ry="11.4" fill="#DDBD93" stroke="' + INK + '" stroke-width="2" transform="rotate(14 48.6 30.6)"/>' +
-        '<circle cx="32" cy="35" r="17.4" fill="#EBD3AE" stroke="' + INK + '" stroke-width="2"/>' +
-        gloss(32, 35, 17.4) +
-        '<path d="M26 21.4c2-1.6 4-2.2 6-2.2s4 .6 6 2.2" stroke="' + INK + '" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".3"/>' +
-        '<ellipse cx="32" cy="42.6" rx="9.2" ry="6" fill="#FFFCF4"/>' +
-        '<ellipse cx="32" cy="38.8" rx="3.2" ry="2.4" fill="' + INK + '"/>' +
-        '<path d="M32 41.6v2" stroke="' + INK + '" stroke-width="1.4" stroke-linecap="round"/>' +
-        '<path d="M29.2 45.6q2.8 2.6 5.6 0" stroke="' + INK + '" stroke-width="1.4" fill="none" stroke-linecap="round"/>' +
-        '<rect x="30" y="46.6" width="4" height="5.4" rx="2" fill="#F296A0" stroke="' + INK + '" stroke-width="1.1"/>' +
-        eyes(24.8, 39.2, 32.6) + blush(39.6);
+    /* 10 戌 개 — 처진 귀 + 주둥이 */
+    function (P) {
+      return {
+        sil: '<ellipse cx="17.6" cy="20.6" rx="6" ry="10" transform="rotate(-14 17.6 20.6)" stroke-width="6.4"/>' +
+          '<ellipse cx="46.4" cy="20.6" rx="6" ry="10" transform="rotate(14 46.4 20.6)" stroke-width="6.4"/>',
+        pre: '<ellipse cx="17.6" cy="20.6" rx="6" ry="10" fill="' + P.acc + '" stroke="' + P.line + '" stroke-width="1.5" transform="rotate(-14 17.6 20.6)"/>' +
+          '<ellipse cx="46.4" cy="20.6" rx="6" ry="10" fill="' + P.acc + '" stroke="' + P.line + '" stroke-width="1.5" transform="rotate(14 46.4 20.6)"/>',
+        art: '<ellipse cx="32" cy="34.6" rx="8.6" ry="5.6" fill="' + P.acc + '"/>' +
+          '<ellipse cx="32" cy="32.4" rx="2.8" ry="2.1" fill="' + P.line + '"/>' +
+          '<path d="M32 34.5v1.8" stroke="' + P.line + '" stroke-width="1.3" stroke-linecap="round"/>' +
+          '<path d="M29.6 37.4q2.4 2.2 4.8 0" stroke="' + P.line + '" stroke-width="1.3" fill="none" stroke-linecap="round"/>',
+        face: eyes(6.2, 29.8) + blush(34.4)
+      };
     },
-    /* 11 亥 돼지 */
-    function () {
-      return '<path d="M20.4 22.6l-3.6-7.4 8 2.2z" fill="#F7BEC6" stroke="' + INK + '" stroke-width="1.9" stroke-linejoin="round"/>' +
-        '<path d="M43.6 22.6l3.6-7.4-8 2.2z" fill="#F7BEC6" stroke="' + INK + '" stroke-width="1.9" stroke-linejoin="round"/>' +
-        '<circle cx="32" cy="35" r="17.6" fill="#F9D2D8" stroke="' + INK + '" stroke-width="2"/>' +
-        gloss(32, 35, 17.6) +
-        '<ellipse cx="32" cy="40.6" rx="9.4" ry="7" fill="#F5B3BF" stroke="' + INK + '" stroke-width="1.8"/>' +
-        '<ellipse cx="28.8" cy="40.6" rx="1.5" ry="1.9" fill="' + INK + '" opacity=".55"/>' +
-        '<ellipse cx="35.2" cy="40.6" rx="1.5" ry="1.9" fill="' + INK + '" opacity=".55"/>' +
-        eyes(24.8, 39.2, 32) + blush(40.4);
+    /* 11 亥 돼지 — 작은 귀 + 코 */
+    function (P) {
+      return {
+        sil: '<path d="M22 14.6l-3.4-7 7.6 2.2z" stroke-width="6.2"/><path d="M42 14.6l3.4-7-7.6 2.2z" stroke-width="6.2"/>',
+        pre: '<path d="M22 14.6l-3.4-7 7.6 2.2z" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.5" stroke-linejoin="round"/>' +
+          '<path d="M42 14.6l3.4-7-7.6 2.2z" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.5" stroke-linejoin="round"/>',
+        art: '<ellipse cx="32" cy="35" rx="8" ry="5.6" fill="' + P.acc + '" stroke="' + P.line + '" stroke-width="1.4"/>' +
+          '<ellipse cx="29" cy="35" rx="1.3" ry="1.7" fill="' + P.line + '" opacity=".65"/>' +
+          '<ellipse cx="35" cy="35" rx="1.3" ry="1.7" fill="' + P.line + '" opacity=".65"/>',
+        face: eyes(6.2, 30.4) + blush(33.8)
+      };
     }
   ];
 
@@ -2265,12 +2444,28 @@
     opts = opts || {};
     var s = size || 32;
     var idx = ((i % 12) + 12) % 12;
+    var P = PAL[idx];
+    var d = ART[idx](P);
+
     var bg = "";
     if (opts.bg) {
-      bg = '<circle cx="32" cy="34" r="30" fill="' + (opts.bgColor || "#E4F5F6") + '"/>';
+      bg = '<circle cx="32" cy="33" r="30" fill="' + (opts.bgColor || "#E4F5F6") + '" stroke="#FFFFFF" stroke-width="3"/>';
     }
+
     return '<svg viewBox="0 0 64 64" width="' + s + '" height="' + s + '" fill="none" role="img" aria-label="' +
-      NAMES[idx] + '">' + bg + (ART[idx] ? ART[idx]() : "") + '</svg>';
+      NAMES[idx] + '">' + bg +
+      /* 접지 그림자 */
+      '<ellipse cx="32" cy="58.4" rx="12.6" ry="2" fill="' + P.line + '" opacity=".16"/>' +
+      /* 스티커 흰 테두리 */
+      '<g fill="#FFFFFF" stroke="#FFFFFF" stroke-linejoin="round" stroke-linecap="round">' +
+      bodySil() + (d.sil || "") + headSil() +
+      '</g>' +
+      bodyArt(P) +
+      (d.pre || "") +
+      headArt(P) +
+      (d.art || "") +
+      (d.face || "") +
+      '</svg>';
   }
 
   window.getZodiacSvg = getZodiacSvg;
@@ -2991,8 +3186,8 @@
 
     var h = '<svg viewBox="0 0 340 320" width="100%" role="img" aria-label="오행 상생상극 다이어그램" style="display:block;max-width:400px;margin:0 auto">';
     h += '<defs>';
-    h += '<marker id="msArrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a7fa5"/></marker>';
-    h += '<marker id="msArrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8433a"/></marker>';
+    h += '<marker id="msArrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--aqua-deep)"/></marker>';
+    h += '<marker id="msArrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--warn)"/></marker>';
     h += '</defs>';
 
     function arrow(a, b, color, marker, wd, op) {
@@ -3007,12 +3202,12 @@
     /* 상생: 토→금→수→목→화→토 */
     var genSeq = ["토", "금", "수", "목", "화"];
     for (var i = 0; i < 5; i++) {
-      h += arrow(pts[genSeq[i]], pts[genSeq[(i + 1) % 5]], "#4a7fa5", "msArrB", 2.4, 1);
+      h += arrow(pts[genSeq[i]], pts[genSeq[(i + 1) % 5]], "var(--aqua-deep)", "msArrB", 2.4, 1);
     }
     /* 상극: 토→수→화→금→목→토 */
     var ctrSeq = ["토", "수", "화", "금", "목"];
     for (var j = 0; j < 5; j++) {
-      h += arrow(pts[ctrSeq[j]], pts[ctrSeq[(j + 1) % 5]], "#b8433a", "msArrR", 2, 0.95);
+      h += arrow(pts[ctrSeq[j]], pts[ctrSeq[(j + 1) % 5]], "var(--warn)", "msArrR", 2, 0.95);
     }
 
     keys.forEach(function (k) {
@@ -3024,11 +3219,11 @@
         var cid = "msClip" + ELCN[k];
         h += '<clipPath id="' + cid + '"><circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + r + '"/></clipPath>';
         h += '<rect x="' + (p.x - r).toFixed(1) + '" y="' + (p.y + r - fh).toFixed(1) + '" width="' + (2 * r) + '" height="' + fh.toFixed(1) +
-          '" fill="' + ELC[k] + '" clip-path="url(#' + cid + ')" opacity="0.85"/>';
+          '" fill="' + ELC[k] + '" class="ofill" clip-path="url(#' + cid + ')" opacity="0.85"/>';
       }
-      h += '<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 3).toFixed(1) + '" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="12.5" font-weight="800" fill="#241f1a">' +
+      h += '<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 3).toFixed(1) + '" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="12.5" font-weight="800" fill="var(--ink)">' +
         k + '(' + relEl(dmEl, k) + ')</text>';
-      h += '<text x="' + p.x.toFixed(1) + '" y="' + (p.y + 15).toFixed(1) + '" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="13" font-weight="800" fill="#241f1a">' +
+      h += '<text x="' + p.x.toFixed(1) + '" y="' + (p.y + 15).toFixed(1) + '" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="13" font-weight="800" fill="var(--ink)">' +
         pv.toFixed(1) + '%</text>';
     });
 
@@ -3084,7 +3279,7 @@
   function renderDonut(items, centerText) {
     var r = 42, c = 2 * Math.PI * r, off = 0;
     var h = '<svg viewBox="0 0 120 120" width="100%" style="max-width:124px;display:block;margin:0 auto" role="img" aria-label="비율 도넛 차트">';
-    h += '<circle cx="60" cy="60" r="' + r + '" fill="none" stroke="#efeae0" stroke-width="24"/>';
+    h += '<circle cx="60" cy="60" r="' + r + '" fill="none" stroke="var(--surface-soft)" stroke-width="24"/>';
     items.forEach(function (it) {
       if (it.pct <= 0.05) return;
       var len = c * it.pct / 100;
@@ -3093,19 +3288,47 @@
         dash.toFixed(2) + ' ' + (c - dash).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 60 60)"/>';
       off += len;
     });
-    h += '<text x="60" y="65" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="15" font-weight="800" fill="#241f1a">' + centerText + '</text>';
+    h += '<text x="60" y="65" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="15" font-weight="800" fill="var(--ink)">' + centerText + '</text>';
     h += '</svg>';
     return h;
   }
 
   /* ---------- 렌더: 도넛 + 비율 카드 ---------- */
+  /* 파스텔 칩 위에서 실제로 잘 읽히는 글씨색 고르기 (밝기 대비) */
+  /* 중간톤 색을 흰색 쪽으로 섞어 칩용 파스텔 만들기 */
+  function paleOn(hex, amt) {
+    var c = String(hex).replace("#", "");
+    if (c.length === 3) c = c[0] + c[0] + c[1] + c[1] + c[2] + c[2];
+    var k = amt === undefined ? 0.62 : amt;
+    var out = "#";
+    for (var i = 0; i < 3; i++) {
+      var v = parseInt(c.substr(i * 2, 2), 16);
+      var m = Math.round(v + (255 - v) * k);
+      out += (m < 16 ? "0" : "") + m.toString(16);
+    }
+    return out;
+  }
+
+  function inkOn(hex) {
+    var c = String(hex).replace("#", "");
+    if (c.length === 3) c = c[0] + c[0] + c[1] + c[1] + c[2] + c[2];
+    var r = parseInt(c.substr(0, 2), 16) / 255,
+        g = parseInt(c.substr(2, 2), 16) / 255,
+        b = parseInt(c.substr(4, 2), 16) / 255;
+    function lin(v) { return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+    var L = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+    var dark = (L + 0.05) / 0.0617;          /* #0A2B2D 대비비 */
+    var light = 1.05 / (L + 0.05);           /* 흰색 대비비 */
+    return dark >= light ? "#0A2B2D" : "#FFFFFF";
+  }
+
   function renderDonutArea(ch, w) {
     var pct = pctOf(w);
     var items = ELN.map(function (k) { return { name: k, pct: pct[k], color: ELC[k] }; });
     var top = items.slice().sort(function (a, b) { return b.pct - a.pct; })[0];
 
     var ss = ssPct(w, SEL[ch.dS]);
-    var ssItems = ss.map(function (s) { return { name: s.name, pct: s.pct, color: SSC[s.name] }; });
+    var ssItems = ss.map(function (s) { return { name: s.name, pct: s.pct, color: SSC[s.name], pale: paleOn(SSC[s.name]) }; });
     var ssTop = ssItems.slice().sort(function (a, b) { return b.pct - a.pct; })[0];
 
     var h = '';
@@ -3124,15 +3347,15 @@
 
     h += '<div class="ratio-cols">';
     h += '<div class="ratio-col">' + items.map(function (it) {
-      return '<div class="ratio-card' + (it.pct < 0.5 ? " zero" : "") + '" style="background:' + it.color + '">' +
+      return '<div class="ratio-card' + (it.pct < 0.5 ? " zero" : "") + '" style="background:' + it.color + ';color:' + inkOn(it.color) + '">' +
         '<span>' + it.name + ELH[ELI[it.name]] + '</span>' +
         '<span class="rv">' + it.pct.toFixed(1) + '%</span>' +
         '<span class="rt">' + tagOf(it, orderE) + '</span></div>';
     }).join("") + '</div>';
     h += '<div class="ratio-col">' + ssItems.map(function (it) {
-      return '<div class="ratio-card' + (it.pct < 0.5 ? " zero" : "") + '" style="background:' + it.color + '">' +
-        '<span style="color:#fff">' + it.name + '</span>' +
-        '<span class="rv" style="color:#fff">' + it.pct.toFixed(1) + '%</span>' +
+      return '<div class="ratio-card' + (it.pct < 0.5 ? " zero" : "") + '" style="background:' + (it.pale || it.color) + ';color:' + inkOn(it.pale || it.color) + '">' +
+        '<span>' + it.name + '</span>' +
+        '<span class="rv">' + it.pct.toFixed(1) + '%</span>' +
         '<span class="rt">' + tagOf(it, orderS) + '</span></div>';
     }).join("") + '</div>';
     h += '</div>';
@@ -3716,27 +3939,27 @@
       return { x: cx + r * Math.cos(a), y: cy - r * Math.sin(a) };
     }
     var h = '<svg viewBox="0 0 260 260" width="100%" style="max-width:300px;display:block;margin:0 auto" role="img" aria-label="출생 차트 휠">';
-    h += '<circle cx="130" cy="130" r="' + R + '" fill="none" stroke="#DCEAEA" stroke-width="1.4"/>';
-    h += '<circle cx="130" cy="130" r="' + R2 + '" fill="none" stroke="#DCEAEA" stroke-width="1.4"/>';
-    h += '<circle cx="130" cy="130" r="30" fill="none" stroke="#DCEAEA" stroke-width="1"/>';
+    h += '<circle cx="130" cy="130" r="' + R + '" fill="none" stroke="var(--line)" stroke-width="1.4"/>';
+    h += '<circle cx="130" cy="130" r="' + R2 + '" fill="none" stroke="var(--line)" stroke-width="1.4"/>';
+    h += '<circle cx="130" cy="130" r="30" fill="none" stroke="var(--line)" stroke-width="1"/>';
 
     for (var i = 0; i < 12; i++) {
       var lon = i * 30;
       var a1 = pt(lon, R2), a2 = pt(lon, R);
-      h += '<line x1="' + a1.x.toFixed(1) + '" y1="' + a1.y.toFixed(1) + '" x2="' + a2.x.toFixed(1) + '" y2="' + a2.y.toFixed(1) + '" stroke="#DCEAEA" stroke-width="1.2"/>';
+      h += '<line x1="' + a1.x.toFixed(1) + '" y1="' + a1.y.toFixed(1) + '" x2="' + a2.x.toFixed(1) + '" y2="' + a2.y.toFixed(1) + '" stroke="var(--line)" stroke-width="1.2"/>';
       var c = pt(lon + 15, 104);
       var sym = getSignSvg(i, 13).replace("<svg", "<svg x=\"" + (c.x - 6.5).toFixed(1) + "\" y=\"" + (c.y - 6.5).toFixed(1) + "\"");
-      h += '<g color="#5C7374">' + sym + '</g>';
+      h += '<g color="var(--ink-soft)">' + sym + '</g>';
     }
 
     /* 상승궁 · MC 축 */
     var ascP = pt(chart.asc, R), ascP2 = pt(chart.asc, 24);
-    h += '<line x1="' + ascP2.x.toFixed(1) + '" y1="' + ascP2.y.toFixed(1) + '" x2="' + ascP.x.toFixed(1) + '" y2="' + ascP.y.toFixed(1) + '" stroke="#2B8E93" stroke-width="1.8"/>';
+    h += '<line x1="' + ascP2.x.toFixed(1) + '" y1="' + ascP2.y.toFixed(1) + '" x2="' + ascP.x.toFixed(1) + '" y2="' + ascP.y.toFixed(1) + '" stroke="var(--aqua-deep)" stroke-width="1.8"/>';
     var ascL = pt(chart.asc + 8, R - 14);
-    h += '<text x="' + ascL.x.toFixed(1) + '" y="' + (ascL.y + 3).toFixed(1) + '" font-size="8" font-weight="800" fill="#2B8E93" text-anchor="middle">ASC</text>';
+    h += '<text x="' + ascL.x.toFixed(1) + '" y="' + (ascL.y + 3).toFixed(1) + '" font-size="8" font-weight="800" fill="var(--aqua-deep)" text-anchor="middle">ASC</text>';
 
     var mcP = pt(chart.mc, R2), mcP2 = pt(chart.mc, 24);
-    h += '<line x1="' + mcP2.x.toFixed(1) + '" y1="' + mcP2.y.toFixed(1) + '" x2="' + mcP.x.toFixed(1) + '" y2="' + mcP.y.toFixed(1) + '" stroke="#A9DFE1" stroke-width="1.6" stroke-dasharray="3 3"/>';
+    h += '<line x1="' + mcP2.x.toFixed(1) + '" y1="' + mcP2.y.toFixed(1) + '" x2="' + mcP.x.toFixed(1) + '" y2="' + mcP.y.toFixed(1) + '" stroke="var(--aqua-2)" stroke-width="1.6" stroke-dasharray="3 3"/>';
 
     var P = [
       { k: "태양", lon: chart.sun, c: "#1F7378" },
@@ -4520,7 +4743,7 @@
   };
 
   /* =================================================================
-     요약 포맷 (도화도르 × 하이드 공식)
+     요약 포맷 (유형 태그 · 결론 3줄 · 금기 3가지)
      ① 사주 유형 한 줄 태그 ② 핵심 운세 문장 3개 ③ 이것만은 피하세요 3가지
      ================================================================= */
   var ELEM_ADJ = {
@@ -4624,11 +4847,11 @@
   var FLOW = [
     {
       y: 2025, gz: "을사", s: 1, b: 5, k: "선택과 결별",
-      d: "하이드는 '손잡고 갈 것과 버릴 것을 구분해야 병오년을 건넌다'고 했고, 도화도르는 이 해부터 2027년까지를 '화의 시대' 한 묶음으로 열었습니다."
+      d: "손잡고 갈 것과 버릴 것을 구분해야 병오년을 건너는 해입니다. 이 해부터 2027년까지를 '화의 시대' 한 묶음으로 봅니다."
     },
     {
       y: 2026, gz: "병오", s: 2, b: 6, k: "60년에 한 번의 불 · 남길 것 고르기",
-      d: "두 채널 모두 이 해를 최대치로 놓았습니다. 11월은 '통했던 방법의 종말', 12월은 '무엇을 남길지 고르는 달' — 겨울에 남긴 것이 2027년의 재료가 됩니다."
+      d: "60년에 한 번 오는 병오년이라 흐름의 최대치로 봅니다. 11월은 '통했던 방법의 종말', 12월은 '무엇을 남길지 고르는 달' — 겨울에 남긴 것이 2027년의 재료가 됩니다."
     },
     {
       y: 2027, gz: "정미", s: 3, b: 7, k: "결실과 내실 · 화가 흙으로", on: true,
@@ -4787,7 +5010,7 @@
     var who = name ? name + "님" : "내";
     var f = FORTUNE[ys.eokbu] || FORTUNE[dmEl];
 
-    /* ---------- 유형 태그 · 결론 3줄 · 금기 3가지 (도화도르 × 하이드) ---------- */
+    /* ---------- 유형 태그 · 결론 3줄 · 금기 3가지 ---------- */
     var dB = ch.dB, mB = ch.mB, NY = 2027;
     var typeHan = M.SK[ch.dS] + M.BK[dB] + "형";
     var typeOne = ELEM_ADJ[dmEl] + " " + TYPE12[dB];
@@ -4820,7 +5043,7 @@
 
     /* ① 요약 — 유형 태그 + 결론 3줄 + 금기 3가지 */
     html += '<div class="ms-card ny-sum">' +
-      M.msHead("00", "올해의 결론 3줄", "도화도르 × 하이드 공식") +
+      M.msHead("00", "올해의 결론 3줄", "유형 · 결론 · 금기") +
       '<div class="ny-type">' +
       '<span class="ny-type-pill">당신은 「' + typeHan + '」</span>' +
       '<span class="ny-type-one">' + typeOne + '</span></div>' +
@@ -4852,7 +5075,7 @@
     /* ② 3개년 흐름 — 2025 을사 → 2026 병오 → 2027 정미 */
     html += '<div class="ms-card">' +
       M.msHead("02", "3개년 흐름 · 을사 → 병오 → 정미", "2025 → 2027") +
-      '<p class="ms-note" style="margin:0 0 9px">두 채널 모두 한 해를 따로 보지 않고 <b>3~4년 묶음</b>으로 읽습니다. 2025년에 고른 것이 2026년 겨울에 걸러지고, 2027년에 형태를 얻는 순서입니다.</p>' +
+      '<p class="ms-note" style="margin:0 0 9px">사주냥은 한 해를 따로 보지 않고 <b>3~4년 묶음</b>으로 읽습니다. 2025년에 고른 것이 2026년 겨울에 걸러지고, 2027년에 형태를 얻는 순서입니다.</p>' +
       '<div class="ny-flow">' + flowHtml + '</div>' +
       echoLine +
       '</div>';
@@ -4955,7 +5178,7 @@
     if (strip && window.getZodiacSvg) {
       var h = "";
       for (var i = 0; i < 12; i++) {
-        h += '<div class="z-tile' + (i === 7 ? " on" : "") + '"><span>' + window.getZodiacSvg(i, 26) + '</span><b>' + window.ZODIAC_HAN[i] + '</b></div>';
+        h += '<div class="z-tile' + (i === 7 ? " on" : "") + '" data-b="' + i + '" role="button" tabindex="0"><span>' + window.getZodiacSvg(i, 26) + '</span><b>' + window.ZODIAC_HAN[i] + '</b></div>';
       }
       strip.innerHTML = h;
     }
@@ -5064,7 +5287,10 @@
         '<p>' + ILGAN_LINE[ch.dS] + '<br/>오늘은 망설이던 일에 먼저 손을 대면 의외로 술술 풀리는 날이에요!</p>';
       if (gate) gate.classList.add("hidden");
       if (paid) paid.classList.add("hidden");
+      if (window.renderDdi) window.renderDdi();
     } else {
+      var ddiBoxOff = document.getElementById("ddiBox");
+      if (ddiBoxOff) ddiBoxOff.classList.add("hidden");
       if (free) free.innerHTML = '<h4>✨ 기본 일간 풀이</h4>' +
         (menu !== "newyear" && menu !== "daily" && window.sajuTypeTag ? window.sajuTypeTag(ch) : "") +
         '<p>' + ILGAN_LINE[ch.dS] + '</p>';
@@ -5111,6 +5337,206 @@
       if (el) el.addEventListener("change", updateHourHint);
     });
     if (window.renderTarot) window.__tarotReady = true;
+  });
+})();
+</script>
+<script>
+/* ===================================================================
+   12지신 띠별 오늘 운세 — SD 캐릭터 칩 그리드 + 펼침 카드
+   =================================================================== */
+(function () {
+  "use strict";
+
+  var HAN = window.ZODIAC_HAN || ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
+
+  /* 12지신: 이름 · 오행 · 한 줄 정체성 · 총운 문장 · 주의 문장 */
+  var DDI = [
+    { n: "쥐", el: "수", who: "눈치 빠른 정보꾼",
+      says: [
+        "머리에 떠오른 생각을 메모해 두면 하루 뒤에 돈이 되는 길이 보입니다.",
+        "사람들 말 사이에서 진짜 쓸 만한 정보를 골라내는 감각이 살아 있는 날입니다.",
+        "작게 시작한 일이 생각보다 빨리 반응을 얻습니다. 먼저 연락해 보세요."
+      ],
+      cau: ["말이 앞서면 오해를 삽니다. 확인 한 번을 더 하세요.",
+        "작은 지출이 새기 쉬운 날입니다. 영수증을 모아 두세요."] },
+    { n: "소", el: "토", who: "묵직하게 쌓는 일꾼",
+      says: [
+        "오늘 벌인 일은 느려 보여도 다음 주에 단단한 결과로 남습니다.",
+        "미뤄 둔 서류·정산을 손대면 생각보다 빨리 끝납니다.",
+        "말보다 결과로 보여 주는 쪽이 유리합니다. 조용히 하나를 끝내세요."
+      ],
+      cau: ["고집이 세지는 날입니다. 상대 말을 끝까지 들어 보세요.",
+        "몸이 굳기 쉬우니 한 시간마다 일어나 어깨를 펴 주세요."] },
+    { n: "호랑이", el: "목", who: "정면으로 부딪히는 개척자",
+      says: [
+        "망설이던 일에 먼저 손을 대면 판이 열립니다. 오늘이 그날입니다.",
+        "새로운 제안이 들어오면 조건부터 확인하고 바로 답하세요.",
+        "존재감이 커지는 날입니다. 나서는 자리에서 이득이 생깁니다."
+      ],
+      cau: ["말투가 세게 나가면 관계가 상합니다. 한 톤만 낮추세요.",
+        "무리한 일정은 저녁에 탈이 됩니다. 한 칸 비워 두세요."] },
+    { n: "토끼", el: "목", who: "조심성 많은 감각파",
+      says: [
+        "눈에 띄지 않게 준비한 것이 오늘 빛을 봅니다. 조용히 밀고 나가세요.",
+        "취향·감각이 값을 하는 날입니다. 고른 것에 자신을 가져도 됩니다.",
+        "사람을 만나면 분위기가 부드럽게 풀립니다. 먼저 인사해 보세요."
+      ],
+      cau: ["남의 기분을 지나치게 살피다 내 일을 놓치기 쉽습니다.",
+        "결정을 미루면 기회가 지나갑니다. 작은 것부터 정하세요."] },
+    { n: "용", el: "토", who: "판을 키우는 스케일형",
+      says: [
+        "큰 그림을 말해도 어색하지 않은 날입니다. 계획을 꺼내 놓으세요.",
+        "도와주겠다는 사람이 나타납니다. 거절하지 말고 조건을 맞춰 보세요.",
+        "미뤄 둔 제안에 답을 하면 생각보다 큰 반응이 옵니다."
+      ],
+      cau: ["기대를 크게 말한 만큼 실행이 따라야 합니다.",
+        "감정이 앞서 지르면 손해입니다. 하루 뒤로 미루세요."] },
+    { n: "뱀", el: "화", who: "조용히 계산하는 전략가",
+      says: [
+        "겉으로 드러내지 않고 준비한 일이 오늘 자리를 잡습니다.",
+        "돈의 흐름이 잘 보이는 날입니다. 새는 곳 하나를 막아 보세요.",
+        "직감이 맞습니다. 다만 결정은 확인한 뒤에 하세요."
+      ],
+      cau: ["혼자만 아는 정보가 오해를 만듭니다. 한 번은 말로 꺼내세요.",
+        "밤늦게 하는 판단은 대개 틀립니다. 아침에 다시 보세요."] },
+    { n: "말", el: "화", who: "멈추지 않는 추진력",
+      says: [
+        "속도가 붙는 날입니다. 목표를 하나로 좁히면 결과가 남습니다.",
+        "멀리 있는 사람과 연락이 닿습니다. 이 기회를 놓치지 마세요.",
+        "몸을 쓰는 일이 잘 풀립니다. 직접 나서는 쪽이 이깁니다."
+      ],
+      cau: ["브레이크 없이 달리면 실수가 생깁니다. 중간 점검을 넣으세요.",
+        "약속 시간을 한 번 더 확인하세요. 오늘은 급한 마음이 앞섭니다."] },
+    { n: "양", el: "토", who: "다정한 중재자",
+      says: [
+        "부드러운 말 한마디가 사람을 움직입니다. 오늘은 그 힘이 큽니다.",
+        "돌봄이 값으로 돌아옵니다. 챙겨 주던 일에서 답이 옵니다.",
+        "집 안 일이나 정리에 손대면 마음이 가벼워집니다."
+      ],
+      cau: ["남을 챙기다 내 몫을 놓치기 쉽습니다. 나부터 채우세요.",
+        "괜히 사는 친절은 오히려 부담입니다. 선을 지키세요."] },
+    { n: "원숭이", el: "금", who: "손재주 좋은 재치꾼",
+      says: [
+        "머리와 손이 함께 도는 날입니다. 만드는 일·고치는 일이 잘 풀립니다.",
+        "재치 있는 한마디가 분위기를 바꿉니다. 다만 대상은 골라서요.",
+        "새 도구·새 방법을 익히면 바로 써먹을 자리가 생깁니다."
+      ],
+      cau: ["농담이 지나치면 신뢰를 잃습니다. 한 번 더 생각하세요.",
+        "벌인 일이 많아 손이 모자랍니다. 두 개만 남기세요."] },
+    { n: "닭", el: "금", who: "디테일에 강한 완성도형",
+      says: [
+        "마무리에서 실력이 드러나는 날입니다. 마지막 한 줄까지 다듬으세요.",
+        "정리한 것이 값을 매깁니다. 결산·정산에 좋은 날입니다.",
+        "말로 분명히 하는 쪽이 유리합니다. 애매하게 넘기지 마세요."
+      ],
+      cau: ["완벽을 기다리다 때를 놓칩니다. 오늘은 90%에서 내놓으세요.",
+        "지적이 날카로워집니다. 사실만 말하고 사람은 건드리지 마세요."] },
+    { n: "개", el: "토", who: "의리로 움직이는 수호자",
+      says: [
+        "맡은 자리를 지키는 힘이 빛나는 날입니다. 끝까지 해내면 인정받습니다.",
+        "힘들어하는 사람을 먼저 챙기면 그 마음이 오래 남습니다.",
+        "몸을 움직이는 약속이 좋습니다. 같이 걷기만 해도 풀립니다."
+      ],
+      cau: ["의리로 떠안은 일이 과해지기 쉽습니다. 한계를 말하세요.",
+        "서운함을 쌓아 두면 터집니다. 오늘 한 번 꺼내 놓으세요."] },
+    { n: "돼지", el: "수", who: "넉넉하게 담아내는 복덩이",
+      says: [
+        "먹고 나누는 자리에 복이 붙습니다. 좋은 사람과 한 끼 하세요.",
+        "들어오는 돈이 있습니다. 작은 것도 기록해 두면 커집니다.",
+        "마음이 넉넉해지는 날입니다. 미뤄 둔 호의에 답해 보세요."
+      ],
+      cau: ["넉넉함이 지나치면 흐려집니다. 경계를 하나 정하세요.",
+        "먹는 것으로 스트레스를 풀기 쉽습니다. 양을 정해 두세요."] }
+  ];
+
+  var COLORS = ["아쿠아", "코랄", "샌드", "라벤더", "민트", "크림", "살구", "세이지"];
+  var NUMS = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
+  var TIMES = ["오전 9~11시", "점심 무렵", "오후 2~4시", "해질녘", "저녁 9시 이후"];
+
+  /* 같은 띠 안에서 날짜만 바뀌어도 값이 달라지도록 */
+  function seedOf(b) {
+    var d = new Date();
+    return (d.getFullYear() * 372 + (d.getMonth() + 1) * 31 + d.getDate()) * 7 + b * 13;
+  }
+  /* 삼합 짝(잘 맞는 띠) · 충(부딪히는 띠) */
+  function mateOf(b) { return [(b + 4) % 12, (b + 8) % 12]; }
+
+  function svgOf(b, size) {
+    return window.getZodiacSvg ? window.getZodiacSvg(b, size) : "";
+  }
+
+  function detailHtml(b) {
+    var d = DDI[b], s = seedOf(b);
+    var score = 62 + (s % 35);
+    var say = d.says[s % d.says.length];
+    var cau = d.cau[s % 2];
+    var col = COLORS[s % COLORS.length];
+    var num = NUMS[(s + b) % NUMS.length];
+    var tim = TIMES[(s + b * 2) % TIMES.length];
+    var mates = mateOf(b).map(function (x) { return DDI[x].n + "(" + HAN[x] + ")"; }).join(" · ");
+    var clash = DDI[(b + 6) % 12].n + "(" + HAN[(b + 6) % 12] + ")";
+
+    return '<div class="ddi-top">' +
+      '<span class="cv">' + svgOf(b, 54) + '</span>' +
+      '<div class="ddi-who"><b>' + d.n + '띠 · ' + d.who + '</b><span>' + HAN[b] + ' · ' + d.el + ' 기운</span></div>' +
+      '<span class="ddi-score">' + score + '점</span>' +
+      '</div>' +
+      '<p class="ddi-say">' + say + '</p>' +
+      '<div class="ddi-luck">' +
+      '<div><span>행운 색</span><b>' + col + '</b></div>' +
+      '<div><span>행운 숫자</span><b>' + num + '</b></div>' +
+      '<div><span>행운 시간</span><b>' + tim + '</b></div>' +
+      '</div>' +
+      '<p class="ddi-line"><b>주의</b> · ' + cau + '</p>' +
+      '<p class="ddi-line"><b>궁합</b> · 잘 맞는 띠 ' + mates + ' / 부딪히는 띠 ' + clash + '</p>';
+  }
+
+  var picked = null;
+
+  window.renderDdi = function (sel) {
+    var box = document.getElementById("ddiBox");
+    var grid = document.getElementById("ddiGrid");
+    var det = document.getElementById("ddiDetail");
+    if (!box || !grid || !det) return;
+    box.classList.remove("hidden");
+
+    if (sel === null || sel === undefined) sel = picked;
+    if (sel === null || sel === undefined) sel = new Date().getDate() % 12;
+    picked = sel;
+
+    var h = "";
+    for (var i = 0; i < 12; i++) {
+      h += '<button type="button" class="ddi-chip' + (i === sel ? " on" : "") + '" data-ddi="' + i + '">' +
+        '<span class="cv">' + svgOf(i, 40) + '</span>' +
+        '<b>' + DDI[i].n + '</b><i>' + HAN[i] + '</i></button>';
+    }
+    grid.innerHTML = h;
+    det.innerHTML = detailHtml(sel);
+    det.classList.remove("hidden");
+  };
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var grid = document.getElementById("ddiGrid");
+    if (grid) {
+      grid.addEventListener("click", function (ev) {
+        var chip = ev.target.closest ? ev.target.closest("[data-ddi]") : null;
+        if (!chip) return;
+        window.renderDdi(parseInt(chip.getAttribute("data-ddi"), 10));
+      });
+    }
+
+    /* 홈 12지 스트립 → 그 띠의 오늘 운세 바로 보기 */
+    var strip = document.getElementById("zStrip");
+    if (strip) {
+      strip.addEventListener("click", function (ev) {
+        var tile = ev.target.closest ? ev.target.closest(".z-tile") : null;
+        if (!tile || tile.getAttribute("data-b") === null) return;
+        picked = parseInt(tile.getAttribute("data-b"), 10);
+        if (window.openMenu) window.openMenu("daily");
+        var btn = document.getElementById("runMenuBtn");
+        if (btn) btn.click();
+      });
+    }
   });
 })();
 </script>
