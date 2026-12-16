@@ -2172,6 +2172,7 @@
    · 팔다리 없는 한 덩어리 젤리 몸통 + 귀·뿔만 살짝 튀어나온 형태
    · 넓은 얼굴 가운데 콩눈 두 개 + 작은 웃음 + 연한 볼터치
    · 깨끗한 단색 파스텔 + 아주 얇은 톤 테두리 (무광 플랫)
+   · 19px에서도 실루엣만으로 무슨 동물인지 알아보게 특징을 크게
    =================================================================== */
 (function () {
   "use strict";
@@ -2191,7 +2192,7 @@
     { b: "#BFE7D8", e: "#93C9B6" }, /* 辰 용 · 제이드 */
     { b: "#CFE6C0", e: "#A6C795" }, /* 巳 뱀 · 세이지 */
     { b: "#EED3A9", e: "#CFAF7E" }, /* 午 말 · 샌드 */
-    { b: "#F8EFE1", e: "#DCC9AE" }, /* 未 양 · 크림 */
+    { b: "#FFFFFF", e: "#E2D3BA" }, /* 未 양 · 흰 양털 */
     { b: "#DDC0A2", e: "#BD9C7B" }, /* 申 원숭이 · 탄 */
     { b: "#FBE9AF", e: "#DFC97C" }, /* 酉 닭 · 버터 */
     { b: "#E6D9C8", e: "#C8B7A2" }, /* 戌 개 · 토프 */
@@ -2212,10 +2213,10 @@
     }).join("");
   }
 
-  function blush(y, op) {
-    var yy = y || 39.8, o = (op === undefined ? 0.5 : op);
-    return '<ellipse cx="18.4" cy="' + yy + '" rx="3.2" ry="1.9" fill="' + BLUSH + '" opacity="' + o + '"/>' +
-      '<ellipse cx="45.6" cy="' + yy + '" rx="3.2" ry="1.9" fill="' + BLUSH + '" opacity="' + o + '"/>';
+  function blush(y, op, dx) {
+    var yy = (y === undefined ? 39.8 : y), o = (op === undefined ? 0.5 : op), d = (dx === undefined ? 13.6 : dx);
+    return '<ellipse cx="' + (32 - d) + '" cy="' + yy + '" rx="3.2" ry="1.9" fill="' + BLUSH + '" opacity="' + o + '"/>' +
+      '<ellipse cx="' + (32 + d) + '" cy="' + yy + '" rx="3.2" ry="1.9" fill="' + BLUSH + '" opacity="' + o + '"/>';
   }
 
   function smile(y, hw) {
@@ -2224,9 +2225,60 @@
       ' 0" stroke="' + EYE + '" stroke-width="1.5" fill="none" stroke-linecap="round"/>';
   }
 
+  /* 고양이 입 「ω」 — 입꼬리가 살짝 올라간 두 개의 아치 */
+  function wMouth(y, w, sw) {
+    var yy = y || 40.4, ww = w || 2.3, s = sw || 1.4;
+    return '<path d="M' + (32 - ww * 2) + ' ' + yy + 'q' + ww + ' ' + (ww * 0.75) + ' ' + ww + ' 0' +
+      'q' + ww + ' ' + (ww * 0.75) + ' ' + ww + ' 0" stroke="' + EYE + '" stroke-width="' + s +
+      '" fill="none" stroke-linecap="round"/>';
+  }
+
   function strokePath(d, color, w) {
     return '<path d="' + d + '" stroke="' + color + '" stroke-width="' + w +
       '" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+
+  /* 두툼한 관(管) — 안쪽 색 core, 바깥 테두리 edge. 뿔·갈기 줄기에 사용 */
+  function tube(d, core, edge, w) {
+    return strokePath(d, edge, w + 1.3) + strokePath(d, core, w);
+  }
+
+  /* 타원 둘레 한 구간을 따라 놓인 등글등글 띠 — 갈기·테두리 털
+     테두리 덩어리를 깐 뒤 같은 원을 테두리 없이 다시 채워 안쪽 선을 지운다 */
+  function arcBand(cx, cy, rx, ry, a0, a1, n, r, fill, edge) {
+    var c = "", i, t;
+    for (i = 0; i < n; i++) {
+      t = a0 + (a1 - a0) * (n === 1 ? 0 : i / (n - 1));
+      c += '<circle cx="' + (cx + rx * Math.cos(t)).toFixed(2) + '" cy="' + (cy + ry * Math.sin(t)).toFixed(2) + '" r="' + r + '"/>';
+    }
+    return '<g fill="' + edge + '" stroke="' + edge + '" stroke-width="2.2">' + c + '</g>' +
+      '<g fill="' + fill + '" stroke="none">' + c + '</g>';
+  }
+
+  /* 갈기·털 술 — 타원 테두리에서 바깥으로 뻘은 삼각 술들 (base는 몸 뒤로 가려짐) */
+  function tufts(cx, cy, rx, ry, a0, a1, n, len, fill, edge) {
+    function pt(ang, dx) {
+      return (cx + (rx + dx) * Math.cos(ang)).toFixed(2) + " " + (cy + (ry + dx) * Math.sin(ang)).toFixed(2);
+    }
+    var out = "", i, t;
+    for (i = 0; i < n; i++) {
+      t = a0 + (a1 - a0) * (n === 1 ? 0 : i / (n - 1));
+      out += '<path d="M' + pt(t - 0.20, 0) + 'L' + pt(t, len) + 'L' + pt(t + 0.20, 0) + 'Z" fill="' + fill +
+        '" stroke="' + edge + '" stroke-width="1.1" stroke-linejoin="round"/>';
+    }
+    return out;
+  }
+
+  /* 구름(스캘럽) 링 — 안쪽 선이 안 보이게 테두리 덩어리 위에 같은 원을 다시 채움 */
+  function woolRing(cx, cy, R, r, n, fill, edge) {
+    var c = "", i, a;
+    for (i = 0; i < n; i++) {
+      a = Math.PI * 2 * i / n;
+      c += '<circle cx="' + (cx + R * Math.cos(a)).toFixed(2) + '" cy="' + (cy + R * Math.sin(a)).toFixed(2) +
+        '" r="' + r + '"/>';
+    }
+    return '<g fill="' + edge + '" stroke="' + edge + '" stroke-width="2.6">' + c + '</g>' +
+      '<g fill="' + fill + '" stroke="none">' + c + '</g>';
   }
 
   /* ---------- 동물별 포인트 (back = 몸 뒤 · front = 몸 위) ---------- */
@@ -2240,21 +2292,48 @@
           '<circle cx="45" cy="13.6" r="3.1" fill="#F7C6CC"/>'
       };
     },
-    /* 1 丑 소 — 작은 뿔 2개 (뿔은 살짝 진한 톤) */
+    /* 1 丑 소 — 큰 반달 뿔 2개 + 옆으로 뻗은 귀 + 연분홍 큰 주둥이 */
     function (P) {
+      var HORN = "#FFF8E9", HEDGE = "#DFC9A0", IN = "#F9C6C6";
+      /* 두툽고 둥근 끝의 반달 뿔 — 바깥으로 강하게 휘어진다 */
+      var H = tube("M22.6 25.2C17.8 24.6 13.8 21.4 11.6 16.6", HORN, HEDGE, 5.2);
+      var LH = null, RH = null;
+      var HORN_MARK = H + '<g transform="translate(64,0) scale(-1,1)">' + H + '</g>';
       return {
-        back: '<path d="M22.2 18c-3-1-4.8-3.6-4.4-6.6 2.4.4 4.6 2 5.8 4.4z" fill="#DCBE91"/>' +
-          '<path d="M41.8 18c3-1 4.8-3.6 4.4-6.6-2.4.4-4.6 2-5.8 4.4z" fill="#DCBE91"/>'
+        back: HORN_MARK +
+          '<ellipse cx="10.4" cy="38.6" rx="8" ry="4.2" fill="' + P.b + '" stroke="' + P.e + '" stroke-width="1.15" transform="rotate(-16 10.4 38.6)"/>' +
+          '<ellipse cx="53.6" cy="38.6" rx="8" ry="4.2" fill="' + P.b + '" stroke="' + P.e + '" stroke-width="1.15" transform="rotate(16 53.6 38.6)"/>' +
+          '<ellipse cx="9.6" cy="38.8" rx="4.6" ry="2" fill="' + IN + '" transform="rotate(-16 9.6 38.8)"/>' +
+          '<ellipse cx="54.4" cy="38.8" rx="4.6" ry="2" fill="' + IN + '" transform="rotate(16 54.4 38.8)"/>',
+        front: '<ellipse cx="32" cy="44.4" rx="9.8" ry="6.6" fill="#F9C9C9" stroke="#E7A9A9" stroke-width="1.2"/>' +
+          '<ellipse cx="28.7" cy="44.4" rx="1.15" ry="1.5" fill="#D98A8A"/>' +
+          '<ellipse cx="35.3" cy="44.4" rx="1.15" ry="1.5" fill="#D98A8A"/>',
+        eyeY: 33.4,
+        noMouth: true,
+        blushY: 39.4
       };
     },
-    /* 2 寅 호랑이 — 둥근 귀 + 이마 줄 2개 */
+    /* 2 寅 호랑이 — 이마 3줄 + 볼 줄무늬 + 하얀 주둥이 패치 */
     function (P) {
+      var ST = "#D2793C";
       return {
-        back: '<circle cx="19.4" cy="15.2" r="6.2" fill="' + P.b + '"/>' +
-          '<circle cx="44.6" cy="15.2" r="6.2" fill="' + P.b + '"/>' +
-          '<circle cx="19.4" cy="14.2" r="2.8" fill="#FFF3E6"/>' +
-          '<circle cx="44.6" cy="14.2" r="2.8" fill="#FFF3E6"/>',
-        front: strokePath("M29.4 23.6v3.8M34.6 23.6v3.8", P.e, 1.6)
+        back: '<circle cx="19.4" cy="15.2" r="6.2" fill="' + P.b + '" stroke="' + P.e + '" stroke-width="1.15"/>' +
+          '<circle cx="44.6" cy="15.2" r="6.2" fill="' + P.b + '" stroke="' + P.e + '" stroke-width="1.15"/>' +
+          '<circle cx="19.4" cy="14.4" r="2.9" fill="#FFF3E6"/>' +
+          '<circle cx="44.6" cy="14.4" r="2.9" fill="#FFF3E6"/>',
+        front: /* 이마 무늬 */
+          strokePath("M27.2 21.8v4.2M32 20.8v5.4M36.8 21.8v4.2", ST, 2.4) +
+          /* 볼 줄무늬 */
+          strokePath("M19.6 37.6l5.4 1.6M19.8 41.8l5 1.9", ST, 1.9) +
+          strokePath("M44.4 37.6l-5.4 1.6M44.2 41.8l-5 1.9", ST, 1.9) +
+          /* 하얀 주둥이 패치 + 코 */
+          '<ellipse cx="32" cy="43.4" rx="8.6" ry="5.4" fill="#FFF7EE" stroke="#EFCBA8" stroke-width="1.1"/>' +
+          '<path d="M32 38.9l2 2.3h-4z" fill="#8A5A3C"/>' +
+          wMouth(42.4, 2.1, 1.35),
+        eyeY: 32.4,
+        noMouth: true,
+        blushY: 38.2,
+        blushDx: 14.2
       };
     },
     /* 3 卯 토끼 — 긴 귀 */
@@ -2270,13 +2349,24 @@
         mouthW: 2.2
       };
     },
-    /* 4 辰 용 — 작은 뿔 + 볼 지느러미 */
+    /* 4 辰 용 — 사슴뿔 2개 + 양옆 잔 수염 */
     function (P) {
+      var HORN = "#F7EFDD", HEDGE = "#C2B491";
+      /* 사슴뿔 — 줄기 하나에 가지 하나, 두팀하게 */
+      var ANT = tube("M25 20.8C23.4 15.8 22.4 10.4 21.4 5", HORN, HEDGE, 4.4) +
+        tube("M23.2 12.6C20.4 10.4 17.6 9 14.8 8.2", HORN, HEDGE, 3.2);
       return {
-        back: '<path d="M23.6 16.4c-2.4-2.2-3-5.4-1.6-7.4 2.1.5 3.8 2.2 4.6 4.4z" fill="' + P.b + '"/>' +
-          '<path d="M40.4 16.4c2.4-2.2 3-5.4 1.6-7.4-2.1.5-3.8 2.2-4.6 4.4z" fill="' + P.b + '"/>' +
-          '<path d="M10.8 37.4 3.6 33.6l6.2-2.6z" fill="' + P.b + '"/>' +
-          '<path d="M53.2 37.4 60.4 33.6l-6.2-2.6z" fill="' + P.b + '"/>'
+        back: ANT + '<g transform="translate(64,0) scale(-1,1)">' + ANT + '</g>' +
+          '<path d="M13.4 34.4 5.2 31.8l6.6-3.4z" fill="' + P.b + '" stroke="' + P.e + '" stroke-width="1.1"/>' +
+          '<path d="M50.6 34.4 58.8 31.8l-6.6-3.4z" fill="' + P.b + '" stroke="' + P.e + '" stroke-width="1.1"/>',
+        front: '<ellipse cx="32" cy="43.6" rx="7.6" ry="4.6" fill="#FFFFFF" opacity=".55"/>' +
+          '<ellipse cx="29.4" cy="42.6" rx="1.05" ry="1.3" fill="' + P.e + '"/>' +
+          '<ellipse cx="34.6" cy="42.6" rx="1.05" ry="1.3" fill="' + P.e + '"/>' +
+          strokePath("M24.4 45c-3.4.4-6-1-7-2.6M39.6 45c3.4.4 6-1 7-2.6", P.e, 1.5),
+        eyeY: 33.8,
+        mouthY: 47.2,
+        mouthW: 2.1,
+        blushY: 38.6
       };
     },
     /* 5 巳 뱀 — 동글 머리 + 갈라진 혀 */
@@ -2289,25 +2379,53 @@
         blushY: 38.6
       };
     },
-    /* 6 午 말 — 작은 귀 + 앞머리 갈기 */
+    /* 6 午 말 — 말 귀 2개 + 한쪽으로 넘긴 갈기 + 흰 급소 + 연한 주둥이 */
     function (P) {
+      var MANE = "#CE9A5C", MEDGE = "#AE7C3E";
+      /* 갈기 — 머리 오른쪽 둘레에서 바깥으로 뻗은 술 */
+      /* 갈기 — 정수리에서 오른쪽으로 흘러내리는 등글등글 갈기 띠 (머리 뒤) */
+      var MANE_TUFTS = arcBand(32, 35, 19.6, 21.8, -1.5, 0.42, 9, 4.4, MANE, MEDGE);
       return {
-        back: '<path d="M22.6 17.6 25 8.8l3.6 7.6z" fill="' + P.b + '"/>' +
-          '<path d="M41.4 17.6 39 8.8l-3.6 7.6z" fill="' + P.b + '"/>',
-        front: strokePath("M31.6 15.6c2.8.2 5.2 1.6 6.4 3.8", P.e, 2.1) +
-          strokePath("M30 15.8c1.5.6 2.8 1.6 3.8 2.8", P.e, 1.4)
+        body: '<path d="M32 12.2C44.4 12.2 52.6 22.4 52.6 35.4C52.6 49 44.8 57.8 32 57.8C19.2 57.8 11.4 49 11.4 35.4C11.4 22.4 19.6 12.2 32 12.2Z" fill="' + P.b + '" stroke="' + P.e + '" stroke-width="1.3" stroke-linejoin="round"/>',
+        back: MANE_TUFTS +
+          '<path d="M21.6 21C19 17 18.8 12 21 8.6c3 1.6 4.8 4.6 5.2 8.2z" fill="' + P.b + '" stroke="' + P.e + '" stroke-width="1.15" stroke-linejoin="round"/>' +
+          '<path d="M42.4 21C45 17 45.2 12 43 8.6c-3 1.6-4.8 4.6-5.2 8.2z" fill="' + P.b + '" stroke="' + P.e + '" stroke-width="1.15" stroke-linejoin="round"/>' +
+          '<path d="M23.6 18.2c-.4-2 .2-4 1.6-5.8M40.4 18.2c.4-2-.2-4-1.6-5.8" stroke="#F9EBD4" stroke-width="1.7" fill="none" stroke-linecap="round"/>',
+        front: /* 흰 급소 — 이마에서 주둥이까지 */
+          '<path d="M32.2 17.4c-1.1 0-1.9.9-1.8 2l1.1 17.2c.1 1.1.6 1.9 1.1 1.9s1-.8 1.1-1.9l1.1-17.2c.1-1.1-.7-2-1.8-2z" fill="#FBF0DA" opacity=".95"/>' +
+          /* 연한 주둥이 패치 + 콧구멍 */
+          '<ellipse cx="32" cy="46.6" rx="8.8" ry="5.6" fill="#F9EBD4" stroke="#DCC29A" stroke-width="1.1"/>' +
+          '<ellipse cx="28.6" cy="46.2" rx="1.05" ry="1.35" fill="' + MEDGE + '"/>' +
+          '<ellipse cx="35.4" cy="46.2" rx="1.05" ry="1.35" fill="' + MEDGE + '"/>' +
+          '<path d="M30.6 49.4q1.4 1.2 2.8 0" stroke="#C08A4E" stroke-width="1.2" fill="none" stroke-linecap="round"/>',
+        eyeY: 31.6,
+        eyeDx: 8.2,
+        noMouth: true,
+        blushY: 38.4,
+        blushDx: 14.8
       };
     },
-    /* 7 未 양 — 몽글몽글 구름 털 (잔 물결을 한 덩어리로) */
+    /* 7 未 양 — 머리 전체가 복슬복슬 흰 구름 털 + 그 안 크림 얼굴 + 처진 귀 */
     function (P) {
-      var pts = [[16.4, 19.4, 4.6], [20.2, 13.4, 5], [25.4, 9.6, 5], [32, 8, 5.2],
-        [38.6, 9.6, 5], [43.8, 13.4, 5], [47.6, 19.4, 4.6]];
-      var c = pts.map(function (p) {
-        return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + p[2] + '"/>';
-      }).join("");
+      var WOOL = "#FFFFFF", WEDGE = "#E3D4BA", FACE = "#F6E5C7", FEDGE = "#DFC39B",
+        EAR = "#F3DFBE", EARIN = "#F7C3C8", NOSE = "#F2A7AD";
       return {
-        front: '<g fill="' + P.e + '" stroke="' + P.e + '" stroke-width="1.9">' + c + '</g>' +
-          '<g fill="#FFFFFF" stroke="none">' + c + '</g>'
+        noBody: true,
+        body: woolRing(32, 33.4, 16.2, 6.2, 12, WOOL, WEDGE),
+        front: /* 처진 귀 — 털 위에 얹어 어느 크기에서도 귀인 게 보이게 */
+          '<ellipse cx="13.4" cy="40.8" rx="7" ry="3.9" fill="' + EAR + '" stroke="' + FEDGE + '" stroke-width="1.2" transform="rotate(-32 13.4 40.8)"/>' +
+          '<ellipse cx="50.6" cy="40.8" rx="7" ry="3.9" fill="' + EAR + '" stroke="' + FEDGE + '" stroke-width="1.2" transform="rotate(32 50.6 40.8)"/>' +
+          '<ellipse cx="13.6" cy="40.9" rx="3.9" ry="1.9" fill="' + EARIN + '" transform="rotate(-32 13.6 40.9)"/>' +
+          '<ellipse cx="50.4" cy="40.9" rx="3.9" ry="1.9" fill="' + EARIN + '" transform="rotate(32 50.4 40.9)"/>' +
+          '<ellipse cx="32" cy="36" rx="12.2" ry="11.6" fill="' + FACE + '" stroke="' + FEDGE + '" stroke-width="1.25"/>' +
+          '<ellipse cx="32" cy="37.4" rx="2.1" ry="1.5" fill="' + NOSE + '"/>' +
+          '<path d="M32 39.2v1.4" stroke="' + EYE + '" stroke-width="1.2" stroke-linecap="round"/>' +
+          wMouth(41.4, 1.9, 1.25),
+        eyeY: 32.6,
+        eyeDx: 6.4,
+        noMouth: true,
+        blushY: 38.6,
+        blushDx: 9.4
       };
     },
     /* 8 申 원숭이 — 양옆 큰 귀 */
@@ -2369,14 +2487,17 @@
     if (tiny) {
       face = eyes(34.4, 7.2, s < 18 ? 1.35 : 1.2);
     } else {
-      face = eyes(d.eyeY || 34.6, d.dx || 7.6) +
-        (d.noBlush ? "" : blush(d.blushY)) +
+      face = eyes(d.eyeY || 34.6, d.eyeDx || d.dx || 7.6) +
+        (d.noBlush ? "" : blush(d.blushY, undefined, d.blushDx)) +
         (d.noMouth ? "" : smile(d.mouthY, d.mouthW));
     }
+    var bodyMarkup = d.body
+      ? d.body
+      : '<path d="' + BODY + '" fill="' + P.b + '" stroke="' + P.e + '" stroke-width="1.3" stroke-linejoin="round"/>';
     return '<svg viewBox="0 0 64 64" width="' + s + '" height="' + s + '" fill="none" role="img" aria-label="' +
       NAMES[idx] + '띠">' + bg +
       '<g stroke="' + P.e + '" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round">' + (d.back || "") + '</g>' +
-      '<path d="' + BODY + '" fill="' + P.b + '" stroke="' + P.e + '" stroke-width="1.3" stroke-linejoin="round"/>' +
+      bodyMarkup +
       (d.front || "") + face +
       '</svg>';
   }
@@ -2385,6 +2506,7 @@
   window.ZODIAC_NAMES = NAMES;
   window.ZODIAC_HAN = HAN;
 })();
+
 </script>
 
 <script>
