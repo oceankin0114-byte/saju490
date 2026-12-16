@@ -2364,10 +2364,10 @@
     var tiny = s < 22;
     var bg = opts.bg
       ? '<circle cx="32" cy="34" r="30.5" fill="' + (opts.bgColor || "#E7F6F6") + '"/>'
-      : "";
+      : (s < 24 ? '<circle cx="32" cy="34" r="29" fill="rgba(255,255,255,.62)"/>' : "");
     var face;
     if (tiny) {
-      face = eyes(34.4, 7.2, 1.2);
+      face = eyes(34.4, 7.2, s < 18 ? 1.35 : 1.2);
     } else {
       face = eyes(d.eyeY || 34.6, d.dx || 7.6) +
         (d.noBlush ? "" : blush(d.blushY)) +
@@ -5445,9 +5445,13 @@
     grid.innerHTML = h;
     var cur = grid.querySelector('[data-ddi="' + sel + '"]');
     if (cur) {
-      var gr = grid.getBoundingClientRect(), cr = cur.getBoundingClientRect();
-      var delta = (cr.left - gr.left) - (grid.clientWidth - cur.offsetWidth) / 2;
-      grid.scrollLeft = Math.max(0, grid.scrollLeft + delta);
+      /* outputArea 가 열린 뒤(레이아웃 완료 후) 선택한 띠를 가운데로 */
+      setTimeout(function () {
+        if (!grid.clientWidth) return;
+        var gr = grid.getBoundingClientRect(), cr = cur.getBoundingClientRect();
+        var delta = (cr.left - gr.left) - (grid.clientWidth - cur.offsetWidth) / 2;
+        grid.scrollLeft = Math.max(0, grid.scrollLeft + delta);
+      }, 30);
     }
     det.innerHTML = detailHtml(sel);
     det.classList.remove("hidden");
