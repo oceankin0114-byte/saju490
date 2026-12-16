@@ -704,7 +704,7 @@
     /* 4기둥 표 */
     .mans-table {
       display: grid;
-      grid-template-columns: 36px repeat(4, minmax(0, 1fr));
+      grid-template-columns: 40px repeat(4, minmax(0, 1fr));
       gap: 4px;
       align-items: center;
     }
@@ -1039,6 +1039,8 @@
       cursor: pointer;
     }
     .ratio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; }
+    .ratio-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .ratio-col { display: grid; gap: 6px; align-content: start; }
     .ratio-card {
       border-radius: 12px;
       padding: 9px 10px;
@@ -1080,7 +1082,7 @@
       padding: 7px 9px;
       letter-spacing: 0;
     }
-    .corr-row.wide { grid-template-columns: 108px minmax(0, 1fr); }
+    .corr-row.wide { grid-template-columns: 128px minmax(0, 1fr); }
     .corr-row .ck { color: var(--aqua-deep); font-weight: 800; }
     .corr-row .cv { font-variant-numeric: tabular-nums; color: var(--ink); }
     .corr-row .cd { color: var(--ink-soft); font-weight: 700; }
@@ -1351,7 +1353,8 @@
       min-width: 0;
     }
     .wb-k { display: block; font-size: 9px; font-weight: 800; color: var(--aqua-deep); letter-spacing: 0.02em; }
-    .winter-box b { display: block; font-size: 12px; color: var(--ink); margin: 2px 0 4px; letter-spacing: -0.01em; }
+    .winter-box > b { display: block; font-size: 12px; color: var(--ink); margin: 2px 0 4px; letter-spacing: -0.01em; }
+    .winter-box p b { display: inline; font-size: inherit; color: var(--ink); margin: 0; }
     .winter-box p { margin: 0; font-size: 10.5px; line-height: 1.55; color: var(--ink-soft); }
 
     .month-row {
@@ -1435,9 +1438,10 @@
               <circle cx="50" cy="54" r="22" fill="#CFEFF0"/>
               <polygon points="32,38 38,22 46,35" fill="#CFEFF0"/>
               <polygon points="68,38 62,22 54,35" fill="#CFEFF0"/>
-              <rect x="35" y="46" width="12" height="8" rx="3" fill="#162A2C"/>
-              <rect x="53" y="46" width="12" height="8" rx="3" fill="#162A2C"/>
-              <line x1="47" y1="50" x2="53" y2="50" stroke="#162A2C" stroke-width="2"/>
+              <ellipse cx="41" cy="50" rx="5" ry="6" fill="#162A2C"/>
+              <ellipse cx="59" cy="50" rx="5" ry="6" fill="#162A2C"/>
+              <circle cx="42.6" cy="47.6" r="1.7" fill="#FFFFFF"/>
+              <circle cx="60.6" cy="47.6" r="1.7" fill="#FFFFFF"/>
               <path d="M46 61Q50 65 54 61" stroke="#2B8E93" stroke-width="2.5" fill="none" stroke-linecap="round"/>
             </svg>
           </div>
@@ -1453,11 +1457,7 @@
         <button type="button" class="m-card" style="background:var(--card-pink);" data-menu="newyear">
           <div class="m-art">
             <span class="tag-new">NEW!</span>
-            <svg width="88" height="88" viewBox="0 0 100 100">
-              <rect x="14" y="14" width="72" height="72" rx="22" fill="#FFFFFF" stroke="#162A2C" stroke-width="2.5"/>
-              <text x="50" y="38" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#2B8E93">2027</text>
-              <text x="50" y="64" text-anchor="middle" font-size="30">🐐</text>
-            </svg>
+            <div id="nyMascot" style="line-height:0"></div>
           </div>
           <div>
             <div class="m-head">
@@ -2884,7 +2884,7 @@
         return;
       }
       var el = BEL[p.branch];
-      h += '<div class="pc elbg-' + ELCN[el] + '"><span class="pc-zi">' + window.getZodiacSvg(p.branch, 15) + '</span>' +
+      h += '<div class="pc elbg-' + ELCN[el] + '"><span class="pc-zi">' + window.getZodiacSvg(p.branch, 16) + '</span>' +
         '<div class="hj">' + BH[p.branch] + '</div><div class="el">' + (BYANG[p.branch] ? "+" : "-") + el + '</div></div>';
     });
 
@@ -2927,7 +2927,7 @@
 
     var h = '<svg viewBox="0 0 340 320" width="100%" role="img" aria-label="오행 상생상극 다이어그램" style="display:block;max-width:400px;margin:0 auto">';
     h += '<defs>';
-    h += '<marker id="msArrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a7fa5"/></marker>';
+    h += '<marker id="msArrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a7fa5"/></marker>';
     h += '<marker id="msArrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8433a"/></marker>';
     h += '</defs>';
 
@@ -2943,19 +2943,19 @@
     /* 상생: 토→금→수→목→화→토 */
     var genSeq = ["토", "금", "수", "목", "화"];
     for (var i = 0; i < 5; i++) {
-      h += arrow(pts[genSeq[i]], pts[genSeq[(i + 1) % 5]], "#4a7fa5", "msArrB", 1.9, 0.85);
+      h += arrow(pts[genSeq[i]], pts[genSeq[(i + 1) % 5]], "#4a7fa5", "msArrB", 2.4, 1);
     }
     /* 상극: 토→수→화→금→목→토 */
     var ctrSeq = ["토", "수", "화", "금", "목"];
     for (var j = 0; j < 5; j++) {
-      h += arrow(pts[ctrSeq[j]], pts[ctrSeq[(j + 1) % 5]], "#b8433a", "msArrR", 1.6, 0.8);
+      h += arrow(pts[ctrSeq[j]], pts[ctrSeq[(j + 1) % 5]], "#b8433a", "msArrR", 2, 0.95);
     }
 
     keys.forEach(function (k) {
       var p = pts[k], pv = pct[k] || 0;
       var fh = 2 * r * (pv / 100);
       var dmEl = SEL[ch.dS];
-      h += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + r + '" fill="#fffdf7" stroke="#e8e1d2" stroke-width="1.5"/>';
+      h += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + r + '" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>';
       if (pv > 0.2) {
         var cid = "msClip" + ELCN[k];
         h += '<clipPath id="' + cid + '"><circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + r + '"/></clipPath>';
@@ -2987,29 +2987,29 @@
     /* 눈금 */
     [0, 5, 10, 15, 20, 25].forEach(function (v) {
       var y = baseY - (v / maxShare) * 122;
-      h += '<text x="20" y="' + (y + 3).toFixed(1) + '" text-anchor="end" font-family="Pretendard,sans-serif" font-size="9" font-weight="700" fill="#a09889">' + v + '</text>';
+      h += '<text x="20" y="' + (y + 3).toFixed(1) + '" text-anchor="end" font-family="Pretendard,sans-serif" font-size="9" font-weight="700" fill="var(--ink-soft)">' + v + '</text>';
     });
     /* 막대 */
     vals.forEach(function (v, i) {
       var x = left + i * (bw + gap);
       var hh = (v / maxShare) * 122;
-      h += '<rect x="' + x + '" y="' + (baseY - hh).toFixed(1) + '" width="' + bw + '" height="' + hh.toFixed(1) + '" rx="7" fill="#f0ece3"/>';
+      h += '<rect x="' + x + '" y="' + (baseY - hh).toFixed(1) + '" width="' + bw + '" height="' + hh.toFixed(1) + '" rx="7" fill="var(--surface-soft)"/>';
     });
     /* 곡선 */
     var poly = pts.map(function (p) { return p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ");
-    h += '<polyline points="' + poly + '" fill="none" stroke="#3b342c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
+    h += '<polyline points="' + poly + '" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
     /* 나 마커 */
     var me = pts[stageIdx];
-    h += '<circle cx="' + me.x.toFixed(1) + '" cy="' + me.y.toFixed(1) + '" r="5" fill="#3b342c"/>';
-    h += '<text x="' + (me.x + 1).toFixed(1) + '" y="' + (me.y + 17).toFixed(1) + '" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="11" font-weight="800" fill="#3b342c">나</text>';
+    h += '<circle cx="' + me.x.toFixed(1) + '" cy="' + me.y.toFixed(1) + '" r="5" fill="var(--ink)"/>';
+    h += '<text x="' + (me.x + 1).toFixed(1) + '" y="' + (me.y + 17).toFixed(1) + '" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="11" font-weight="800" fill="var(--ink)">나</text>';
     /* 라벨 */
     STAGES.forEach(function (s, i) {
       var x = left + i * (bw + gap) + bw / 2;
       if (s.length > 3) {
-        h += '<text x="' + x + '" y="166" text-anchor="middle" font-size="8.5" font-weight="700" fill="#9a9284">' + s.slice(0, 2) + '</text>';
-        h += '<text x="' + x + '" y="177" text-anchor="middle" font-size="8.5" font-weight="700" fill="#9a9284">' + s.slice(2) + '</text>';
+        h += '<text x="' + x + '" y="166" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--ink-soft)">' + s.slice(0, 2) + '</text>';
+        h += '<text x="' + x + '" y="177" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--ink-soft)">' + s.slice(2) + '</text>';
       } else {
-        h += '<text x="' + x + '" y="172" text-anchor="middle" font-size="9" font-weight="700" fill="#9a9284">' + s + '</text>';
+        h += '<text x="' + x + '" y="172" text-anchor="middle" font-size="9" font-weight="700" fill="var(--ink-soft)">' + s + '</text>';
       }
     });
     h += '</svg>';
@@ -3058,19 +3058,19 @@
       return "적정";
     }
 
-    h += '<div class="ratio-grid">';
-    items.forEach(function (it) {
-      h += '<div class="ratio-card' + (it.pct < 0.5 ? " zero" : "") + '" style="background:' + it.color + '">' +
+    h += '<div class="ratio-cols">';
+    h += '<div class="ratio-col">' + items.map(function (it) {
+      return '<div class="ratio-card' + (it.pct < 0.5 ? " zero" : "") + '" style="background:' + it.color + '">' +
         '<span>' + it.name + ELH[ELI[it.name]] + '</span>' +
-        '<span>' + it.pct.toFixed(1) + '%</span>' +
-        '<span class="rt">' + tagOf(it, items.indexOf(it) >= 0 ? orderE : orderS) + '</span></div>';
-    });
-    ssItems.forEach(function (it) {
-      h += '<div class="ratio-card' + (it.pct < 0.5 ? " zero" : "") + '" style="background:' + it.color + '">' +
+        '<span class="rv">' + it.pct.toFixed(1) + '%</span>' +
+        '<span class="rt">' + tagOf(it, orderE) + '</span></div>';
+    }).join("") + '</div>';
+    h += '<div class="ratio-col">' + ssItems.map(function (it) {
+      return '<div class="ratio-card' + (it.pct < 0.5 ? " zero" : "") + '" style="background:' + it.color + '">' +
         '<span style="color:#fff">' + it.name + '</span>' +
-        '<span style="color:#fff">' + it.pct.toFixed(1) + '%</span>' +
-        '<span class="rt">' + tagOf(it, items.indexOf(it) >= 0 ? orderE : orderS) + '</span></div>';
-    });
+        '<span class="rv" style="color:#fff">' + it.pct.toFixed(1) + '%</span>' +
+        '<span class="rt">' + tagOf(it, orderS) + '</span></div>';
+    }).join("") + '</div>';
     h += '</div>';
     return h;
   }
@@ -3356,7 +3356,8 @@
   function effHtml(eff, key) {
     var list = eff[key] || [];
     if (!list.length) {
-      return '<span class="none">내 사주에 해당하는 ' + key + '이(가) 없습니다.</span>';
+      var particle = /[가-힣]$/.test(key) && "파해".indexOf(key.slice(-1)) >= 0 ? "가" : "이";
+      return '<span class="none">내 사주에 해당하는 ' + key + particle + ' 없습니다.</span>';
     }
     return list.map(function (x) {
       return '<span class="hit"><span class="tag">' + x.tag + '</span>' + x.text + '</span>';
@@ -3928,7 +3929,12 @@
       var reversed = window.__TAROT_REV && window.__TAROT_REV[k];
       return '<button type="button" class="tcard' + (revealed ? " flipped" : "") + '" data-pick="' + k + '">' +
         '<span class="tcard-inner">' +
-        '<span class="tcard-back">' + star(50, 75, 26, 6) + '</span>' +
+        '<span class="tcard-back"><svg viewBox="0 0 100 150" width="100%" height="100%">' +
+        '<rect x="6" y="6" width="88" height="138" rx="6" fill="none" stroke="' + AQ + '" stroke-width="1" opacity="0.5"/>' +
+        star(50, 75, 26, 6) + '<circle cx="50" cy="75" r="6" fill="none" stroke="' + AQ + '" stroke-width="1.4"/>' +
+        '<circle cx="14" cy="20" r="1.2" fill="' + AQ + '" opacity="0.8"/><circle cx="86" cy="26" r="1" fill="' + AQ + '" opacity="0.7"/>' +
+        '<circle cx="20" cy="128" r="1" fill="' + AQ + '" opacity="0.7"/><circle cx="82" cy="122" r="1.2" fill="' + AQ + '" opacity="0.8"/>' +
+        '</svg></span>' +
         '<span class="tcard-front' + (reversed ? " rev" : "") + '">' + cardSvg(ci, 92) + '</span>' +
         '</span></button>';
     }).join("") + '</div>';
@@ -4040,7 +4046,7 @@
     var y = d.getUTCFullYear();
     var solstice = A.jdOf(y, 12, 22, 0, 0);
     if (jd < solstice) solstice = A.jdOf(y - 1, 12, 22, 0, 0);
-    var s11 = newMoonBefore(solstice + 15);
+    var s11 = newMoonBefore(solstice);
     /* 11월 시작 → nm 까지 몇 달 지났는지 */
     var months = Math.round((nm - s11) / 29.530588);
     var mnum = ((11 + months - 1) % 12) + 1;
@@ -4490,8 +4496,11 @@
       if (Math.abs(bb - b) === 6) rels.push(names[i] + " " + M.BH[bb] + "와 " + M.BH[b] + " 충(沖)");
       var k1 = Math.min(bb, b) + "-" + Math.max(bb, b);
       if (HAP[k1]) rels.push(names[i] + " " + M.BH[bb] + "와 " + M.BH[b] + " 육합(" + HAP[k1] + ")");
-      if (PA.concat(HAE).some(function (p) { return has(p, bb) && has(p, b); })) {
-        rels.push(names[i] + " " + M.BH[bb] + "와 " + M.BH[b] + " 파·해");
+      if (PA.some(function (p) { return has(p, bb) && has(p, b); })) {
+        rels.push(names[i] + " " + M.BH[bb] + "와 " + M.BH[b] + " 파(破)");
+      }
+      if (HAE.some(function (p) { return has(p, bb) && has(p, b); })) {
+        rels.push(names[i] + " " + M.BH[bb] + "와 " + M.BH[b] + " 해(害)");
       }
     });
     sts.forEach(function (ss, i) {
@@ -4580,7 +4589,7 @@
         var tag = "";
         if (m[2] === ys.eokbu) { tag = "좋은 달"; goodMonths.push(m[0]); }
         else if (m[2] === ys.johu) { tag = "좋은 달"; goodMonths.push(m[0]); }
-        else if (g2 === "관성" && st.stage < 4) { tag = "주의"; badMonths.push(m[0]); }
+        else if (g2 === "관성") { tag = "주의"; badMonths.push(m[0]); }
         return '<div class="month-row"><span class="mr-m">' + m[0] + '</span><span class="mr-g">' + m[1] + '</span>' +
           '<span class="mr-t">' + TAGS[g2][0] + '</span>' + (tag ? '<span class="mr-tag ' + (tag === "좋은 달" ? "good" : "bad") + '">' + tag + '</span>' : "") + '</div>';
       }).join("");
@@ -4591,7 +4600,7 @@
         '<div class="res-block"><h4>💘 애정 · 대인운</h4><p>' + d.love + '</p></div>' +
         '<div class="res-block"><h4>🩺 건강운</h4><p>' + d.health + '</p></div>' +
         '<div class="res-block"><h4>📅 1~12월 월별 운세</h4>' + rows +
-        '<p style="margin-top:8px">특히 좋은 달: <b>' + (goodMonths.join(", ") || "6월 · 10월") + '</b> / 조심할 달: <b>' + (badMonths.join(", ") || "8월") + '</b></p></div>' +
+        '<p style="margin-top:8px">특히 좋은 달: <b>' + (goodMonths.join(", ") || "6월 · 10월") + '</b> / 조심할 달: <b>' + (badMonths.join(", ") || "해당 없음") + '</b></p></div>' +
         '<div class="res-block"><h4>🍀 신비운 처방전</h4>' +
         '<p><b>행운의 색</b> ' + f.color + ' &nbsp;·&nbsp; <b>행운의 숫자</b> ' + f.num + ' &nbsp;·&nbsp; <b>행운의 방향</b> ' + f.dir + '<br/>' +
         '<b>추천 습관</b> ' + f.habit + '<br/>' +
@@ -4616,6 +4625,8 @@
   function paintHero() {
     var m = $("heroMascot");
     if (m && window.getZodiacSvg) m.innerHTML = window.getZodiacSvg(7, 126);
+    var ny = $("nyMascot");
+    if (ny && window.getZodiacSvg) ny.innerHTML = window.getZodiacSvg(7, 84, { bg: true });
     var strip = $("zStrip");
     if (strip && window.getZodiacSvg) {
       var h = "";
