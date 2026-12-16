@@ -4714,7 +4714,7 @@
         return;
       }
 
-      var common = { name: name || "손님", birth: inp.birth, hourIdx: inp.adjIdx, gender: g, opts: null };
+      var common = { name: name, birth: inp.birth, hourIdx: inp.adjIdx, gender: g, opts: null };
       var chartOpts = {
         hh: inp.hasTime ? inp.hh : null, mm: inp.mm, dayShift: inp.dayShift,
         rawHourIdx: inp.rawIdx, regionOffset: inp.trueSolar ? inp.offset : 0, jojasi: inp.jojasi
