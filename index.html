@@ -746,13 +746,10 @@
       line-height: 1.1;
     }
     .pc .pc-zi {
-      display: grid;
-      place-items: center;
-      width: 21px; height: 21px;
-      margin: 0 auto 2px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.92);
+      display: block;
       line-height: 0;
+      margin: 0 auto 1px;
+      filter: drop-shadow(0 1px 1.5px rgba(22, 42, 44, 0.3));
     }
     .pc .hj {
       font-family: "Hahmlet", "Apple SD Gothic Neo", serif;
@@ -1003,12 +1000,9 @@
       gap: 1px;
     }
     .du-mini .du-zi {
-      display: grid;
-      place-items: center;
-      width: 18px; height: 18px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.9);
+      display: block;
       line-height: 0;
+      filter: drop-shadow(0 1px 1px rgba(22, 42, 44, 0.3));
     }
     .du-mini .hj { font-family: "Hahmlet", serif; font-size: 17px; font-weight: 800; letter-spacing: 0; }
     .du-mini .el { font-size: 8.5px; font-weight: 800; opacity: 0.72; letter-spacing: 0; }
@@ -2899,7 +2893,7 @@
         return;
       }
       var el = BEL[p.branch];
-      h += '<div class="pc elbg-' + ELCN[el] + '"><span class="pc-zi">' + window.getZodiacSvg(p.branch, 16) + '</span>' +
+      h += '<div class="pc elbg-' + ELCN[el] + '"><span class="pc-zi">' + window.getZodiacSvg(p.branch, 19) + '</span>' +
         '<div class="hj">' + BH[p.branch] + '</div><div class="el">' + (BYANG[p.branch] ? "+" : "-") + el + '</div></div>';
     });
 
@@ -3098,7 +3092,7 @@
       h += '<div class="du-age">' + d.startAge + '</div>';
       h += '<div class="du-ss">' + tenGod(ch.dS, d.s) + '</div>';
       h += '<div class="du-mini elbg-' + ELCN[SEL[d.s]] + '"><div class="hj">' + SH[d.s] + '</div><div class="el">' + (SYANG[d.s] ? "+" : "-") + SEL[d.s] + '</div></div>';
-      h += '<div class="du-mini elbg-' + ELCN[BEL[d.b]] + '"><span class="du-zi">' + window.getZodiacSvg(d.b, 13) + '</span><div class="hj">' + BH[d.b] + '</div><div class="el">' + (BYANG[d.b] ? "+" : "-") + BEL[d.b] + '</div></div>';
+      h += '<div class="du-mini elbg-' + ELCN[BEL[d.b]] + '"><span class="du-zi">' + window.getZodiacSvg(d.b, 15) + '</span><div class="hj">' + BH[d.b] + '</div><div class="el">' + (BYANG[d.b] ? "+" : "-") + BEL[d.b] + '</div></div>';
       h += '<div class="du-sub">' + tenGod(ch.dS, SIDX[jeongGi(d.b)]) + '</div>';
       h += '<div class="du-sub">' + unseong(ch.dS, d.b) + '</div>';
       h += '</button>';
@@ -3117,7 +3111,7 @@
       h += '<div class="du-age">' + yr + '</div>';
       h += '<div class="du-ss">' + tenGod(ch.dS, s) + '</div>';
       h += '<div class="du-mini elbg-' + ELCN[SEL[s]] + '"><div class="hj">' + SH[s] + '</div><div class="el">' + (SYANG[s] ? "+" : "-") + SEL[s] + '</div></div>';
-      h += '<div class="du-mini elbg-' + ELCN[BEL[b]] + '"><span class="du-zi">' + window.getZodiacSvg(b, 13) + '</span><div class="hj">' + BH[b] + '</div><div class="el">' + (BYANG[b] ? "+" : "-") + BEL[b] + '</div></div>';
+      h += '<div class="du-mini elbg-' + ELCN[BEL[b]] + '"><span class="du-zi">' + window.getZodiacSvg(b, 15) + '</span><div class="hj">' + BH[b] + '</div><div class="el">' + (BYANG[b] ? "+" : "-") + BEL[b] + '</div></div>';
       h += '<div class="du-sub">' + tenGod(ch.dS, SIDX[jeongGi(b)]) + '</div>';
       h += '<div class="du-sub">' + unseong(ch.dS, b) + '</div>';
       h += '</div>';
