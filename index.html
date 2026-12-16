@@ -506,6 +506,339 @@
       color: var(--bg);
     }
 
+    /* ===== 만세력 (정통 4기둥 · 십성 · 신살 · 오행 · 용신 · 신강약 · 대운) ===== */
+    .ms-wrap { margin-top: 12px; }
+
+    .ms-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 14px 13px 15px;
+      margin: 0 0 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .ms-title {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      margin: 0 0 11px;
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .ms-title small {
+      font-family: "Pretendard", sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      letter-spacing: 0;
+    }
+
+    .ms-note {
+      margin: 9px 0 0;
+      font-size: 10.5px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+    .ms-note b { color: var(--ink); font-weight: 800; }
+
+    /* 4기둥 표 */
+    .mans-table {
+      display: grid;
+      grid-template-columns: 38px repeat(4, minmax(0, 1fr));
+      gap: 3px 4px;
+      align-items: center;
+    }
+    .mt-row {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      line-height: 1.2;
+      text-align: left;
+    }
+    .mt-head {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      text-align: center;
+      padding-bottom: 3px;
+    }
+    .mt-cell {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      text-align: center;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+    .mt-cell.sinsal { font-size: 10.5px; }
+
+    .pc {
+      border-radius: 12px;
+      padding: 5px 1px 6px;
+      text-align: center;
+      color: #241f1a;
+      line-height: 1.1;
+    }
+    .pc .hj {
+      font-family: "Hahmlet", "Apple SD Gothic Neo", serif;
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.05;
+    }
+    .pc .el { font-size: 9.5px; font-weight: 800; opacity: 0.78; }
+    .pc.empty { background: var(--surface-soft); color: var(--ink-soft); }
+    .pc.empty .hj { font-size: 19px; }
+
+    .elbg-wood { background: #a9d3df; }
+    .elbg-fire { background: #dd8f88; }
+    .elbg-earth { background: #f2c88c; }
+    .elbg-metal { background: #d7d5cf; }
+    .elbg-water { background: #aeabb6; }
+
+    /* 칩 (천간·지지 작용) */
+    .chiprow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 10px;
+    }
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      line-height: 1;
+    }
+    .chip.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+    .chip-res {
+      background: var(--surface-soft);
+      border-radius: 13px;
+      padding: 11px 12px;
+      font-size: 13px;
+      line-height: 1.6;
+      min-height: 46px;
+    }
+    .chip-res .hit { display: block; margin: 0 0 5px; }
+    .chip-res .hit:last-child { margin-bottom: 0; }
+    .chip-res b { color: var(--coral); }
+    .chip-res .none { color: var(--ink-soft); }
+    .chip-res .tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: 999px;
+      padding: 1px 7px;
+      margin-right: 5px;
+      vertical-align: 1px;
+    }
+
+    /* 신살 */
+    .sinsal-list {
+      margin: 0 0 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+    .sinsal-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      border-top: 1px solid var(--line);
+      padding-top: 9px;
+    }
+    .sinsal-col {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      text-align: center;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+    .sinsal-col .sc-head {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      opacity: 0.85;
+      margin-bottom: 3px;
+    }
+    .sinsal-col .sc-branch {
+      display: block;
+      font-family: "Hahmlet", serif;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .sinsal-col b { display: block; color: var(--ink); font-weight: 800; }
+
+    /* 용신 */
+    .yong-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .yong-card {
+      border-radius: 16px;
+      padding: 12px 8px 13px;
+      text-align: center;
+      color: #241f1a;
+      line-height: 1.2;
+    }
+    .yong-card small { display: block; font-size: 11px; font-weight: 800; opacity: 0.75; }
+    .yong-card b {
+      display: block;
+      font-family: "Hahmlet", serif;
+      font-size: 23px;
+      font-weight: 800;
+      margin-top: 3px;
+    }
+    .yong-card span { display: block; font-size: 10.5px; font-weight: 700; opacity: 0.7; margin-top: 2px; }
+
+    /* 신강/신약 */
+    .badge-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 9px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink-soft);
+    }
+    .badge i {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      color: #fff;
+      font-style: normal;
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .badge.ok i { background: #3f7fa0; }
+    .badge.no i { background: #c0453b; }
+
+    .strength-say {
+      margin: 0 0 4px;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .strength-say b { color: var(--coral); }
+
+    /* 대운 · 연운 */
+    .du-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+    .du-dsu {
+      font-family: "Jua", sans-serif;
+      font-size: 15px;
+      margin: 0;
+    }
+    .du-dsu b { color: var(--coral); }
+    .du-dir {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      background: var(--surface-soft);
+      border-radius: 999px;
+      padding: 4px 9px;
+      white-space: nowrap;
+    }
+
+    .du-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 6px 2px 8px;
+      margin: 0 -4px;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+    }
+    .du-scroll::-webkit-scrollbar { height: 0; }
+
+    .du-card {
+      flex: 0 0 72px;
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 14px;
+      padding: 7px 3px 9px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--ink);
+      scroll-snap-align: center;
+    }
+    .du-card.on {
+      background: var(--surface);
+      border-color: var(--line);
+      box-shadow: 0 6px 16px rgba(40, 30, 15, 0.12);
+    }
+    .du-age { font-size: 12.5px; font-weight: 800; line-height: 1.2; }
+    .du-ss { font-size: 10px; font-weight: 700; color: var(--ink-soft); margin: 2px 0 4px; }
+    .du-mini {
+      border-radius: 10px;
+      padding: 4px 1px 5px;
+      color: #241f1a;
+      margin-bottom: 3px;
+      line-height: 1.05;
+    }
+    .du-mini .hj { font-family: "Hahmlet", serif; font-size: 19px; font-weight: 800; }
+    .du-mini .el { font-size: 9px; font-weight: 800; opacity: 0.78; }
+    .du-sub { font-size: 9.5px; font-weight: 700; color: var(--ink-soft); line-height: 1.35; }
+
+    .yy-wrap { margin-top: 4px; border-top: 1px dashed var(--line); padding-top: 10px; }
+    .yy-title { font-size: 12.5px; font-weight: 800; margin: 0 0 2px; }
+    .yy-hint { font-size: 10.5px; color: var(--ink-soft); margin: 0; }
+
+    /* 오행 · 십성 도넛 */
+    .donut-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .donut-box { text-align: center; min-width: 0; }
+    .donut-box .dl { font-size: 11px; font-weight: 800; color: var(--ink-soft); margin-top: 2px; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-top: 9px;
+      cursor: pointer;
+      user-select: none;
+      color: var(--ink);
+    }
+    .toggle-row input {
+      width: 17px; height: 17px;
+      accent-color: #221f1c;
+      flex: 0 0 auto;
+      cursor: pointer;
+    }
+
+    .ratio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 11px; }
+    .ratio-card {
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #241f1a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      line-height: 1.2;
+    }
+    .ratio-card .rt { font-size: 9.5px; background: rgba(255, 255, 255, 0.78); border-radius: 999px; padding: 2px 6px; white-space: nowrap; }
+    .ratio-card.zero { opacity: 0.55; }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -800,8 +1133,18 @@
 
       <!-- 결과 출력 -->
       <div id="outputArea" class="hidden">
-        <div class="pillars" id="pillarsBox"></div>
         <div id="freeLine" class="res-block"></div>
+        <div id="manseryeokBox" class="ms-wrap"></div>
+
+        <div id="payGate" class="pay-sheet">
+          <p style="margin:0;font-family:'Jua',sans-serif;font-size:17px;">🔒 490원 전체 풀이 열기</p>
+          <p style="margin:4px 0 10px;font-size:12px;color:var(--ink-soft);">카카오페이로 490원 송금 후 아래 완료 버튼을 눌러 주세요!</p>
+          <a id="kakaoPayLink" href="https://qr.kakaopay.com/Ej795j5ht" target="_blank" rel="noopener noreferrer" class="btn-cta" style="display:block;text-decoration:none;background:#FEE500;color:#191919;margin-top:4px;">💛 카카오페이 490원 송금하기</a>
+          <button type="button" class="btn-cta" id="unlockPayBtn" style="margin-top:8px;background:var(--ink);color:var(--bg);">✅ 송금 완료! 전체 풀이 열기</button>
+        </div>
+
+        <div id="paidContent" class="hidden"></div>
+      </div>
 
         <div id="payGate" class="pay-sheet">
           <p style="margin:0;font-family:'Jua',sans-serif;font-size:17px;">🔒 490원 전체 풀이 열기</p>
@@ -1036,21 +1379,7 @@
       document.getElementById("heroGreet").textContent = `${name}님, 오늘 운세 보라냥!`;
 
       const saju = calcSaju(birth, hourIdx);
-      document.getElementById("pillarsBox").innerHTML = saju.pillars.map(p => {
-        if (p.stem === null) {
-          return `<div class="pillar"><div class="p-lbl">${p.label}</div><div class="p-hj" style="color:var(--ink-soft)">?</div><div class="p-kr">미상</div></div>`;
-        }
-        return `
-          <div class="pillar">
-            <div class="p-lbl">${p.label}</div>
-            <div class="p-hj">
-              <span class="el-${CHEONGAN_EL[p.stem]}">${CHEONGAN[p.stem]}</span><br/>
-              <span class="el-${JIJI_EL[p.branch]}">${JIJI[p.branch]}</span>
-            </div>
-            <div class="p-kr">${CHEONGAN_KR[p.stem]}${JIJI_KR[p.branch]}</div>
-          </div>
-        `;
-      }).join("");
+      renderManse({ name: name, birth: birth, hourIdx: hourIdx, gender: gender, compact: currentMenu === "daily" });
 
       if (currentMenu === "daily") {
         const today = new Date();
@@ -1087,5 +1416,1090 @@
       }
     } catch (e) {}
   </script>
+
+<script>
+/* ===================================================================
+   정통 만세력 엔진 (사주냥) — 외부 의존 없이 한 파일에서 동작
+   =================================================================== */
+(function () {
+  "use strict";
+
+  /* 오류 수집(검증용) */
+  window.__msErr = window.__msErr || [];
+  window.addEventListener("error", function (ev) {
+    window.__msErr.push(String((ev && ev.message) || ev));
+  });
+
+  /* ---------- 기본 상수 ---------- */
+  var SH = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
+  var SK = ["갑", "을", "병", "정", "무", "기", "경", "신", "임", "계"];
+  var SEL = ["목", "목", "화", "화", "토", "토", "금", "금", "수", "수"];
+  var SYANG = [1, 0, 1, 0, 1, 0, 1, 0, 1, 0];
+
+  var BH = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
+  var BK = ["자", "축", "인", "묘", "진", "사", "오", "미", "신", "유", "술", "해"];
+  var BEL = ["수", "토", "목", "목", "토", "화", "화", "토", "금", "금", "토", "수"];
+  var BYANG = [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0];
+
+  var SIDX = {}, BIDX = {};
+  SH.forEach(function (h, i) { SIDX[h] = i; });
+  BH.forEach(function (h, i) { BIDX[h] = i; });
+
+  var ELI = { "목": 0, "화": 1, "토": 2, "금": 3, "수": 4 };
+  var ELN = ["목", "화", "토", "금", "수"];
+  var ELH = ["木", "火", "土", "金", "水"];
+  var GEN = [1, 2, 3, 4, 0];      /* 생: 목→화→토→금→수→목 */
+  var CTR = [2, 3, 4, 0, 1];      /* 극: 목→토→수→화→금→목 */
+  var CTR_OF = [3, 4, 0, 1, 2];   /* CTR_OF[el] = 그 오행을 극하는 오행 */
+  var GEN_OF = [4, 0, 1, 2, 3];   /* GEN_OF[el] = 그 오행을 생하는 오행 */
+  var ELCN = { "목": "wood", "화": "fire", "토": "earth", "금": "metal", "수": "water" };
+  var ELC = { "목": "#8fc3d4", "화": "#dd8f88", "토": "#f2cf8e", "금": "#cfcdc6", "수": "#a9a6b2" };
+  var SSC = { "비겁": "#4a5568", "식상": "#8b7bb8", "재성": "#6fa87c", "관성": "#d99a6c", "인성": "#6d9dc5" };
+
+  /* 지장간 (여기 · 중기 · 정기) */
+  var HID = {
+    "子": ["壬", "癸"], "丑": ["癸", "辛", "己"], "寅": ["戊", "丙", "甲"], "卯": ["甲", "乙"],
+    "辰": ["乙", "癸", "戊"], "巳": ["戊", "庚", "丙"], "午": ["丙", "己", "丁"], "未": ["丁", "乙", "己"],
+    "申": ["戊", "壬", "庚"], "酉": ["庚", "辛"], "戌": ["辛", "丁", "戊"], "亥": ["戊", "甲", "壬"]
+  };
+  var HW3 = [0.3, 0.5, 1.0], HW2 = [0.3, 1.0];
+
+  /* 12운성 */
+  var UN = ["장생", "목욕", "관대", "건록", "제왕", "쇠", "병", "사", "묘", "절", "태", "양"];
+  var UNSTART = [11, 6, 2, 9, 2, 9, 5, 0, 8, 3];
+
+  /* 12신살 */
+  var SS12 = ["겁살", "재살", "천살", "지살", "년살", "월살", "망신살", "장성살", "반안살", "역마살", "육해살", "화개살"];
+
+  /* 조후용신 (월지 계절의 한열 기준) */
+  var JOHU = { "子": "화", "丑": "화", "寅": "화", "卯": "금", "辰": "금", "巳": "수", "午": "수", "未": "수", "申": "수", "酉": "목", "戌": "목", "亥": "화" };
+
+  /* 신강/신약 8단계 */
+  var STAGES = ["극약", "태약", "신약", "중화신약", "중화신강", "신강", "태강", "극왕"];
+  var CUTS = [12, 25, 38, 47, 57, 70, 85];
+  var STAGE_SHARE = [2.1, 8.2, 17.3, 15.9, 24.6, 19.4, 9.6, 2.9];
+
+  /* 합·충·형·파·해·원진 */
+  var STEM_HAP = [[0, 5, "토"], [1, 6, "금"], [2, 7, "수"], [3, 8, "목"], [4, 9, "화"]];
+  var YUK_HAP = [[0, 1, "토"], [2, 11, "목"], [3, 10, "화"], [4, 9, "금"], [5, 8, "수"], [6, 7, "토"]];
+  var SAM_HAP = [[8, 0, 4, "수"], [11, 3, 7, "목"], [2, 6, 10, "화"], [5, 9, 1, "금"]];
+  var BANG_HAP = [[2, 3, 4, "목"], [5, 6, 7, "화"], [8, 9, 10, "금"], [11, 0, 1, "수"]];
+  var PAIRS_YUK = { "0-1": "토", "2-11": "목", "3-10": "화", "4-9": "금", "5-8": "수", "6-7": "토" };
+  var PA = [[0, 9], [1, 4], [2, 11], [3, 6], [5, 8], [7, 10]];
+  var HAE = [[0, 7], [1, 6], [2, 5], [3, 4], [8, 11], [9, 10]];
+  var WONJIN = [[0, 7], [1, 6], [2, 9], [3, 8], [4, 11], [5, 10]];
+
+  /* ---------- 유틸 ---------- */
+  function mod(n, m) { return ((n % m) + m) % m; }
+  function num(v) { return (v === null || v === undefined) ? null : v; }
+  function pairKey(a, b) { return a < b ? a + "-" + b : b + "-" + a; }
+
+  /* ---------- 태양황경 (절기) ---------- */
+  function sunLon(jd) {
+    var T = (jd - 2451545.0) / 36525;
+    var L0 = 280.46646 + 36000.76983 * T + 0.0003032 * T * T;
+    var M = 357.52911 + 35999.05029 * T - 0.0001537 * T * T;
+    var Mr = M * Math.PI / 180;
+    var C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(Mr)
+      + (0.019993 - 0.000101 * T) * Math.sin(2 * Mr)
+      + 0.000289 * Math.sin(3 * Mr);
+    var om = (125.04 - 1934.136 * T) * Math.PI / 180;
+    var lam = L0 + C - 0.00569 - 0.00478 * Math.sin(om);
+    return mod(lam, 360);
+  }
+
+  function jdOfLocal(y, m, d, hh, mm) {
+    var t = new Date(y, m - 1, d, hh, mm || 0, 0).getTime();
+    return t / 86400000 + 2440587.5;
+  }
+
+  /* ---------- 사주 세우기 ---------- */
+  function buildChart(birth, hourIdx) {
+    var p = String(birth).split("-").map(Number);
+    var y = p[0], m = p[1], d = p[2];
+
+    /* 시각 대표값 (자시 01:00, 축시 02:30 …) */
+    var hh = 12, mm = 0;
+    if (hourIdx >= 0) {
+      var rep = hourIdx === 0 ? 1.0 : hourIdx * 2 + 0.5;
+      hh = Math.floor(rep);
+      mm = Math.round((rep - hh) * 60);
+    }
+    var jd = jdOfLocal(y, m, d, hh, mm);
+
+    /* 월지: 태양황경 315°(입춘)부터 30°씩 */
+    var mo = Math.floor(mod(sunLon(jd) - 315, 360) / 30);   /* 0 = 寅월 */
+
+    /* 연도: 입춘 전이면 전년 */
+    var solarYear = y;
+    if (mo === 11) solarYear = y - 1;
+    else if (mo === 10 && m === 1) solarYear = y - 1;
+
+    var yS = mod(solarYear - 4, 10), yB = mod(solarYear - 4, 12);
+    var mS = mod([2, 4, 6, 8, 0][yS % 5] + mo, 10), mB = mod(2 + mo, 12);
+
+    var dnum = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(1900, 0, 1)) / 86400000);
+    var dIdx = mod(10 + dnum, 60), dS = dIdx % 10, dB = dIdx % 12;
+
+    var tS = null, tB = null;
+    if (hourIdx >= 0) {
+      tB = hourIdx;
+      tS = mod([0, 2, 4, 6, 8][dS % 5] + hourIdx, 10);
+    }
+
+    return {
+      y: y, m: m, d: d, hourIdx: hourIdx, jd: jd, mo: mo,
+      yS: yS, yB: yB, mS: mS, mB: mB, dS: dS, dB: dB, tS: tS, tB: tB, dIdx: dIdx,
+      pillars: [
+        { label: "생시", stem: tS, branch: tB },
+        { label: "생일", stem: dS, branch: dB },
+        { label: "생월", stem: mS, branch: mB },
+        { label: "생년", stem: yS, branch: yB }
+      ]
+    };
+  }
+
+  /* ---------- 십성 · 12운성 · 12신살 ---------- */
+  function relEl(dm, el) {
+    if (dm === el) return "비겁";
+    if (ELN[GEN[ELI[dm]]] === el) return "식상";
+    if (ELN[CTR[ELI[dm]]] === el) return "재성";
+    if (ELN[CTR[ELI[el]]] === dm) return "관성";
+    return "인성";
+  }
+
+  function tenGod(dmIdx, otherIdx) {
+    var rel = relEl(SEL[dmIdx], SEL[otherIdx]);
+    var same = SYANG[dmIdx] === SYANG[otherIdx];
+    var map = {
+      "비겁": ["비견", "겁재"],
+      "식상": ["식신", "상관"],
+      "재성": ["편재", "정재"],
+      "관성": ["편관", "정관"],
+      "인성": ["편인", "정인"]
+    };
+    return map[rel][same ? 0 : 1];
+  }
+
+  function unseong(dmIdx, bIdx) {
+    var st = UNSTART[dmIdx];
+    var k = SYANG[dmIdx] ? mod(bIdx - st, 12) : mod(st - bIdx, 12);
+    return UN[k];
+  }
+
+  function groupBase(b) {
+    if (b === 2 || b === 6 || b === 10) return 2;
+    if (b === 11 || b === 3 || b === 7) return 11;
+    if (b === 8 || b === 0 || b === 4) return 8;
+    return 5;
+  }
+
+  function sinsal12(base, b) {
+    var g = mod(groupBase(base) - 3, 12);
+    return SS12[mod(b - g, 12)];
+  }
+
+  function gzIndex(s, b) {
+    for (var i = 0; i < 60; i++) if (i % 10 === s && i % 12 === b) return i;
+    return 0;
+  }
+
+  function gongmang(dIdx) {
+    var s = Math.floor(dIdx / 10);
+    var a = mod(10 - 2 * s, 12);
+    return [a, mod(a + 1, 12)];
+  }
+
+  /* ---------- 오행 가중치 ---------- */
+  function weights(ch, opt) {
+    var posW = opt.pos ? [1.1, 1.3, 1.6, 0.8] : [1, 1, 1, 1];  /* 시 · 일 · 월 · 년 */
+    var out = { "목": 0, "화": 0, "토": 0, "금": 0, "수": 0 };
+    var i, j, k;
+
+    var stemArr = ch.pillars.map(function (p) { return num(p.stem); });
+    var brArr = ch.pillars.map(function (p) { return num(p.branch); });
+
+    /* 지지별 장간 가중치 */
+    var brItems = [], brTotal = [];
+    for (i = 0; i < 4; i++) {
+      if (brArr[i] === null) { brItems[i] = []; brTotal[i] = 0; continue; }
+      var hs = HID[BH[brArr[i]]];
+      var ws = hs.length === 3 ? HW3 : HW2;
+      var items = [], t = 0;
+      for (j = 0; j < hs.length; j++) {
+        var v = ws[j] * posW[i];
+        items.push({ el: SEL[SIDX[hs[j]]], w: v });
+        t += v;
+      }
+      brItems[i] = items;
+      brTotal[i] = t;
+    }
+
+    var stemUsed = [0, 0, 0, 0], brUsed = [0, 0, 0, 0];
+
+    /* 천간: 합(合) 여부 */
+    for (i = 0; i < 4; i++) {
+      if (stemArr[i] === null || stemUsed[i]) continue;
+      var hit = null;
+      if (opt.hap) {
+        for (j = 0; j < 4; j++) {
+          if (j === i || stemArr[j] === null || stemUsed[j]) continue;
+          for (k = 0; k < STEM_HAP.length; k++) {
+            var hp = STEM_HAP[k];
+            if ((hp[0] === stemArr[i] && hp[1] === stemArr[j]) || (hp[1] === stemArr[i] && hp[0] === stemArr[j])) {
+              hit = hp; break;
+            }
+          }
+          if (hit) { stemUsed[i] = 1; stemUsed[j] = 1; out[hit[2]] += 2; break; }
+        }
+      }
+      if (!hit) out[SEL[stemArr[i]]] += 1;
+    }
+
+    /* 지지: 삼합 · 방합 */
+    if (opt.hap) {
+      SAM_HAP.forEach(function (g) {
+        var ok = [0, 1, 2].every(function (n) { return brArr.indexOf(g[n]) >= 0; });
+        if (!ok) return;
+        for (var x = 0; x < 4; x++) {
+          if (brArr[x] !== null && !brUsed[x] && g.indexOf(brArr[x]) >= 0) {
+            out[g[3]] += brTotal[x]; brUsed[x] = 1;
+          }
+        }
+      });
+      BANG_HAP.forEach(function (g) {
+        var ok = [0, 1, 2].every(function (n) { return brArr.indexOf(g[n]) >= 0; });
+        if (!ok) return;
+        for (var x = 0; x < 4; x++) {
+          if (brArr[x] !== null && !brUsed[x] && g.indexOf(brArr[x]) >= 0) {
+            out[g[3]] += brTotal[x]; brUsed[x] = 1;
+          }
+        }
+      });
+      /* 육합 */
+      for (i = 0; i < 4; i++) {
+        if (brArr[i] === null || brUsed[i]) continue;
+        for (j = 0; j < 4; j++) {
+          if (j === i || brArr[j] === null || brUsed[j]) continue;
+          var el = PAIRS_YUK[pairKey(brArr[i], brArr[j])];
+          if (el) { out[el] += brTotal[i] + brTotal[j]; brUsed[i] = 1; brUsed[j] = 1; break; }
+        }
+      }
+    }
+
+    for (i = 0; i < 4; i++) {
+      if (brUsed[i] || !brItems[i]) continue;
+      for (j = 0; j < brItems[i].length; j++) out[brItems[i][j].el] += brItems[i][j].w;
+    }
+
+    /* 조후 보정: 조후용신 오행을 끌어올림 */
+    if (opt.pos) {
+      var jh = JOHU[BH[ch.mB]];
+      out[jh] = out[jh] * 1.18 + 0.12;
+    }
+
+    return out;
+  }
+
+  function pctOf(w) {
+    var t = 0, k;
+    for (k in w) t += w[k];
+    if (t <= 0) t = 1;
+    var r = {};
+    for (k in w) r[k] = w[k] / t * 100;
+    return r;
+  }
+
+  function ssPct(w, dmEl) {
+    var d = ELI[dmEl];
+    var g = {
+      "비겁": w[ELN[d]],
+      "식상": w[ELN[GEN[d]]],
+      "재성": w[ELN[CTR[d]]],
+      "관성": w[ELN[CTR_OF[d]]],
+      "인성": w[ELN[GEN_OF[d]]]
+    };
+    var t = 0, k;
+    for (k in g) t += g[k];
+    if (t <= 0) t = 1;
+    var names = ["비겁", "식상", "재성", "관성", "인성"];
+    return names.map(function (n) { return { name: n, pct: g[n] / t * 100 }; });
+  }
+
+  /* ---------- 신강 · 신약 ---------- */
+  function supEl(dmEl, el) {
+    return el === dmEl || ELN[GEN[ELI[el]]] === dmEl;
+  }
+
+  function jeongGi(b) { return HID[BH[b]][HID[BH[b]].length - 1]; }
+
+  function strength(ch, w) {
+    var dmEl = SEL[ch.dS], d = ELI[dmEl];
+    var ja = w[ELN[d]] + w[ELN[GEN_OF[d]]];
+    var total = 0, k;
+    for (k in w) total += w[k];
+    var jaPct = total > 0 ? ja / total * 100 : 50;
+
+    var checks = [
+      { name: "득령", ok: supEl(dmEl, SEL[SIDX[jeongGi(ch.mB)]]) },
+      { name: "득지", ok: supEl(dmEl, SEL[SIDX[jeongGi(ch.dB)]]) },
+      { name: "득시", ok: ch.tB === null ? null : supEl(dmEl, SEL[SIDX[jeongGi(ch.tB)]]) },
+      { name: "득세", ok: supEl(dmEl, SEL[SIDX[jeongGi(ch.yB)]]) }
+    ];
+    var okc = 0, tot = 0;
+    checks.forEach(function (c) { if (c.ok !== null) { tot++; if (c.ok) okc++; } });
+
+    var score = 0.7 * jaPct + 0.3 * (tot ? okc / tot * 100 : 50);
+    var stage = 0;
+    CUTS.forEach(function (c, i) { if (score >= c) stage = i + 1; });
+
+    return { jaPct: jaPct, score: score, stage: stage, checks: checks, okc: okc };
+  }
+
+  function yongsin(ch, w, stageIdx) {
+    var johu = JOHU[BH[ch.mB]];
+    var dmEl = SEL[ch.dS], d = ELI[dmEl];
+    var eokbu;
+    if (stageIdx >= 4) {
+      var c1 = [ELN[CTR[d]], ELN[GEN[d]], ELN[CTR_OF[d]]];  /* 재성 → 식상 → 관성 */
+      eokbu = c1[0];
+      for (var i = 0; i < c1.length; i++) { if (w[c1[i]] > 0.05) { eokbu = c1[i]; break; } }
+    } else {
+      var c2 = [ELN[GEN_OF[d]], ELN[d]];                    /* 인성 → 비겁 */
+      eokbu = c2[0];
+      for (var j = 0; j < c2.length; j++) { if (w[c2[j]] > 0.05) { eokbu = c2[j]; break; } }
+    }
+    return { johu: johu, eokbu: eokbu };
+  }
+
+  /* ---------- 대운 ---------- */
+  function buildDaeun(ch, gender) {
+    var yangYear = SYANG[ch.yS] === 1;
+    var fwd = (yangYear && gender === "M") || (!yangYear && gender === "F");
+
+    var degPast = mod(sunLon(ch.jd) - (315 + ch.mo * 30), 360);   /* 절입 후 진행 각도 */
+    var perDeg = 365.2422 / 360;
+    var days = fwd ? (30 - degPast) * perDeg : degPast * perDeg;
+    var dsu = Math.round(days / 3);
+    if (dsu < 1) dsu = 1;
+
+    var mIdx = gzIndex(ch.mS, ch.mB);
+    var list = [];
+    for (var k = 1; k <= 9; k++) {
+      var idx = mod(mIdx + (fwd ? k : -k), 60);
+      list.push({
+        startAge: dsu + (k - 1) * 10,
+        s: idx % 10,
+        b: idx % 12
+      });
+    }
+    return { dsu: dsu, fwd: fwd, list: list, days: days, degPast: degPast };
+  }
+
+  /* ---------- 신살 ---------- */
+  function sinsalOf(ch) {
+    var hits = [];
+    var dm = ch.dS;
+
+    function add(name, pi) { hits.push({ name: name, pi: pi }); }
+
+    function checkBr(name, targets) {
+      ch.pillars.forEach(function (p, i) {
+        if (p.branch !== null && targets.indexOf(p.branch) >= 0) add(name, i);
+      });
+    }
+    function checkSt(name, targets) {
+      ch.pillars.forEach(function (p, i) {
+        if (p.stem !== null && targets.indexOf(p.stem) >= 0) add(name, i);
+      });
+    }
+    function checkEither(name, hanList) {
+      hanList.forEach(function (h) {
+        if (SIDX[h] !== undefined) checkSt(name, [SIDX[h]]);
+        if (BIDX[h] !== undefined) checkBr(name, [BIDX[h]]);
+      });
+    }
+
+    /* 천을귀인 (일간 기준) */
+    var CHUNEUL = {
+      0: [1, 7], 4: [1, 7], 6: [1, 7],
+      1: [0, 8], 5: [0, 8],
+      2: [11, 9], 3: [11, 9],
+      7: [2, 6],
+      8: [5, 3], 9: [5, 3]
+    };
+    checkBr("천을귀인", CHUNEUL[dm]);
+
+    /* 천덕귀인 (월지 기준) */
+    var CHEONDEOK = {
+      "寅": ["丁"], "卯": ["申"], "辰": ["壬"], "巳": ["辛"], "午": ["亥"], "未": ["甲"],
+      "申": ["癸"], "酉": ["寅"], "戌": ["丙"], "亥": ["乙"], "子": ["巳"], "丑": ["庚"]
+    };
+    checkEither("천덕귀인", CHEONDEOK[BH[ch.mB]]);
+
+    /* 월덕귀인 (월지 기준) */
+    var WOLDEOK = {
+      "寅": "丙", "午": "丙", "戌": "丙", "亥": "甲", "卯": "甲", "未": "甲",
+      "申": "壬", "子": "壬", "辰": "壬", "巳": "庚", "酉": "庚", "丑": "庚"
+    };
+    checkSt("월덕귀인", [SIDX[WOLDEOK[BH[ch.mB]]]]);
+
+    /* 문곡귀인 · 관귀학관 (일간 기준) */
+    var MUNGOK = { 0: 5, 1: 6, 2: 8, 3: 9, 4: 8, 5: 9, 6: 11, 7: 0, 8: 2, 9: 3 };
+    checkBr("문곡귀인·관귀학관", [MUNGOK[dm]]);
+
+    /* 정록 (일간의 건록지) */
+    var JEONGROK = { 0: 2, 1: 3, 2: 5, 3: 6, 4: 5, 5: 6, 6: 8, 7: 9, 8: 11, 9: 0 };
+    checkBr("정록", [JEONGROK[dm]]);
+
+    /* 암록 */
+    var AMROK = { 0: 11, 1: 10, 2: 8, 3: 7, 4: 8, 5: 7, 6: 5, 7: 4, 8: 2, 9: 1 };
+    checkBr("암록", [AMROK[dm]]);
+
+    /* 금여 */
+    var GEUMYEO = { 0: 4, 1: 5, 2: 7, 3: 8, 4: 7, 5: 8, 6: 10, 7: 11, 8: 1, 9: 2 };
+    checkBr("금여", [GEUMYEO[dm]]);
+
+    /* 천의성 (월지 기준) */
+    var CHEONUI = {
+      2: 10, 3: 11, 4: 0, 5: 1, 6: 2, 7: 3, 8: 4, 9: 5, 10: 6, 11: 7, 0: 8, 1: 9
+    };
+    checkBr("천의성", [CHEONUI[ch.mB]]);
+
+    /* 홍염살 */
+    var HONGYEOM = { 0: 6, 1: 6, 2: 2, 3: 7, 4: 4, 5: 4, 6: 10, 7: 9, 8: 0, 9: 8 };
+    checkBr("홍염살", [HONGYEOM[dm]]);
+
+    /* 양인살 */
+    var YANGIN = { 0: 3, 1: 4, 2: 6, 3: 7, 4: 6, 5: 7, 6: 9, 7: 10, 8: 0, 9: 1 };
+    checkBr("양인살", [YANGIN[dm]]);
+
+    /* 복성귀인 */
+    var BOKSEONG = { 0: 2, 1: 1, 2: 0, 3: 11, 4: 8, 5: 7, 6: 6, 7: 5, 8: 4, 9: 3 };
+    checkBr("복성귀인", [BOKSEONG[dm]]);
+
+    /* 삼합(년지) 기반: 역마 · 도화 · 화개 · 장성 */
+    var gb = groupBase(ch.yB);
+    checkBr("역마살", [mod(gb + 6, 12)]);
+    checkBr("도화살", [mod(gb + 1, 12)]);
+    checkBr("화개살", [mod(gb + 8, 12)]);
+    checkBr("장성살", [mod(gb + 4, 12)]);
+
+    /* 현침살 */
+    checkSt("현침살", [0, 7]);
+    checkBr("현침살", [3, 6, 7, 8]);
+
+    /* 천문성 · 천라지망 */
+    checkBr("천문성", [4, 5, 10, 11]);
+    checkBr("천라지망", [4, 5, 10, 11]);
+
+    /* 일주 기준 */
+    var GWI = { "庚辰": 1, "庚戌": 1, "壬辰": 1, "壬戌": 1, "戊辰": 1, "戊戌": 1 };
+    var BAEK = { "甲辰": 1, "乙未": 1, "丙戌": 1, "丁丑": 1, "戊辰": 1, "己未": 1, "庚戌": 1, "辛丑": 1, "壬辰": 1, "癸未": 1 };
+    var dayKey = SH[ch.dS] + BH[ch.dB];
+    if (GWI[dayKey]) add("괴강살", 1);
+    if (BAEK[dayKey]) add("백호살", 1);
+
+    /* 중복 제거 */
+    var seen = {}, out = [];
+    hits.forEach(function (h) {
+      var key = h.name + "@" + h.pi;
+      if (seen[key]) return;
+      seen[key] = 1;
+      out.push(h);
+    });
+    return out;
+  }
+
+  /* ---------- 작용 (합·충·형·파·해·원진·공망) ---------- */
+  function effects(ch) {
+    var names = ["생시", "생일", "생월", "생년"];
+    var st = ch.pillars.map(function (p) { return num(p.stem); });
+    var br = ch.pillars.map(function (p) { return num(p.branch); });
+    var i, j, k;
+    var R = {
+      "천간합": [], "지지육합": [], "지지삼합": [], "지지방합": [],
+      "천간충·극": [], "지지충": [], "공망": [], "형": [], "파": [], "해": [], "원진": []
+    };
+
+    function lab(a, b) { return names[a] + "·" + names[b]; }
+
+    /* 천간합 */
+    for (i = 0; i < 4; i++) {
+      for (j = i + 1; j < 4; j++) {
+        if (st[i] === null || st[j] === null) continue;
+        for (k = 0; k < STEM_HAP.length; k++) {
+          var hp = STEM_HAP[k];
+          if ((hp[0] === st[i] && hp[1] === st[j]) || (hp[1] === st[i] && hp[0] === st[j])) {
+            R["천간합"].push({
+              text: lab(i, j) + " " + SH[st[i]] + "·" + SH[st[j]] + " → <b>" + hp[2] + "</b>으로 화합",
+              tag: "合"
+            });
+          }
+        }
+      }
+    }
+
+    /* 지지육합 */
+    for (i = 0; i < 4; i++) {
+      for (j = i + 1; j < 4; j++) {
+        if (br[i] === null || br[j] === null) continue;
+        var el = PAIRS_YUK[pairKey(br[i], br[j])];
+        if (el) {
+          R["지지육합"].push({
+            text: lab(i, j) + " " + BH[br[i]] + "·" + BH[br[j]] + " → <b>" + el + "</b>으로 육합",
+            tag: "六合"
+          });
+        }
+      }
+    }
+
+    /* 지지삼합 · 방합 */
+    SAM_HAP.forEach(function (g) {
+      var have = [0, 1, 2].filter(function (n) { return br.indexOf(g[n]) >= 0; });
+      if (have.length === 3) {
+        var desc = [0, 1, 2].map(function (n) {
+          return BH[g[n]] + "(" + names[br.indexOf(g[n])] + ")";
+        }).join(" + ");
+        R["지지삼합"].push({ text: desc + " → <b>" + g[3] + "</b> 삼합 성립", tag: "三合" });
+      } else if (have.length === 2) {
+        var d2 = have.map(function (n) { return BH[g[n]] + "(" + names[br.indexOf(g[n])] + ")"; }).join(" + ");
+        R["지지삼합"].push({ text: d2 + " → <b>" + g[3] + "</b> 반합(半合)", tag: "半合" });
+      }
+    });
+    BANG_HAP.forEach(function (g) {
+      var have = [0, 1, 2].filter(function (n) { return br.indexOf(g[n]) >= 0; });
+      if (have.length === 3) {
+        var desc = [0, 1, 2].map(function (n) {
+          return BH[g[n]] + "(" + names[br.indexOf(g[n])] + ")";
+        }).join(" + ");
+        R["지지방합"].push({ text: desc + " → <b>" + g[3] + "</b> 방합 성립", tag: "方合" });
+      }
+    });
+
+    /* 천간충 · 극 */
+    for (i = 0; i < 4; i++) {
+      for (j = i + 1; j < 4; j++) {
+        if (st[i] === null || st[j] === null) continue;
+        if (Math.abs(st[i] - st[j]) === 6) {
+          R["천간충·극"].push({ text: lab(i, j) + " " + SH[st[i]] + "·" + SH[st[j]] + " → <b>충(沖)</b>", tag: "沖" });
+        } else if (CTR[ELI[SEL[st[i]]]] === ELI[SEL[st[j]]] || CTR[ELI[SEL[st[j]]]] === ELI[SEL[st[i]]]) {
+          var who = CTR[ELI[SEL[st[i]]]] === ELI[SEL[st[j]]] ? st[i] : st[j];
+          R["천간충·극"].push({
+            text: lab(i, j) + " " + SH[st[i]] + "·" + SH[st[j]] + " → <b>" + SEL[who] + "이(가) " + SEL[who === st[i] ? st[j] : st[i]] + "</b>을 극(剋)",
+            tag: "剋"
+          });
+        }
+      }
+    }
+
+    /* 지지충 */
+    for (i = 0; i < 4; i++) {
+      for (j = i + 1; j < 4; j++) {
+        if (br[i] === null || br[j] === null) continue;
+        if (Math.abs(br[i] - br[j]) === 6) {
+          R["지지충"].push({ text: lab(i, j) + " " + BH[br[i]] + "·" + BH[br[j]] + " → <b>충(沖)</b>", tag: "沖" });
+        }
+      }
+    }
+
+    /* 공망 */
+    var gm = gongmang(ch.dIdx);
+    var gmNames = gm.map(function (b) { return BH[b]; }).join("·");
+    var gmHit = [];
+    br.forEach(function (b, idx) {
+      if (b !== null && gm.indexOf(b) >= 0) gmHit.push(names[idx] + " " + BH[b]);
+    });
+    if (gmHit.length) {
+      R["공망"].push({ text: "일주 기준 공망 <b>" + gmNames + "</b> — " + gmHit.join(", ") + "에 자리", tag: "空亡" });
+    } else {
+      R["공망"].push({ text: "일주 기준 공망은 <b>" + gmNames + "</b>인데, 내 기둥에는 해당 글자가 없습니다.", tag: "空亡" });
+    }
+
+    /* 형 */
+    var HYEONG = [
+      { set: [2, 5, 8], name: "인사신 삼형" },
+      { set: [1, 10, 7], name: "축술미 삼형" },
+      { set: [0, 3], name: "자묘 상형" }
+    ];
+    HYEONG.forEach(function (h) {
+      var have = h.set.filter(function (x) { return br.indexOf(x) >= 0; });
+      if (have.length === h.set.length) {
+        var d = have.map(function (x) { return BH[x] + "(" + names[br.indexOf(x)] + ")"; }).join(" + ");
+        R["형"].push({ text: d + " → <b>" + h.name + "</b>", tag: "刑" });
+      }
+    });
+    [0, 1, 4, 6, 9, 11].forEach(function (x) {
+      if (br.filter(function (b) { return b === x; }).length >= 2) {
+        R["형"].push({ text: BH[x] + "가 두 번 → <b>자형(自刑)</b>", tag: "刑" });
+      }
+    });
+
+    /* 파 · 해 · 원진 */
+    function pairEffect(list, key, label, tag) {
+      for (i = 0; i < 4; i++) {
+        for (j = i + 1; j < 4; j++) {
+          if (br[i] === null || br[j] === null) continue;
+          if (pairKey(br[i], br[j]) === list[0] + "-" + list[1] || pairKey(br[i], br[j]) === list[1] + "-" + list[0]) {
+            R[key].push({ text: lab(i, j) + " " + BH[br[i]] + "·" + BH[br[j]] + " → <b>" + label + "</b>", tag: tag });
+          }
+        }
+      }
+    }
+    PA.forEach(function (pr) { pairEffect(pr, "파", "파(破)", "破"); });
+    HAE.forEach(function (pr) { pairEffect(pr, "해", "해(害)", "害"); });
+    WONJIN.forEach(function (pr) { pairEffect(pr, "원진", "원진(怨嗔)", "怨嗔"); });
+
+    return R;
+  }
+
+  /* ---------- 렌더: 4기둥 정밀표 ---------- */
+  function renderTable(ch) {
+    var labels = ["생시", "생일", "생월", "생년"];
+    var h = "";
+    h += '<div class="mans-table">';
+    h += '<div class="mt-row"></div>' + labels.map(function (l) { return '<div class="mt-head">' + l + '</div>'; }).join("");
+
+    h += '<div class="mt-row">천간<br/>십성</div>';
+    ch.pillars.forEach(function (p) {
+      h += '<div class="mt-cell">' + (p.stem === null ? "-" : tenGod(ch.dS, p.stem)) + '</div>';
+    });
+
+    h += '<div class="mt-row">천간</div>';
+    ch.pillars.forEach(function (p) {
+      if (p.stem === null) {
+        h += '<div class="pc empty"><div class="hj">?</div><div class="el">모름</div></div>';
+        return;
+      }
+      var el = SEL[p.stem];
+      h += '<div class="pc elbg-' + ELCN[el] + '"><div class="hj">' + SH[p.stem] + '</div><div class="el">' + (SYANG[p.stem] ? "+" : "-") + el + '</div></div>';
+    });
+
+    h += '<div class="mt-row">지지</div>';
+    ch.pillars.forEach(function (p) {
+      if (p.branch === null) {
+        h += '<div class="pc empty"><div class="hj">?</div><div class="el">모름</div></div>';
+        return;
+      }
+      var el = BEL[p.branch];
+      h += '<div class="pc elbg-' + ELCN[el] + '"><div class="hj">' + BH[p.branch] + '</div><div class="el">' + (BYANG[p.branch] ? "+" : "-") + el + '</div></div>';
+    });
+
+    h += '<div class="mt-row">지지<br/>십성</div>';
+    ch.pillars.forEach(function (p) {
+      h += '<div class="mt-cell">' + (p.branch === null ? "-" : tenGod(ch.dS, SIDX[jeongGi(p.branch)])) + '</div>';
+    });
+
+    h += '<div class="mt-row">지장간</div>';
+    ch.pillars.forEach(function (p) {
+      h += '<div class="mt-cell">' + (p.branch === null ? "-" : HID[BH[p.branch]].map(function (x) { return SK[SIDX[x]]; }).join("")) + '</div>';
+    });
+
+    h += '<div class="mt-row">12운성</div>';
+    ch.pillars.forEach(function (p) {
+      h += '<div class="mt-cell">' + (p.branch === null ? "-" : unseong(ch.dS, p.branch)) + '</div>';
+    });
+
+    h += '<div class="mt-row">12신살</div>';
+    ch.pillars.forEach(function (p) {
+      h += '<div class="mt-cell sinsal">' + (p.branch === null ? "-" : sinsal12(ch.yB, p.branch)) + '</div>';
+    });
+
+    h += '</div>';
+    return h;
+  }
+
+  /* ---------- 렌더: 오행 상생상극 다이어그램 ---------- */
+  function renderOhaengSvg(ch, w) {
+    var keys = ["토", "금", "수", "목", "화"];
+    var pct = pctOf(w);
+    var cx = 170, cy = 166, R = 104, r = 43;
+    var pts = {};
+    keys.forEach(function (k, i) {
+      var ang = (-90 + i * 72) * Math.PI / 180;
+      pts[k] = { x: cx + R * Math.cos(ang), y: cy + R * Math.sin(ang) };
+    });
+
+    var h = '<svg viewBox="0 0 340 320" width="100%" role="img" aria-label="오행 상생상극 다이어그램" style="display:block;max-width:400px;margin:0 auto">';
+    h += '<defs>';
+    h += '<marker id="msArrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a7fa5"/></marker>';
+    h += '<marker id="msArrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8433a"/></marker>';
+    h += '</defs>';
+
+    function arrow(a, b, color, marker, wd, op) {
+      var dx = b.x - a.x, dy = b.y - a.y;
+      var d = Math.sqrt(dx * dx + dy * dy) || 1;
+      var x1 = a.x + dx / d * (r + 3), y1 = a.y + dy / d * (r + 3);
+      var x2 = b.x - dx / d * (r + 9), y2 = b.y - dy / d * (r + 9);
+      return '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) +
+        '" stroke="' + color + '" stroke-width="' + wd + '" marker-end="url(#' + marker + ')" opacity="' + op + '"/>';
+    }
+
+    /* 상생: 토→금→수→목→화→토 */
+    var genSeq = ["토", "금", "수", "목", "화"];
+    for (var i = 0; i < 5; i++) {
+      h += arrow(pts[genSeq[i]], pts[genSeq[(i + 1) % 5]], "#4a7fa5", "msArrB", 1.9, 0.85);
+    }
+    /* 상극: 토→수→화→금→목→토 */
+    var ctrSeq = ["토", "수", "화", "금", "목"];
+    for (var j = 0; j < 5; j++) {
+      h += arrow(pts[ctrSeq[j]], pts[ctrSeq[(j + 1) % 5]], "#b8433a", "msArrR", 1.6, 0.8);
+    }
+
+    keys.forEach(function (k) {
+      var p = pts[k], pv = pct[k] || 0;
+      var fh = 2 * r * (pv / 100);
+      var dmEl = SEL[ch.dS];
+      h += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + r + '" fill="#fffdf7" stroke="#e8e1d2" stroke-width="1.5"/>';
+      if (pv > 0.2) {
+        var cid = "msClip" + ELCN[k];
+        h += '<clipPath id="' + cid + '"><circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + r + '"/></clipPath>';
+        h += '<rect x="' + (p.x - r).toFixed(1) + '" y="' + (p.y + r - fh).toFixed(1) + '" width="' + (2 * r) + '" height="' + fh.toFixed(1) +
+          '" fill="' + ELC[k] + '" clip-path="url(#' + cid + ')" opacity="0.85"/>';
+      }
+      h += '<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 3).toFixed(1) + '" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="12.5" font-weight="800" fill="#241f1a">' +
+        k + '(' + relEl(dmEl, k) + ')</text>';
+      h += '<text x="' + p.x.toFixed(1) + '" y="' + (p.y + 15).toFixed(1) + '" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="13" font-weight="800" fill="#241f1a">' +
+        pv.toFixed(1) + '%</text>';
+    });
+
+    h += '</svg>';
+    return h;
+  }
+
+  /* ---------- 렌더: 신강/신약 곡선 ---------- */
+  function renderStrengthSvg(stageIdx) {
+    var W = 340, baseY = 150, maxV = 26, left = 26, bw = 32, gap = 6;
+    var vals = STAGE_SHARE.map(function (v) { return v; });
+    var maxShare = 26;
+    var pts = vals.map(function (v, i) {
+      var x = left + i * (bw + gap) + bw / 2;
+      var y = baseY - (v / maxShare) * 122;
+      return { x: x, y: y, v: v };
+    });
+
+    var h = '<svg viewBox="0 0 340 196" width="100%" role="img" aria-label="신강 신약 지수 분포" style="display:block">';
+    /* 눈금 */
+    [0, 5, 10, 15, 20, 25].forEach(function (v) {
+      var y = baseY - (v / maxShare) * 122;
+      h += '<text x="20" y="' + (y + 3).toFixed(1) + '" text-anchor="end" font-family="Pretendard,sans-serif" font-size="9" font-weight="700" fill="#a09889">' + v + '</text>';
+    });
+    /* 막대 */
+    vals.forEach(function (v, i) {
+      var x = left + i * (bw + gap);
+      var hh = (v / maxShare) * 122;
+      h += '<rect x="' + x + '" y="' + (baseY - hh).toFixed(1) + '" width="' + bw + '" height="' + hh.toFixed(1) + '" rx="7" fill="#f0ece3"/>';
+    });
+    /* 곡선 */
+    var poly = pts.map(function (p) { return p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ");
+    h += '<polyline points="' + poly + '" fill="none" stroke="#3b342c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
+    /* 나 마커 */
+    var me = pts[stageIdx];
+    h += '<circle cx="' + me.x.toFixed(1) + '" cy="' + me.y.toFixed(1) + '" r="5" fill="#3b342c"/>';
+    h += '<text x="' + (me.x + 1).toFixed(1) + '" y="' + (me.y + 17).toFixed(1) + '" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="11" font-weight="800" fill="#3b342c">나</text>';
+    /* 라벨 */
+    STAGES.forEach(function (s, i) {
+      var x = left + i * (bw + gap) + bw / 2;
+      if (s.length > 3) {
+        h += '<text x="' + x + '" y="166" text-anchor="middle" font-size="8.5" font-weight="700" fill="#9a9284">' + s.slice(0, 2) + '</text>';
+        h += '<text x="' + x + '" y="177" text-anchor="middle" font-size="8.5" font-weight="700" fill="#9a9284">' + s.slice(2) + '</text>';
+      } else {
+        h += '<text x="' + x + '" y="172" text-anchor="middle" font-size="9" font-weight="700" fill="#9a9284">' + s + '</text>';
+      }
+    });
+    h += '</svg>';
+    return h;
+  }
+
+  /* ---------- 렌더: 도넛 ---------- */
+  function renderDonut(items, centerText) {
+    var r = 42, c = 2 * Math.PI * r, off = 0;
+    var h = '<svg viewBox="0 0 120 120" width="100%" style="max-width:124px;display:block;margin:0 auto" role="img" aria-label="비율 도넛 차트">';
+    h += '<circle cx="60" cy="60" r="' + r + '" fill="none" stroke="#efeae0" stroke-width="24"/>';
+    items.forEach(function (it) {
+      if (it.pct <= 0.05) return;
+      var len = c * it.pct / 100;
+      var dash = Math.max(0.5, len - 2.2);
+      h += '<circle cx="60" cy="60" r="' + r + '" fill="none" stroke="' + it.color + '" stroke-width="24" stroke-linecap="butt" stroke-dasharray="' +
+        dash.toFixed(2) + ' ' + (c - dash).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 60 60)"/>';
+      off += len;
+    });
+    h += '<text x="60" y="65" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="15" font-weight="800" fill="#241f1a">' + centerText + '</text>';
+    h += '</svg>';
+    return h;
+  }
+
+  /* ---------- 렌더: 도넛 + 비율 카드 ---------- */
+  function renderDonutArea(ch, w) {
+    var pct = pctOf(w);
+    var items = ELN.map(function (k) { return { name: k, pct: pct[k], color: ELC[k] }; });
+    var top = items.slice().sort(function (a, b) { return b.pct - a.pct; })[0];
+
+    var ss = ssPct(w, SEL[ch.dS]);
+    var ssItems = ss.map(function (s) { return { name: s.name, pct: s.pct, color: SSC[s.name] }; });
+    var ssTop = ssItems.slice().sort(function (a, b) { return b.pct - a.pct; })[0];
+
+    var h = '';
+    h += '<div class="donut-row">';
+    h += '<div class="donut-box">' + renderDonut(items, top.pct > 0 ? top.name : "-") + '<div class="dl">오행</div></div>';
+    h += '<div class="donut-box">' + renderDonut(ssItems, ssTop.name) + '<div class="dl">십성</div></div>';
+    h += '</div>';
+
+    function tagOf(p) { return p >= 30 ? "발달" : (p >= 14 ? "적정" : "부족"); }
+
+    h += '<div class="ratio-grid">';
+    items.forEach(function (it) {
+      h += '<div class="ratio-card' + (it.pct < 0.5 ? " zero" : "") + '" style="background:' + it.color + '">' +
+        '<span>' + it.name + ELH[ELI[it.name]] + '</span>' +
+        '<span>' + it.pct.toFixed(1) + '%</span>' +
+        '<span class="rt">' + tagOf(it.pct) + '</span></div>';
+    });
+    ssItems.forEach(function (it) {
+      h += '<div class="ratio-card' + (it.pct < 0.5 ? " zero" : "") + '" style="background:' + it.color + '">' +
+        '<span style="color:#fff">' + it.name + '</span>' +
+        '<span style="color:#fff">' + it.pct.toFixed(1) + '%</span>' +
+        '<span class="rt">' + tagOf(it.pct) + '</span></div>';
+    });
+    h += '</div>';
+    return h;
+  }
+
+  /* ---------- 렌더: 대운 카드 ---------- */
+  function renderDaeunCards(ch, du, selIdx) {
+    var h = '<div class="du-scroll">';
+    du.list.forEach(function (d, k) {
+      h += '<button type="button" class="du-card' + (k === selIdx ? " on" : "") + '" data-du="' + k + '">';
+      h += '<div class="du-age">' + d.startAge + '</div>';
+      h += '<div class="du-ss">' + tenGod(ch.dS, d.s) + '</div>';
+      h += '<div class="du-mini elbg-' + ELCN[SEL[d.s]] + '"><div class="hj">' + SH[d.s] + '</div><div class="el">' + (SYANG[d.s] ? "+" : "-") + SEL[d.s] + '</div></div>';
+      h += '<div class="du-mini elbg-' + ELCN[BEL[d.b]] + '"><div class="hj">' + BH[d.b] + '</div><div class="el">' + (BYANG[d.b] ? "+" : "-") + BEL[d.b] + '</div></div>';
+      h += '<div class="du-sub">' + tenGod(ch.dS, SIDX[jeongGi(d.b)]) + '</div>';
+      h += '<div class="du-sub">' + unseong(ch.dS, d.b) + '</div>';
+      h += '</button>';
+    });
+    h += '</div>';
+    return h;
+  }
+
+  function renderYearCards(ch, d, curYear) {
+    var h = '<div class="du-scroll">';
+    for (var k = 0; k < 10; k++) {
+      var yr = ch.y + d.startAge + k;
+      var s = mod(yr - 4, 10), b = mod(yr - 4, 12);
+      var on = (yr === curYear);
+      h += '<div class="du-card' + (on ? " on" : "") + '">';
+      h += '<div class="du-age">' + yr + '</div>';
+      h += '<div class="du-ss">' + tenGod(ch.dS, s) + '</div>';
+      h += '<div class="du-mini elbg-' + ELCN[SEL[s]] + '"><div class="hj">' + SH[s] + '</div><div class="el">' + (SYANG[s] ? "+" : "-") + SEL[s] + '</div></div>';
+      h += '<div class="du-mini elbg-' + ELCN[BEL[b]] + '"><div class="hj">' + BH[b] + '</div><div class="el">' + (BYANG[b] ? "+" : "-") + BEL[b] + '</div></div>';
+      h += '<div class="du-sub">' + tenGod(ch.dS, SIDX[jeongGi(b)]) + '</div>';
+      h += '<div class="du-sub">' + unseong(ch.dS, b) + '</div>';
+      h += '</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  /* ---------- 메인 렌더 ---------- */
+  var ST = { hap: true, pos: true, selDu: null };
+
+  function renderManse(o) {
+    var box = document.getElementById("manseryeokBox");
+    if (!box) return;
+
+    var ch = buildChart(o.birth, o.hourIdx);
+    ch.gender = o.gender;
+    var wBase = weights(ch, { hap: false, pos: false });
+    var wNow = weights(ch, { hap: ST.hap, pos: ST.pos });
+    var st = strength(ch, wBase);
+    var ys = yongsin(ch, wBase, st.stage);
+    var du = buildDaeun(ch, o.gender);
+    var curYear = new Date().getFullYear();
+
+    /* 현재 연도가 포함된 대운 선택 */
+    var selIdx = 0;
+    du.list.forEach(function (d, k) {
+      if (curYear >= ch.y + d.startAge && curYear <= ch.y + d.startAge + 9) selIdx = k;
+    });
+    ST.selDu = selIdx;
+
+    var dmEl = SEL[ch.dS];
+    var html = "";
+
+    /* 1. 정밀표 */
+    var dmNote = "일간 <b>" + SH[ch.dS] + "(" + SK[ch.dS] + ")</b> · " + (SYANG[ch.dS] ? "양" : "음") + dmEl + " · " +
+      BH[ch.yB] + "년생";
+    html += '<div class="ms-card">' +
+      '<h3 class="ms-title">정통 만세력 <small>4기둥 · 지장간 · 12운성 · 12신살</small></h3>' +
+      renderTable(ch) +
+      '<p class="ms-note">' + dmNote + (ch.tB === null ? " · 태어난 시간 미상은 시주를 비워 두었습니다." : "") + '</p>' +
+      '</div>';
+
+    if (o.compact) {
+      /* 오늘의 무료 운세: 표 + 오행 다이어그램만 */
+      html += '<div class="ms-card"><h3 class="ms-title">나의 오행 <small>일간 ' + SH[ch.dS] + ' 기준</small></h3>' +
+        renderOhaengSvg(ch, wBase) +
+        '<p class="ms-note">파란 화살표 = 상생(生) · 빨간 화살표 = 상극(剋). 원의 채워진 정도가 그 오행의 힘입니다.</p></div>';
+      box.innerHTML = html;
+      return;
+    }
+
+    /* 2. 천간·지지 작용 */
+    var eff = effects(ch);
+    var keys = ["천간합", "지지육합", "지지삼합", "지지방합", "천간충·극", "지지충", "공망", "형", "파", "해", "원진"];
+    var chips = keys.map(function (k, i) {
+      return '<button type="button" class="chip' + (i === 0 ? " active" : "") + '" data-eff="' + k + '">' + k + '</button>';
+    }).join("");
+    html += '<div class="ms-card" data-card="eff">' +
+      '<h3 class="ms-title">천간·지지 작용 <small>11가지 관계를 눌러 확인</small></h3>' +
+      '<div class="chiprow" id="msEffChips">' + chips + '</div>' +
+      '<div class="chip-res" id="msEffRes">' + effHtml(eff, "천간합") + '</div>' +
+      '</div>';
+
+    /* 3. 신살 */
+    var sn = sinsalOf(ch);
+    var uniq = [];
+    sn.forEach(function (h) { if (uniq.indexOf(h.name) < 0) uniq.push(h.name); });
+    var cols = ["생시", "생일", "생월", "생년"].map(function (lab, pi) {
+      var list = sn.filter(function (h) { return h.pi === pi; }).map(function (h) { return h.name; });
+      var br = ch.pillars[pi].branch;
+      return '<div class="sinsal-col"><span class="sc-head">' + lab + '</span><span class="sc-branch">' +
+        (br === null ? "?" : BH[br]) + '</span>' +
+        (list.length ? list.map(function (n) { return "<b>" + n + "</b>"; }).join("") : "<span>-</span>") + '</div>';
+    }).join("");
+
+    html += '<div class="ms-card">' +
+      '<h3 class="ms-title">신살 <small>내 사주에 붙은 별</small></h3>' +
+      '<p class="sinsal-list">' + (uniq.length ? uniq.join(", ") : "해당하는 신살이 없습니다.") + '</p>' +
+      '<div class="sinsal-grid">' + cols + '</div>' +
+      '<p class="ms-note">귀인·록은 일간과 월지를, 역마·도화·화개·장성은 년지 삼합을 기준으로 한 통용 표로 계산했습니다.</p>' +
+      '</div>';
+
+    /* 4. 오행 다이어그램 */
+    html += '<div class="ms-card">' +
+      '<h3 class="ms-title">나의 오행 <small>일간 ' + SH[ch.dS] + '(' + SK[ch.dS] + ') 기준</small></h3>' +
+      renderOhaengSvg(ch, wBase) +
+      '<p class="ms-note">파란 화살표 = 상생(生) · 빨간 화살표 = 상극(剋). 원이 채워진 정도가 그 오행의 힘입니다.</p>' +
+      '</div>';
+
+    /* 5. 용신 */
+    var season = { "寅": "봄", "卯": "봄", "辰": "봄", "巳": "여름", "午": "여름", "未": "여름", "申": "가을", "酉": "가을", "戌": "가을", "亥": "겨울", "子": "겨울", "丑": "겨울" }[BH[ch.mB]];
+    html += '<div class="ms-card">' +
+      '<h3 class="ms-title">용신 <small>조후 · 억부</small></h3>' +
+      '<div class="yong-grid">' +
+      '<div class="yong-card elbg-' + ELCN[ys.johu] + '"><small>조후용신</small><b>' + ys.johu + ELH[ELI[ys.johu]] + '</b><span>' + BH[ch.mB] + '월(' + season + ')의 기온 조절</span></div>' +
+      '<div class="yong-card elbg-' + ELCN[ys.eokbu] + '"><small>억부용신</small><b>' + ys.eokbu + ELH[ELI[ys.eokbu]] + '</b><span>' + STAGES[st.stage] + ' 사주를 눌러주는 기운</span></div>' +
+      '</div>' +
+      '<p class="ms-note">조후는 태어난 달의 춥고 더운 기운을, 억부는 일간의 세고 약함을 기준으로 잡습니다.</p>' +
+      '</div>';
+
+    /* 6. 신강/신약 */
+    var badge = st.checks.map(function (c) {
+      var cls = c.ok === null ? "no" : (c.ok ? "ok" : "no");
+      var mark = c.ok === null ? "?" : (c.ok ? "O" : "X");
+      return '<span class="badge ' + cls + '">' + c.name + '<i>' + mark + '</i></span>';
+    }).join("");
+
+    html += '<div class="ms-card">' +
+      '<h3 class="ms-title">신강/신약지수 <small>8단계 분포</small></h3>' +
+      '<p class="strength-say">' + (o.name || "손님") + '님은 <b>' + STAGES[st.stage] + '</b>한 사주입니다. ' +
+      STAGE_SHARE[st.stage].toFixed(1) + '%의 사람이 여기에 해당합니다.</p>' +
+      '<div class="badge-row">' + badge + '</div>' +
+      renderStrengthSvg(st.stage) +
+      '<p class="ms-note">비겁·인성의 힘 <b>' + st.jaPct.toFixed(1) + '%</b>와 득령·득지·득시·득세를 합산한 지수 <b>' + st.score.toFixed(1) + '</b>입니다.</p>' +
+      '</div>';
+
+    /* 7. 대운 + 연운 */
+    html += '<div class="ms-card" data-card="daeun">' +
+      '<div class="du-head">' +
+      '<h3 class="du-dsu">대운수 <b>' + du.dsu + '</b> <small style="font-size:11px;color:var(--ink-soft);font-weight:700">' + (du.fwd ? "순행" : "역행") + '</small></h3>' +
+      '<span class="du-dir">' + (du.fwd ? "순행" : "역행") + ' · ' + BH[ch.yB] + '년 ' + (SYANG[ch.yS] ? "양" : "음") + ' · ' + (o.gender === "M" ? "남" : "여") + '</span>' +
+      '</div>' +
+      '<p class="ms-note" style="margin:0 0 2px">좌우로 슬라이드하며 대운 기둥을 눌러보세요.</p>' +
+      renderDaeunCards(ch, du, selIdx) +
+      '<div class="yy-wrap" id="msYunBox">' +
+      '<p class="yy-title">연운 <small style="font-size:10.5px;font-weight:700;color:var(--ink-soft)">' + (ch.y + du.list[selIdx].startAge) + "~" + (ch.y + du.list[selIdx].startAge + 9) + '년</small></p>' +
+      renderYearCards(ch, du.list[selIdx], curYear) +
+      '</div>' +
+      '<p class="ms-note">대운수는 출생일에서 절입일까지의 날수를 3일=1년으로 환산했습니다(' + du.days.toFixed(1) + '일 ÷ 3).</p>' +
+      '</div>';
+
+    /* 8. 오행 & 십성 도넛 */
+    html += '<div class="ms-card" data-card="donut">' +
+      '<h3 class="ms-title">오행 & 십성 비율 <small>보정 토글</small></h3>' +
+      '<div id="msDonutArea">' + renderDonutArea(ch, wNow) + '</div>' +
+      '<label class="toggle-row"><input type="checkbox" id="msTglHap"' + (ST.hap ? " checked" : "") + '> 합에 따른 오행 변화 적용</label>' +
+      '<label class="toggle-row"><input type="checkbox" id="msTglPos"' + (ST.pos ? " checked" : "") + '> 조후와 궁성 보정값 적용</label>' +
+      '<p class="ms-note">천간 1 · 지지 정기 1 / 중기 0.5 / 여기 0.3 가중치로 계산하며, 보정을 켜면 월지·일지에 궁성 가중과 조후 보정이 더해집니다.</p>' +
+      '</div>';
+
+    box.innerHTML = html;
+
+    /* ---- 이벤트 ---- */
+    var chipBox = document.getElementById("msEffChips");
+    if (chipBox) {
+      chipBox.addEventListener("click", function (ev) {
+        var b = ev.target.closest ? ev.target.closest(".chip") : null;
+        if (!b) return;
+        Array.prototype.forEach.call(chipBox.querySelectorAll(".chip"), function (x) { x.classList.remove("active"); });
+        b.classList.add("active");
+        var res = document.getElementById("msEffRes");
+        if (res) res.innerHTML = effHtml(eff, b.getAttribute("data-eff"));
+      });
+    }
+
+    var duBox = box.querySelector('[data-card="daeun"]');
+    if (duBox) {
+      duBox.addEventListener("click", function (ev) {
+        var b = ev.target.closest ? ev.target.closest(".du-card[data-du]") : null;
+        if (!b) return;
+        var k = parseInt(b.getAttribute("data-du"), 10);
+        ST.selDu = k;
+        Array.prototype.forEach.call(duBox.querySelectorAll(".du-card[data-du]"), function (x) { x.classList.remove("on"); });
+        b.classList.add("on");
+        var yb = document.getElementById("msYunBox");
+        if (yb) {
+          yb.innerHTML = '<p class="yy-title">연운 <small style="font-size:10.5px;font-weight:700;color:var(--ink-soft)">' +
+            (ch.y + du.list[k].startAge) + "~" + (ch.y + du.list[k].startAge + 9) + '년</small></p>' +
+            renderYearCards(ch, du.list[k], curYear);
+        }
+      });
+    }
+
+    function refreshDonut() {
+      var w = weights(ch, { hap: ST.hap, pos: ST.pos });
+      var el = document.getElementById("msDonutArea");
+      if (el) el.innerHTML = renderDonutArea(ch, w);
+    }
+    var t1 = document.getElementById("msTglHap");
+    var t2 = document.getElementById("msTglPos");
+    if (t1) t1.addEventListener("change", function () { ST.hap = t1.checked; refreshDonut(); });
+    if (t2) t2.addEventListener("change", function () { ST.pos = t2.checked; refreshDonut(); });
+  }
+
+  function effHtml(eff, key) {
+    var list = eff[key] || [];
+    if (!list.length) {
+      return '<span class="none">내 사주에 해당하는 ' + key + '이(가) 없습니다.</span>';
+    }
+    return list.map(function (x) {
+      return '<span class="hit"><span class="tag">' + x.tag + '</span>' + x.text + '</span>';
+    }).join("");
+  }
+
+  window.renderManse = renderManse;
+  window.__msDebug = function (birth, hourIdx, gender) {
+    var ch = buildChart(birth, hourIdx);
+    ch.gender = gender;
+    var w = weights(ch, { hap: false, pos: false });
+    return {
+      pillars: ch.pillars.map(function (p) {
+        return { label: p.label, s: p.stem === null ? null : SH[p.stem], b: p.branch === null ? null : BH[p.branch] };
+      }),
+      mo: ch.mo, dsu: buildDaeun(ch, gender).dsu, w: w, pct: pctOf(w), st: strength(ch, w)
+    };
+  };
+})();
+</script>
 </body>
 </html>
