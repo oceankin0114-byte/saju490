@@ -4474,6 +4474,12 @@
     return "인성";
   }
 
+  function ro(word) {
+    var c = word.charCodeAt(word.length - 1);
+    if (c < 0xAC00 || c > 0xD7A3) return word + "으로";
+    return word + (((c - 0xAC00) % 28) ? "으로" : "로");
+  }
+
   function elementOfRelation(ch) {
     var dmEl = M.SEL[ch.dS];
     return { dmEl: dmEl, hwa: M.tenGod(ch.dS, 3), to: M.tenGod(ch.dS, 4) };
@@ -4572,11 +4578,11 @@
       '<div class="winter-two">' +
       '<div class="winter-box"><span class="wb-k">경자월 · 12/7~1/4</span>' +
       '<b>庚子 · ' + jzGod + ' / ' + jzBr + '</b>' +
-      '<p>천간 경금이 <b>' + jzGod + '</b>으로, 지지 자수가 <b>' + jzBr + '</b>으로 들어옵니다. ' +
+      '<p>천간 경금이 <b>' + ro(jzGod) + '</b>, 지지 자수가 <b>' + ro(jzBr) + '</b> 들어옵니다. ' +
       (jzRel.length ? jzRel.slice(0, 2).join(", ") + "의 관계가 생깁니다." : "내 기둥과 직접 부딪히는 합충은 없어 비교적 담백하게 지나갑니다.") + '</p></div>' +
       '<div class="winter-box"><span class="wb-k">신축월 · 1/5~2/3</span>' +
       '<b>辛丑 · ' + scGod + ' / ' + scBr + '</b>' +
-      '<p>천간 신금이 <b>' + scGod + '</b>으로, 지지 축토가 <b>' + scBr + '</b>으로 들어옵니다. ' +
+      '<p>천간 신금이 <b>' + ro(scGod) + '</b>, 지지 축토가 <b>' + ro(scBr) + '</b> 들어옵니다. ' +
       (scRel.length ? scRel.slice(0, 2).join(", ") + "의 관계가 생깁니다." : "합충이 크지 않아 정리와 준비에 쓰기 좋은 달입니다.") + '</p></div>' +
       '</div>' +
       '<div class="res-block" style="background:var(--surface-tint)">' +
