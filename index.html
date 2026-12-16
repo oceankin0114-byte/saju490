@@ -4924,6 +4924,15 @@
   }
 
   window.renderNewYear = renderNewYear;
+
+  /* 다른 메뉴에서도 쓰는 한 줄 유형 태그 */
+  window.sajuTypeTag = function (ch) {
+    if (!ch || ch.dB === null || ch.dB === undefined) return "";
+    var dmEl = M.SEL[ch.dS];
+    return '<p class="ny-type" style="margin:0 0 7px"><span class="ny-type-pill">당신은 「' +
+      M.SK[ch.dS] + M.BK[ch.dB] + '형」</span><span class="ny-type-one">' +
+      ELEM_ADJ[dmEl] + ' ' + TYPE12[ch.dB] + '</span></p>';
+  };
 })();
 </script>
 
@@ -5056,7 +5065,9 @@
       if (gate) gate.classList.add("hidden");
       if (paid) paid.classList.add("hidden");
     } else {
-      if (free) free.innerHTML = '<h4>✨ 기본 일간 풀이</h4><p>' + ILGAN_LINE[ch.dS] + '</p>';
+      if (free) free.innerHTML = '<h4>✨ 기본 일간 풀이</h4>' +
+        (menu !== "newyear" && menu !== "daily" && window.sajuTypeTag ? window.sajuTypeTag(ch) : "") +
+        '<p>' + ILGAN_LINE[ch.dS] + '</p>';
       if (menu !== "newyear" && menu !== "ziwei" && menu !== "vedic" && menu !== "star") {
         if (paid) paid.innerHTML = buildPaidBlocks(name || "손님", ch);
       }
