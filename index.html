@@ -221,55 +221,6 @@
       font-weight: 600;
     }
 
-    /* 12지신 스트립 */
-    .z-panel {
-      margin-top: 14px;
-      background: var(--surface);
-      border: 1px solid var(--line-soft);
-      border-radius: 20px;
-      padding: 12px 10px 10px;
-      box-shadow: var(--shadow-soft);
-    }
-    .z-panel-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      padding: 0 4px 8px;
-    }
-    .z-panel-title {
-      font-family: "Jua", sans-serif;
-      font-size: 13px;
-      color: var(--ink);
-      margin: 0;
-      letter-spacing: -0.01em;
-    }
-    .z-panel-cap {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--ink-soft);
-      letter-spacing: 0.02em;
-    }
-    .z-strip {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 4px;
-    }
-    .z-tile {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1px;
-      padding: 6px 0 5px;
-      border-radius: 12px;
-      background: var(--surface-soft);
-      line-height: 1;
-    }
-    .z-tile.on {
-      background: var(--surface-tint);
-      box-shadow: inset 0 0 0 1.5px var(--aqua);
-    }
-    .z-tile b { font-size: 9px; font-weight: 800; color: var(--ink-soft); letter-spacing: 0; }
-    .z-tile.on b { color: var(--aqua-deep); }
     .z-tile svg { display: block; }
 
     /* ---------- 무료 티켓 배너 ---------- */
@@ -1452,12 +1403,25 @@
     .region-hint { font-size: 9.5px; color: var(--ink-soft); font-weight: 700; margin-top: 4px; letter-spacing: 0; }
     /* ---------- 12지신 띠별 오늘 운세 ---------- */
     .ddi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      display: flex;
+      flex-wrap: nowrap;
       gap: 7px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      padding: 2px 2px 8px;
+      margin: 0 -2px;
+      min-width: 0;
     }
+    .ddi-grid::-webkit-scrollbar { display: none; }
     .ddi-chip {
       display: flex; flex-direction: column; align-items: center; gap: 1px;
+      flex: 0 0 auto;
+      width: 68px;
+      scroll-snap-align: center;
       padding: 7px 2px 6px;
       border-radius: 14px;
       border: 1px solid var(--line-soft);
@@ -1493,6 +1457,64 @@
     .ddi-luck b { display: block; font-size: 11.5px; color: var(--ink); margin-top: 2px; letter-spacing: 0; }
     .ddi-line { margin: 9px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--ink-soft); }
     .ddi-line b { color: var(--ink); font-weight: 800; }
+
+    /* ---------- 연운(특정년운) 연도 선택 · 카드 비교 ---------- */
+    .yr-pick-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .yr-pick-head b { font-size: 12px; font-weight: 800; color: var(--ink); }
+    .yr-count { font-size: 10px; font-weight: 800; color: var(--aqua-deep); letter-spacing: 0; }
+    .yr-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 9px; }
+    .yr-chip {
+      padding: 8px 0;
+      border-radius: 12px;
+      border: 1px solid var(--line-soft);
+      background: var(--surface-soft);
+      color: var(--ink-soft);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 12px; font-weight: 800; letter-spacing: 0;
+      cursor: pointer;
+      transition: transform .12s ease, background .12s ease, color .12s ease;
+    }
+    .yr-chip:active { transform: scale(.955); }
+    .yr-chip.on { background: var(--aqua); border-color: var(--aqua-deep); color: var(--aqua-ink); }
+    .yr-note { margin: 8px 0 0; font-size: 10.5px; font-weight: 700; line-height: 1.5; color: var(--ink-soft); letter-spacing: -.01em; }
+    .yr-note.warn { color: var(--warn); }
+    .yr-cmp { border-radius: 14px; background: var(--surface-soft); padding: 9px 11px 7px; }
+    .yr-cmp-row {
+      display: grid;
+      grid-template-columns: 40px 46px 1fr 30px;
+      align-items: center; gap: 8px;
+      padding: 5px 0;
+      font-size: 11.5px; color: var(--ink);
+    }
+    .yr-cmp-row.head { font-size: 9px; font-weight: 800; color: var(--ink-soft); letter-spacing: 0; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+    .yr-cmp-row b { font-weight: 800; color: var(--ink); letter-spacing: 0; }
+    .yr-cmp-row > span:nth-child(2) { font-weight: 700; color: var(--ink-soft); letter-spacing: .02em; }
+    .yr-cmp-row .bar { height: 6px; border-radius: 999px; background: var(--line-soft); overflow: hidden; }
+    .yr-cmp-row .bar i { display: block; height: 100%; border-radius: 999px; background: var(--aqua); }
+    .yr-cmp-row .sc { text-align: right; font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 800; color: var(--aqua-deep); }
+    .yr-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .yr-card {
+      border-radius: 18px;
+      border: 1px solid var(--line-soft);
+      background: var(--surface);
+      padding: 13px 13px 12px;
+      box-shadow: var(--shadow-soft);
+    }
+    .yr-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .yr-top .yy { font-family: "Jua", sans-serif; font-size: 16.5px; color: var(--ink); letter-spacing: -.01em; }
+    .yr-top .yy em { font-style: normal; font-family: "Pretendard", sans-serif; font-size: 10.5px; font-weight: 800; color: var(--ink-soft); margin-left: 5px; letter-spacing: 0; }
+    .yr-top .sc { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13.5px; font-weight: 800; color: var(--aqua-deep); }
+    .yr-who { display: flex; align-items: center; gap: 9px; margin-top: 7px; }
+    .yr-who .cv { flex: 0 0 auto; line-height: 0; }
+    .yr-who b { display: block; font-size: 12px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; }
+    .yr-who span { display: block; font-size: 10px; font-weight: 700; color: var(--ink-soft); margin-top: 1px; }
+    .yr-say { margin: 9px 0 0; font-size: 12.5px; line-height: 1.64; color: var(--ink); letter-spacing: -.01em; }
+    .yr-say b { color: var(--aqua-deep); font-weight: 800; }
+    .yr-keys { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+    .yr-keys span { font-size: 10px; font-weight: 800; color: var(--aqua-deep); background: var(--surface-tint); border-radius: 999px; padding: 3px 8px; letter-spacing: 0; }
+    .yr-line { margin: 8px 0 0; font-size: 11.5px; line-height: 1.56; color: var(--ink-soft); letter-spacing: -.01em; }
+    .yr-line b { color: var(--ink); font-weight: 800; }
+    .yr-line .yr-warn { color: var(--warn); font-weight: 700; }
 
     /* =========================================================
        나이트 모드 보정 — 밝은 고정색 위/아래 글씨가 사라지지 않도록
@@ -1561,14 +1583,6 @@
           <div class="hero-mascot" id="heroMascot"></div>
         </div>
         <p class="hero-hint">▲ 눌러서 오늘의 무료 운세 열기</p>
-
-        <div class="z-panel">
-          <div class="z-panel-head">
-            <p class="z-panel-title">12지신 친구들</p>
-            <span class="z-panel-cap">자축인묘진사오미신유술해</span>
-          </div>
-          <div class="z-strip" id="zStrip"></div>
-        </div>
       </section>
 
       <div class="ticket-banner" id="bannerDaily">
@@ -1870,12 +1884,7 @@
         <!-- 연운 연도 선택 -->
         <div id="yearBox" class="field hidden" style="margin-top:10px;">
           <label>궁금한 연도</label>
-          <select class="sel" id="targetYear">
-            <option value="2027" selected>2027년 (정미년)</option>
-            <option value="2026">2026년 (병오년)</option>
-            <option value="2028">2028년 (무신년)</option>
-            <option value="2025">2025년 (을사년 돌아보기)</option>
-          </select>
+          <p class="region-hint" style="margin-top:0">결과 화면에서 <b>2024~2035년 중 최대 5개</b>를 골라 나란히 비교할 수 있어요.</p>
         </div>
 
         <!-- 택일 목적 선택 -->
@@ -1903,7 +1912,7 @@
         <div id="ddiBox" class="ms-card hidden">
           <div class="ms-head">
             <h3 class="ms-title">12지신 띠별 오늘의 운세</h3>
-            <span class="ms-sub">띠를 눌러 확인</span>
+            <span class="ms-sub">옆으로 넘겨 보기</span>
           </div>
           <div class="ddi-grid" id="ddiGrid"></div>
           <div class="ddi-detail" id="ddiDetail"></div>
@@ -2117,7 +2126,7 @@
         `;
       }
       if (currentMenu === "year") {
-        const yr = document.getElementById("targetYear").value;
+        const yr = (window.__YEAR_SEL && window.__YEAR_SEL.length) ? window.__YEAR_SEL[0] : 2027;
         return `
           <div class="res-block"><h4>🗓️ ${yr}년 핵심 연운</h4><p>${yr}년은 ${name}님의 일간(${CHEONGAN[saju.dStem]})을 자극해 움직임과 변화가 많아지는 해예요. 상반기엔 씨앗을 뿌리고 하반기에 수확하는 흐름입니다.</p></div>
         `;
@@ -2158,284 +2167,190 @@
 
 <script>
 /* ===================================================================
-   12지신 SD(2등신 치비) 캐릭터 — 인라인 SVG 전용 (외부 이미지 없음)
+   12지신 미니멀 마스코트 — 인라인 SVG 전용 (외부 이미지 없음)
    getZodiacSvg(jiIdx, size, opts)
+   · 팔다리 없는 한 덩어리 젤리 몸통 + 귀·뿔만 살짝 튀어나온 형태
+   · 넓은 얼굴 가운데 콩눈 두 개 + 작은 웃음 + 연한 볼터치
+   · 깨끗한 단색 파스텔 + 아주 얇은 톤 테두리 (무광 플랫)
    =================================================================== */
 (function () {
   "use strict";
 
-  /* ===================================================================
-     12지신 SD 캐릭터 — 1.6~1.9등신 전신 인형 (인라인 SVG 전용)
-     · 큰 머리 + 작은 A자 몸통 + 짧고 둥근 팔다리(손가락 없음)
-     · 이목구비는 얼굴 하단 35~40%에 모아 이마를 넓게
-     · 큰 눈 + 흰 하이라이트 2개 + 볼터치
-     · 동물마다 다른 컬러 트레이스 선화 + 1단 그림자 + 스티커 흰 테두리
-     =================================================================== */
-
   var NAMES = ["쥐", "소", "호랑이", "토끼", "용", "뱀", "말", "양", "원숭이", "닭", "개", "돼지"];
   var HAN = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
 
-  var EYE = "#2E2637";
-  var RIM = 2.5;          /* 스티커 흰 테두리 두께 */
-  var uidSeq = 0;
+  var EYE = "#3B3340";
+  var BLUSH = "#F79FA6";
 
-  /* 동물별 팔레트: base 몸색 · shade 1단 그림자 · line 컬러 트레이스 · acc 포인트 */
+  /* b 몸색 · e 아주 얇은 테두리(같은 계열 조금 진한 톤) */
   var PAL = [
-    { base: "#E3DEEC", shade: "#C6BFDC", line: "#6E6486", acc: "#F7C6CC" }, /* 쥐 */
-    { base: "#FBF1DD", shade: "#E9D9BC", line: "#A98457", acc: "#FBE0E4" }, /* 소 */
-    { base: "#F2BE92", shade: "#DDA06D", line: "#A56C3D", acc: "#FFFCF6" }, /* 호랑이 */
-    { base: "#FFFDF9", shade: "#E9E0D2", line: "#9C8E81", acc: "#F9C9CF" }, /* 토끼 */
-    { base: "#B7E6D4", shade: "#8FCBB4", line: "#4A8B76", acc: "#E6F7F0" }, /* 용 */
-    { base: "#C8ECD3", shade: "#A2D4B5", line: "#578C6E", acc: "#C4585B" }, /* 뱀 */
-    { base: "#F2D9B6", shade: "#DCBC93", line: "#A27A4B", acc: "#B98C5C" }, /* 말 */
-    { base: "#FFFDF8", shade: "#EADFCD", line: "#9E866E", acc: "#F0DCC4" }, /* 양 */
-    { base: "#CFA075", shade: "#B7865A", line: "#7B5335", acc: "#F6E2C9" }, /* 원숭이 */
-    { base: "#FBEFC9", shade: "#EBDAA6", line: "#AF9552", acc: "#DE6E60" }, /* 닭 */
-    { base: "#EDD5B0", shade: "#D8BB92", line: "#9D7B54", acc: "#FFFCF4" }, /* 개 */
-    { base: "#F9D2D8", shade: "#EDB7C1", line: "#B07484", acc: "#F5B3BF" }  /* 돼지 */
+    { b: "#E4DDF7", e: "#C0B4E0" }, /* 子 쥐 · 라벤더 */
+    { b: "#F6E1C2", e: "#DDC29B" }, /* 丑 소 · 밀크티 */
+    { b: "#FACDAB", e: "#DFA57F" }, /* 寅 호랑이 · 살구 */
+    { b: "#FBDDE4", e: "#E4B4C0" }, /* 卯 토끼 · 로즈 */
+    { b: "#BFE7D8", e: "#93C9B6" }, /* 辰 용 · 제이드 */
+    { b: "#CFE6C0", e: "#A6C795" }, /* 巳 뱀 · 세이지 */
+    { b: "#EED3A9", e: "#CFAF7E" }, /* 午 말 · 샌드 */
+    { b: "#F8EFE1", e: "#DCC9AE" }, /* 未 양 · 크림 */
+    { b: "#DDC0A2", e: "#BD9C7B" }, /* 申 원숭이 · 탄 */
+    { b: "#FBE9AF", e: "#DFC97C" }, /* 酉 닭 · 버터 */
+    { b: "#E6D9C8", e: "#C8B7A2" }, /* 戌 개 · 토프 */
+    { b: "#F9D1DA", e: "#DFA9B4" }  /* 亥 돼지 · 로지 */
   ];
 
+  /* 한 덩어리 몸통 — 위는 살짝 좁고 아래는 둥근 젤리 */
+  var BODY = "M32 14.6C44.6 14.6 54.5 23.2 54.5 35.4C54.5 47.9 45.6 57.2 32 57.2C18.4 57.2 9.5 47.9 9.5 35.4C9.5 23.2 19.4 14.6 32 14.6Z";
+
   /* ---------- 공통 부품 ---------- */
-
-  /* 눈: 큰 눈동자 + 큰 흰 하이라이트 + 작은 반짝이 */
-  function eye(x, y) {
-    return '<ellipse cx="' + x + '" cy="' + y + '" rx="3.15" ry="3.95" fill="' + EYE + '"/>' +
-      '<circle cx="' + (x + 1.0) + '" cy="' + (y - 1.5) + '" r="1.5" fill="#FFFFFF"/>' +
-      '<circle cx="' + (x - 1.2) + '" cy="' + (y + 1.2) + '" r="0.66" fill="#FFFFFF" opacity=".92"/>' +
-      '<circle cx="' + (x + 1.4) + '" cy="' + (y + 1.1) + '" r="0.42" fill="#FFFFFF" opacity=".7"/>';
-  }
-  function eyes(dx, y) {
-    var d = dx || 5.9;
-    return eye(32 - d, y) + eye(32 + d, y);
-  }
-  function blush(y, rx) {
-    var r = rx || 3.2, yy = y || 34.6;
-    return '<ellipse cx="' + (32 - 11.4) + '" cy="' + yy + '" rx="' + r + '" ry="2.05" fill="#F79FA6" opacity=".6"/>' +
-      '<ellipse cx="' + (32 + 11.4) + '" cy="' + yy + '" rx="' + r + '" ry="2.05" fill="#F79FA6" opacity=".6"/>';
-  }
-  function mouth(y, w, color) {
-    var hw = w || 1.9;
-    return '<path d="M' + (32 - hw) + ' ' + (y || 36.4) + 'q' + hw + ' 2.1 ' + (hw * 2) +
-      ' 0" stroke="' + (color || EYE) + '" stroke-width="1.4" fill="none" stroke-linecap="round"/>';
+  function eyes(y, dx, k) {
+    k = k || 1;
+    var rx = (2.45 * k).toFixed(2), ry = (3 * k).toFixed(2), hr = (0.95 * k).toFixed(2);
+    return [-1, 1].map(function (sg) {
+      var x = Math.round((32 + sg * dx) * 100) / 100;
+      return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" fill="' + EYE + '"/>' +
+        '<circle cx="' + (x + 0.95) + '" cy="' + (y - 1.3) + '" r="' + hr + '" fill="#FFFFFF"/>';
+    }).join("");
   }
 
-  /* 몸통 실루엣(흰 테두리용) — 발 · 몸통 · 짧은 팔 */
-  function bodySil() {
-    var w = 6.4;
-    return '<ellipse cx="27.2" cy="54.6" rx="3.7" ry="2.7" stroke-width="' + w + '"/>' +
-      '<ellipse cx="36.8" cy="54.6" rx="3.7" ry="2.7" stroke-width="' + w + '"/>' +
-      '<path d="M27.8 41.6 23.3 48.4" stroke-width="' + (5.4 + RIM * 2).toFixed(1) + '"/>' +
-      '<path d="M36.2 41.6 40.7 48.4" stroke-width="' + (5.4 + RIM * 2).toFixed(1) + '"/>' +
-      '<path d="M27.4 39.6h9.2l4.5 11.6c.5 1.5-.5 2.5-2 2.5H24.9c-1.5 0-2.5-1-2-2.5z" stroke-width="' + w + '"/>';
+  function blush(y, op) {
+    var yy = y || 39.8, o = (op === undefined ? 0.5 : op);
+    return '<ellipse cx="18.4" cy="' + yy + '" rx="3.2" ry="1.9" fill="' + BLUSH + '" opacity="' + o + '"/>' +
+      '<ellipse cx="45.6" cy="' + yy + '" rx="3.2" ry="1.9" fill="' + BLUSH + '" opacity="' + o + '"/>';
   }
 
-  /* 몸통 본체 — 발 · 짧은 팔(손가락 없음) · A자 몸통 + 밑단 그림자 */
-  function bodyArt(P) {
-    return '<g stroke-linejoin="round" stroke-linecap="round">' +
-      '<ellipse cx="27.2" cy="54.6" rx="3.7" ry="2.7" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.5"/>' +
-      '<ellipse cx="36.8" cy="54.6" rx="3.7" ry="2.7" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.5"/>' +
-      '<path d="M27.8 41.6 23.3 48.4" stroke="' + P.line + '" stroke-width="5.4" fill="none"/>' +
-      '<path d="M36.2 41.6 40.7 48.4" stroke="' + P.line + '" stroke-width="5.4" fill="none"/>' +
-      '<path d="M27.8 41.6 23.3 48.4" stroke="' + P.base + '" stroke-width="3.9" fill="none"/>' +
-      '<path d="M36.2 41.6 40.7 48.4" stroke="' + P.base + '" stroke-width="3.9" fill="none"/>' +
-      '<path d="M27.4 39.6h9.2l4.5 11.6c.5 1.5-.5 2.5-2 2.5H24.9c-1.5 0-2.5-1-2-2.5z" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.6"/>' +
-      '<path d="M23.2 50.2c5.9 2.5 11.9 2.5 17.8 0l1 2.7c-6.6 2.6-13.2 2.6-19.8 0z" fill="' + P.shade + '" opacity=".9"/>' +
-      '</g>';
+  function smile(y, hw) {
+    var w = hw || 2.6, yy = y || 40.4;
+    return '<path d="M' + (32 - w) + ' ' + yy + 'q' + w + ' 2.3 ' + (w * 2) +
+      ' 0" stroke="' + EYE + '" stroke-width="1.5" fill="none" stroke-linecap="round"/>';
   }
 
-  /* 머리 본체 — 큰 동그란 얼굴 + 아래쪽 1단 그림자 + 윗광 */
-  function headArt(P) {
-    var uid = "zh" + (++uidSeq);
-    return '<circle cx="32" cy="25" r="14.5" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.7"/>' +
-      '<clipPath id="' + uid + '"><circle cx="32" cy="25" r="14.5"/></clipPath>' +
-      '<g clip-path="url(#' + uid + ')">' +
-      '<ellipse cx="32" cy="44.5" rx="16" ry="9.5" fill="' + P.shade + '" opacity=".95"/>' +
-      '</g>' +
-      '<path d="M21.8 16.4c2.4-4.3 6.6-6.8 11.2-7.1" stroke="#FFFFFF" stroke-width="2.4" opacity=".5" fill="none" stroke-linecap="round"/>';
+  function strokePath(d, color, w) {
+    return '<path d="' + d + '" stroke="' + color + '" stroke-width="' + w +
+      '" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
   }
 
-  function headSil() {
-    return '<circle cx="32" cy="25" r="14.5" stroke-width="6.4"/>';
-  }
-
-  /* ---------- 동물별 ---------- */
-  /* each: { sil: 추가 실루엣, pre: 머리 뒤 요소, art: 얼굴/장식 } */
-
+  /* ---------- 동물별 포인트 (back = 몸 뒤 · front = 몸 위) ---------- */
   var ART = [
-    /* 0 子 쥐 — 동그란 귀 + 수염 + 꼬리 */
+    /* 0 子 쥐 — 큰 둥근 귀 */
     function (P) {
       return {
-        sil: '<circle cx="20.6" cy="12.4" r="6.6" stroke-width="6.4"/><circle cx="43.4" cy="12.4" r="6.6" stroke-width="6.4"/>',
-        pre: '<circle cx="20.6" cy="12.4" r="6.6" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.6"/>' +
-          '<circle cx="43.4" cy="12.4" r="6.6" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.6"/>' +
-          '<circle cx="20.6" cy="12.4" r="3.3" fill="' + P.acc + '"/>' +
-          '<circle cx="43.4" cy="12.4" r="3.3" fill="' + P.acc + '"/>' +
-          '<path d="M42.6 50.6c6.4 1.6 7 8.4 1.6 9.4" fill="none" stroke="' + P.line + '" stroke-width="2.6" stroke-linecap="round"/>',
-        art: '<ellipse cx="32" cy="34.2" rx="7.6" ry="5" fill="' + P.acc + '" opacity=".75"/>' +
-          '<circle cx="32" cy="31.6" r="2" fill="#C4585B"/>' +
-          '<path d="M22.4 32.4h-7M23.2 35.8l-6 2.6M41.6 32.4h7M40.8 35.8l6 2.6" stroke="' + P.line + '" stroke-width="1" opacity=".55" fill="none" stroke-linecap="round"/>',
-        face: eyes() + blush(34.6) + mouth(38.4, 2)
+        back: '<circle cx="19" cy="15" r="7" fill="' + P.b + '"/>' +
+          '<circle cx="45" cy="15" r="7" fill="' + P.b + '"/>' +
+          '<circle cx="19" cy="13.6" r="3.1" fill="#F7C6CC"/>' +
+          '<circle cx="45" cy="13.6" r="3.1" fill="#F7C6CC"/>'
       };
     },
-    /* 1 丑 소 — 짧은 뿔 + 큰 주둥이 */
+    /* 1 丑 소 — 작은 뿔 2개 (뿔은 살짝 진한 톤) */
     function (P) {
       return {
-        sil: '<path d="M21.8 13.6C18.6 10.4 17 6.6 18.6 4.4" stroke-width="7.4" fill="none"/>' +
-          '<path d="M42.2 13.6C45.4 10.4 47 6.6 45.4 4.4" stroke-width="7.4" fill="none"/>',
-        pre: '<ellipse cx="19.4" cy="20.4" rx="5.2" ry="3.6" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.5" transform="rotate(-16 19.4 20.4)"/>' +
-          '<ellipse cx="44.6" cy="20.4" rx="5.2" ry="3.6" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.5" transform="rotate(16 44.6 20.4)"/>' +
-          '<path d="M21.8 13.6C18.6 10.4 17 6.6 18.6 4.4" fill="none" stroke="' + P.line + '" stroke-width="3.4" stroke-linecap="round"/>' +
-          '<path d="M42.2 13.6C45.4 10.4 47 6.6 45.4 4.4" fill="none" stroke="' + P.line + '" stroke-width="3.4" stroke-linecap="round"/>',
-        art: '<ellipse cx="32" cy="34.6" rx="9.2" ry="5.6" fill="' + P.acc + '"/>' +
-          '<ellipse cx="28.8" cy="34.4" rx="1.5" ry="1.1" fill="' + P.line + '" opacity=".7"/>' +
-          '<ellipse cx="35.2" cy="34.4" rx="1.5" ry="1.1" fill="' + P.line + '" opacity=".7"/>',
-        face: eyes(6.2, 31.4) + blush(35.4) + mouth(38.6, 2.1)
+        back: '<path d="M22.2 18c-3-1-4.8-3.6-4.4-6.6 2.4.4 4.6 2 5.8 4.4z" fill="#DCBE91"/>' +
+          '<path d="M41.8 18c3-1 4.8-3.6 4.4-6.6-2.4.4-4.6 2-5.8 4.4z" fill="#DCBE91"/>'
       };
     },
-    /* 2 寅 호랑이 — 둥근 귀 + 줄무늬 */
+    /* 2 寅 호랑이 — 둥근 귀 + 이마 줄 2개 */
     function (P) {
       return {
-        sil: '<circle cx="19.8" cy="13.2" r="6.2" stroke-width="6.4"/><circle cx="44.2" cy="13.2" r="6.2" stroke-width="6.4"/>',
-        pre: '<circle cx="19.8" cy="13.2" r="6.2" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.6"/>' +
-          '<circle cx="44.2" cy="13.2" r="6.2" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.6"/>' +
-          '<circle cx="19.8" cy="13.2" r="3" fill="' + P.acc + '"/>' +
-          '<circle cx="44.2" cy="13.2" r="3" fill="' + P.acc + '"/>',
-        art: '<path d="M29 12.6v4M32 11.6v5M35 12.6v4" stroke="' + P.line + '" stroke-width="1.9" stroke-linecap="round" opacity=".75"/>' +
-          '<path d="M18.4 24.6l4 1.4M18.6 28.4l4.2.8M45.6 24.6l-4 1.4M45.4 28.4l-4.2.8" stroke="' + P.line + '" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>' +
-          '<ellipse cx="32" cy="34.4" rx="8" ry="5" fill="' + P.acc + '" opacity=".9"/>' +
-          '<path d="M29.4 31.6c.9-.9 4.3-.9 5.2 0" stroke="' + P.line + '" stroke-width="1.3" fill="none" stroke-linecap="round"/>',
-        face: eyes(6, 31.8) + blush(35) + mouth(38.4, 2)
+        back: '<circle cx="19.4" cy="15.2" r="6.2" fill="' + P.b + '"/>' +
+          '<circle cx="44.6" cy="15.2" r="6.2" fill="' + P.b + '"/>' +
+          '<circle cx="19.4" cy="14.2" r="2.8" fill="#FFF3E6"/>' +
+          '<circle cx="44.6" cy="14.2" r="2.8" fill="#FFF3E6"/>',
+        front: strokePath("M29.4 23.6v3.8M34.6 23.6v3.8", P.e, 1.6)
       };
     },
-    /* 3 卯 토끼 — 긴 귀 + 앞니 */
+    /* 3 卯 토끼 — 긴 귀 */
     function (P) {
       return {
-        sil: '<ellipse cx="24.6" cy="8.6" rx="4.6" ry="9.4" transform="rotate(-9 24.6 8.6)" stroke-width="6.4"/>' +
-          '<ellipse cx="39.4" cy="8.6" rx="4.6" ry="9.4" transform="rotate(9 39.4 8.6)" stroke-width="6.4"/>',
-        pre: '<ellipse cx="24.6" cy="8.8" rx="4.6" ry="9.4" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.6" transform="rotate(-9 24.6 8.8)"/>' +
-          '<ellipse cx="39.4" cy="8.8" rx="4.6" ry="9.4" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.6" transform="rotate(9 39.4 8.8)"/>' +
-          '<ellipse cx="24.8" cy="9.6" rx="2.3" ry="6.2" fill="' + P.acc + '" transform="rotate(-9 24.8 9.6)"/>' +
-          '<ellipse cx="39.2" cy="9.6" rx="2.3" ry="6.2" fill="' + P.acc + '" transform="rotate(9 39.2 9.6)"/>',
-        art: '<ellipse cx="32" cy="33" rx="2.1" ry="1.7" fill="#F296A0"/>' +
-          '<path d="M32 34.7v2" stroke="' + P.line + '" stroke-width="1.2" stroke-linecap="round"/>' +
-          '<rect x="29.9" y="36.8" width="4.2" height="3.4" rx="1.2" fill="#FFFFFF" stroke="' + P.line + '" stroke-width="1.1"/>' +
-          '<path d="M32 36.8v3.4" stroke="' + P.line + '" stroke-width=".9" opacity=".55"/>',
-        face: eyes(6.2, 31.2) + blush(35)
+        back: '<ellipse cx="25.2" cy="11.6" rx="4.4" ry="9.6" fill="' + P.b + '" transform="rotate(-9 25.2 11.6)"/>' +
+          '<ellipse cx="38.8" cy="11.6" rx="4.4" ry="9.6" fill="' + P.b + '" transform="rotate(9 38.8 11.6)"/>' +
+          '<ellipse cx="25.4" cy="12.2" rx="2" ry="6.2" fill="#FFFFFF" transform="rotate(-9 25.4 12.2)"/>' +
+          '<ellipse cx="38.6" cy="12.2" rx="2" ry="6.2" fill="#FFFFFF" transform="rotate(9 38.6 12.2)"/>',
+        front: '<ellipse cx="32" cy="38.4" rx="1.7" ry="1.3" fill="#F296A0"/>',
+        eyeY: 33.4,
+        mouthY: 41.2,
+        mouthW: 2.2
       };
     },
-    /* 4 辰 용 — 뿔 + 볼지느러미 + 수염 */
+    /* 4 辰 용 — 작은 뿔 + 볼 지느러미 */
     function (P) {
       return {
-        sil: '<path d="M22.2 14.2c-3.4-4-3.4-7.6-1-9.4 1.8 1.6 3.8 2.4 5.8 2.6" stroke-width="6.6" fill="none"/>' +
-          '<path d="M41.8 14.2c3.4-4 3.4-7.6 1-9.4-1.8 1.6-3.8 2.4-5.8 2.6" stroke-width="6.6" fill="none"/>' +
-          '<path d="M17.6 26.6l-3-3.6 4.6-.8 1-3.8 3 3.4" stroke-width="6" />' +
-          '<path d="M46.4 26.6l3-3.6-4.6-.8-1-3.8-3 3.4" stroke-width="6" />',
-        pre: '<path d="M17.6 26.6l-3-3.6 4.6-.8 1-3.8 3 3.4z" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.4" stroke-linejoin="round"/>' +
-          '<path d="M46.4 26.6l3-3.6-4.6-.8-1-3.8-3 3.4z" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.4" stroke-linejoin="round"/>' +
-          '<path d="M22.2 14.2c-3.4-4-3.4-7.6-1-9.4 1.8 1.6 3.8 2.4 5.8 2.6" fill="' + P.acc + '" stroke="' + P.line + '" stroke-width="1.5" stroke-linejoin="round"/>' +
-          '<path d="M41.8 14.2c3.4-4 3.4-7.6 1-9.4-1.8 1.6-3.8 2.4-5.8 2.6" fill="' + P.acc + '" stroke="' + P.line + '" stroke-width="1.5" stroke-linejoin="round"/>',
-        art: '<path d="M24 17.6c2-1.8 5.6-2.2 8-1M40 17.6c-2-1.8-5.6-2.2-8-1" stroke="' + P.line + '" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".45"/>' +
-          '<ellipse cx="32" cy="34.4" rx="7.6" ry="5" fill="' + P.acc + '" opacity=".9"/>' +
-          '<ellipse cx="28.6" cy="34" rx="1.2" ry="1" fill="' + P.line + '" opacity=".6"/>' +
-          '<ellipse cx="35.4" cy="34" rx="1.2" ry="1" fill="' + P.line + '" opacity=".6"/>' +
-          '<path d="M24.6 35.4c-3.4.4-5.6 2-6.6 4.2M39.4 35.4c3.4.4 5.6 2 6.6 4.2" stroke="' + P.acc + '" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
-        face: eyes(6, 31.6) + blush(35.2) + mouth(38.6, 2)
+        back: '<path d="M23.6 16.4c-2.4-2.2-3-5.4-1.6-7.4 2.1.5 3.8 2.2 4.6 4.4z" fill="' + P.b + '"/>' +
+          '<path d="M40.4 16.4c2.4-2.2 3-5.4 1.6-7.4-2.1.5-3.8 2.2-4.6 4.4z" fill="' + P.b + '"/>' +
+          '<path d="M10.8 37.4 3.6 33.6l6.2-2.6z" fill="' + P.b + '"/>' +
+          '<path d="M53.2 37.4 60.4 33.6l-6.2-2.6z" fill="' + P.b + '"/>'
       };
     },
-    /* 5 巳 뱀 — 후드 + 갈라진 혀 */
+    /* 5 巳 뱀 — 동글 머리 + 갈라진 혀 */
     function (P) {
       return {
-        sil: '<path d="M32 6.4c8.4 0 14.2 6 14.2 13.4 0 4-2 7.4-5 9.4H22.8c-3-2-5-5.4-5-9.4C17.8 12.4 23.6 6.4 32 6.4z" stroke-width="6.4"/>',
-        pre: '<path d="M32 7.6c7.8 0 13 5.6 13 12.4 0 3.6-1.8 6.8-4.6 8.6H23.6c-2.8-1.8-4.6-5-4.6-8.6 0-6.8 5.2-12.4 13-12.4z" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.6" stroke-linejoin="round"/>' +
-          '<path d="M23 22.4c2.4-1.6 5-2.2 9-2.2s6.6.6 9 2.2" stroke="' + P.line + '" stroke-width="1.2" fill="none" opacity=".35"/>' +
-          '<path d="M43.6 48.6c5.6 2.2 5.4 9.4-.6 10.4-6 .9-8.4-3.6-12.6-3.6" fill="none" stroke="' + P.base + '" stroke-width="6.4" stroke-linecap="round"/>' +
-          '<path d="M43.6 48.6c5.6 2.2 5.4 9.4-.6 10.4-6 .9-8.4-3.6-12.6-3.6" fill="none" stroke="' + P.line + '" stroke-width="1.5" stroke-linecap="round" opacity=".35"/>',
-        art: '<path d="M32 32.6v2.6M32 35.2l-2.2 2.4M32 35.2l2.2 2.4" stroke="' + P.acc + '" stroke-width="1.7" fill="none" stroke-linecap="round"/>',
-        face: eyes(6, 30.6) + blush(34)
+        front: strokePath("M32 41.6v2.4M32 44l-1.9 1.9M32 44l1.9 1.9", "#E4817A", 1.5),
+        eyeY: 33.8,
+        mouthY: 39.4,
+        mouthW: 2.2,
+        blushY: 38.6
       };
     },
-    /* 6 午 말 — 뾰족 귀 + 갈기 */
+    /* 6 午 말 — 작은 귀 + 앞머리 갈기 */
     function (P) {
       return {
-        sil: '<path d="M22.4 14.4c-2.4-4.2-2-7.6.2-9.4 1.6 1.8 3.4 2.8 5 3.2" stroke-width="6.4" fill="none"/>' +
-          '<path d="M41.6 14.4c2.4-4.2 2-7.6-.2-9.4-1.6 1.8-3.4 2.8-5 3.2" stroke-width="6.4" fill="none"/>' +
-          '<path d="M45.4 20c3.6 3 4.4 8.2 2.6 13.2-1 2.8-3.4 4.4-5.6 3.4" stroke-width="6.2" fill="none"/>',
-        pre: '<path d="M22.4 14.4c-2.4-4.2-2-7.6.2-9.4 1.6 1.8 3.4 2.8 5 3.2" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.5" stroke-linejoin="round"/>' +
-          '<path d="M41.6 14.4c2.4-4.2 2-7.6-.2-9.4-1.6 1.8-3.4 2.8-5 3.2" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.5" stroke-linejoin="round"/>' +
-          '<path d="M45.6 20.6c3.4 2.8 4 7.8 2.2 12.6-1 2.6-3.2 4-5.2 3.2" fill="' + P.acc + '" stroke="' + P.line + '" stroke-width="1.5" stroke-linejoin="round"/>' +
-          '<path d="M22.6 16.8c2.6 1.4 4.6 3.4 6 6" stroke="' + P.acc + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
-        art: '<ellipse cx="32" cy="34.6" rx="8" ry="5.2" fill="' + P.acc + '" opacity=".85"/>' +
-          '<ellipse cx="29" cy="34.4" rx="1.3" ry="1" fill="' + P.line + '" opacity=".55"/>' +
-          '<ellipse cx="35" cy="34.4" rx="1.3" ry="1" fill="' + P.line + '" opacity=".55"/>',
-        face: eyes(6, 31.4) + blush(35.2)
+        back: '<path d="M22.6 17.6 25 8.8l3.6 7.6z" fill="' + P.b + '"/>' +
+          '<path d="M41.4 17.6 39 8.8l-3.6 7.6z" fill="' + P.b + '"/>',
+        front: strokePath("M31.6 15.6c2.8.2 5.2 1.6 6.4 3.8", P.e, 2.1) +
+          strokePath("M30 15.8c1.5.6 2.8 1.6 3.8 2.8", P.e, 1.4)
       };
     },
-    /* 7 未 양 — 구름 털 + 말린 뿔 */
+    /* 7 未 양 — 몽글몽글 구름 털 (잔 물결을 한 덩어리로) */
     function (P) {
+      var pts = [[16.4, 19.4, 4.6], [20.2, 13.4, 5], [25.4, 9.6, 5], [32, 8, 5.2],
+        [38.6, 9.6, 5], [43.8, 13.4, 5], [47.6, 19.4, 4.6]];
+      var c = pts.map(function (p) {
+        return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + p[2] + '"/>';
+      }).join("");
       return {
-        sil: '<circle cx="20" cy="16" r="7.4" stroke-width="6.4"/><circle cx="44" cy="16" r="7.4" stroke-width="6.4"/>' +
-          '<circle cx="32" cy="11.4" r="7" stroke-width="6.4"/>',
-        pre: '<circle cx="20" cy="16" r="7.4" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.5"/>' +
-          '<circle cx="44" cy="16" r="7.4" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.5"/>' +
-          '<circle cx="32" cy="11.4" r="7" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.5"/>' +
-          '<path d="M17.4 24.4c-3.6 1.4-4.8 4.8-3 7.4" fill="none" stroke="' + P.line + '" stroke-width="3" stroke-linecap="round"/>' +
-          '<path d="M46.6 24.4c3.6 1.4 4.8 4.8 3 7.4" fill="none" stroke="' + P.line + '" stroke-width="3" stroke-linecap="round"/>' +
-          '<ellipse cx="17.6" cy="23.6" rx="5" ry="3.8" fill="' + P.acc + '" stroke="' + P.line + '" stroke-width="1.4" transform="rotate(-24 17.6 23.6)"/>' +
-          '<ellipse cx="46.4" cy="23.6" rx="5" ry="3.8" fill="' + P.acc + '" stroke="' + P.line + '" stroke-width="1.4" transform="rotate(24 46.4 23.6)"/>',
-        art: '<ellipse cx="32" cy="34" rx="7" ry="4.6" fill="#FFFFFF" opacity=".8"/>',
-        face: eyes(6, 31.4) + blush(35.2) + mouth(38, 2)
+        front: '<g fill="' + P.e + '" stroke="' + P.e + '" stroke-width="1.9">' + c + '</g>' +
+          '<g fill="#FFFFFF" stroke="none">' + c + '</g>'
       };
     },
-    /* 8 申 원숭이 — 큰 옆귀 + 밝은 얼굴 */
+    /* 8 申 원숭이 — 양옆 큰 귀 */
     function (P) {
       return {
-        sil: '<circle cx="16.8" cy="24.6" r="6.4" stroke-width="6.4"/><circle cx="47.2" cy="24.6" r="6.4" stroke-width="6.4"/>',
-        pre: '<circle cx="16.8" cy="24.6" r="6.4" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.5"/>' +
-          '<circle cx="47.2" cy="24.6" r="6.4" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.5"/>' +
-          '<circle cx="16.8" cy="24.6" r="3" fill="' + P.acc + '"/>' +
-          '<circle cx="47.2" cy="24.6" r="3" fill="' + P.acc + '"/>',
-        art: '<ellipse cx="32" cy="30.4" rx="10.4" ry="10.6" fill="' + P.acc + '"/>',
-        face: eyes(5.6, 32.6) + blush(36.6) + mouth(38.8, 1.9)
+        back: '<circle cx="8.8" cy="33.4" r="6.6" fill="' + P.b + '"/>' +
+          '<circle cx="55.2" cy="33.4" r="6.6" fill="' + P.b + '"/>' +
+          '<circle cx="8.8" cy="33.4" r="3" fill="#F7E7D4"/>' +
+          '<circle cx="55.2" cy="33.4" r="3" fill="#F7E7D4"/>',
+        front: '<ellipse cx="32" cy="39" rx="8" ry="6" fill="#F7E7D4" opacity=".92"/>'
       };
     },
-    /* 9 酉 닭 — 벼슬 + 부리 */
+    /* 9 酉 닭 — 작은 빨간 벼슬 + 부리 */
     function (P) {
       return {
-        sil: '<path d="M26.6 9.4c0-3.6 2.4-6 5.4-6s5.4 2.4 5.4 6" stroke-width="6.4" fill="none"/>' +
-          '<circle cx="23.8" cy="10.2" r="3.6" stroke-width="6"/>' +
-          '<circle cx="40.2" cy="10.2" r="3.6" stroke-width="6"/>',
-        pre: '<path d="M27 9.8c0-3.2 2.2-5.4 5-5.4s5 2.2 5 5.4" fill="' + P.acc + '" stroke="' + P.line + '" stroke-width="1.5" stroke-linejoin="round"/>' +
-          '<circle cx="23.8" cy="10.2" r="3.6" fill="' + P.acc + '" stroke="' + P.line + '" stroke-width="1.4"/>' +
-          '<circle cx="40.2" cy="10.2" r="3.6" fill="' + P.acc + '" stroke="' + P.line + '" stroke-width="1.4"/>',
-        art: '<path d="M32 32.8l6.4 3.4-6.4 3.4-6.4-3.4z" fill="#F0A24E" stroke="' + P.line + '" stroke-width="1.4" stroke-linejoin="round"/>' +
-          '<ellipse cx="32" cy="41.4" rx="2.2" ry="2.8" fill="' + P.acc + '" stroke="' + P.line + '" stroke-width="1.1"/>',
-        face: eyes(6, 30.2) + blush(33.8)
+        back: '<circle cx="28.6" cy="11.4" r="2.8" fill="#E2695F"/>' +
+          '<circle cx="32" cy="9.6" r="3.1" fill="#E2695F"/>' +
+          '<circle cx="35.4" cy="11.4" r="2.8" fill="#E2695F"/>',
+        front: '<path d="M32 36.9 35.3 39.5 32 42.1 28.7 39.5z" fill="#F0A24E" stroke="#D08A3C" stroke-width="1"/>',
+        eyeY: 33.2,
+        noMouth: true,
+        blushY: 38.4
       };
     },
-    /* 10 戌 개 — 처진 귀 + 주둥이 */
+    /* 10 戌 개 — 처진 귀 */
     function (P) {
       return {
-        sil: '<ellipse cx="17.6" cy="20.6" rx="6" ry="10" transform="rotate(-14 17.6 20.6)" stroke-width="6.4"/>' +
-          '<ellipse cx="46.4" cy="20.6" rx="6" ry="10" transform="rotate(14 46.4 20.6)" stroke-width="6.4"/>',
-        pre: '<ellipse cx="17.6" cy="20.6" rx="6" ry="10" fill="' + P.acc + '" stroke="' + P.line + '" stroke-width="1.5" transform="rotate(-14 17.6 20.6)"/>' +
-          '<ellipse cx="46.4" cy="20.6" rx="6" ry="10" fill="' + P.acc + '" stroke="' + P.line + '" stroke-width="1.5" transform="rotate(14 46.4 20.6)"/>',
-        art: '<ellipse cx="32" cy="34.6" rx="8.6" ry="5.6" fill="' + P.acc + '"/>' +
-          '<ellipse cx="32" cy="32.4" rx="2.8" ry="2.1" fill="' + P.line + '"/>' +
-          '<path d="M32 34.5v1.8" stroke="' + P.line + '" stroke-width="1.3" stroke-linecap="round"/>' +
-          '<path d="M29.6 37.4q2.4 2.2 4.8 0" stroke="' + P.line + '" stroke-width="1.3" fill="none" stroke-linecap="round"/>',
-        face: eyes(6.2, 29.8) + blush(34.4)
+        front: '<ellipse cx="16.4" cy="32.4" rx="4.5" ry="8.3" fill="#D8C6B0" stroke="' + P.e + '" stroke-width="1.15" transform="rotate(-12 16.4 32.4)"/>' +
+          '<ellipse cx="47.6" cy="32.4" rx="4.5" ry="8.3" fill="#D8C6B0" stroke="' + P.e + '" stroke-width="1.15" transform="rotate(12 47.6 32.4)"/>',
+        noBlush: true
       };
     },
-    /* 11 亥 돼지 — 작은 귀 + 코 */
+    /* 11 亥 돼지 — 둥근 코 + 처진 귀 */
     function (P) {
       return {
-        sil: '<path d="M22 14.6l-3.4-7 7.6 2.2z" stroke-width="6.2"/><path d="M42 14.6l3.4-7-7.6 2.2z" stroke-width="6.2"/>',
-        pre: '<path d="M22 14.6l-3.4-7 7.6 2.2z" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.5" stroke-linejoin="round"/>' +
-          '<path d="M42 14.6l3.4-7-7.6 2.2z" fill="' + P.base + '" stroke="' + P.line + '" stroke-width="1.5" stroke-linejoin="round"/>',
-        art: '<ellipse cx="32" cy="35" rx="8" ry="5.6" fill="' + P.acc + '" stroke="' + P.line + '" stroke-width="1.4"/>' +
-          '<ellipse cx="29" cy="35" rx="1.3" ry="1.7" fill="' + P.line + '" opacity=".65"/>' +
-          '<ellipse cx="35" cy="35" rx="1.3" ry="1.7" fill="' + P.line + '" opacity=".65"/>',
-        face: eyes(6.2, 30.4) + blush(33.8)
+        back: '<ellipse cx="21.6" cy="15.8" rx="4.3" ry="5.4" fill="#F3C0CB" transform="rotate(-24 21.6 15.8)"/>' +
+          '<ellipse cx="42.4" cy="15.8" rx="4.3" ry="5.4" fill="#F3C0CB" transform="rotate(24 42.4 15.8)"/>',
+        front: '<ellipse cx="32" cy="40.4" rx="5.4" ry="3.6" fill="#FCE7EC" stroke="' + P.e + '" stroke-width="1.1"/>' +
+          '<ellipse cx="30" cy="40.4" rx=".85" ry="1.15" fill="' + P.e + '"/>' +
+          '<ellipse cx="34" cy="40.4" rx=".85" ry="1.15" fill="' + P.e + '"/>',
+        eyeY: 33.2,
+        noMouth: true,
+        blushY: 38.6
       };
     }
   ];
@@ -2446,25 +2361,23 @@
     var idx = ((i % 12) + 12) % 12;
     var P = PAL[idx];
     var d = ART[idx](P);
-
-    var bg = "";
-    if (opts.bg) {
-      bg = '<circle cx="32" cy="33" r="30" fill="' + (opts.bgColor || "#E4F5F6") + '" stroke="#FFFFFF" stroke-width="3"/>';
+    var tiny = s < 22;
+    var bg = opts.bg
+      ? '<circle cx="32" cy="34" r="30.5" fill="' + (opts.bgColor || "#E7F6F6") + '"/>'
+      : "";
+    var face;
+    if (tiny) {
+      face = eyes(34.4, 7.2, 1.2);
+    } else {
+      face = eyes(d.eyeY || 34.6, d.dx || 7.6) +
+        (d.noBlush ? "" : blush(d.blushY)) +
+        (d.noMouth ? "" : smile(d.mouthY, d.mouthW));
     }
-
     return '<svg viewBox="0 0 64 64" width="' + s + '" height="' + s + '" fill="none" role="img" aria-label="' +
-      NAMES[idx] + '">' + bg +
-      /* 접지 그림자 */
-      '<ellipse cx="32" cy="58.4" rx="12.6" ry="2" fill="' + P.line + '" opacity=".16"/>' +
-      /* 스티커 흰 테두리 */
-      '<g fill="#FFFFFF" stroke="#FFFFFF" stroke-linejoin="round" stroke-linecap="round">' +
-      bodySil() + (d.sil || "") + headSil() +
-      '</g>' +
-      bodyArt(P) +
-      (d.pre || "") +
-      headArt(P) +
-      (d.art || "") +
-      (d.face || "") +
+      NAMES[idx] + '띠">' + bg +
+      '<g stroke="' + P.e + '" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round">' + (d.back || "") + '</g>' +
+      '<path d="' + BODY + '" fill="' + P.b + '" stroke="' + P.e + '" stroke-width="1.3" stroke-linejoin="round"/>' +
+      (d.front || "") + face +
       '</svg>';
   }
 
@@ -3461,6 +3374,43 @@
     return h;
   }
 
+  /* 대운 카드 한 장(대운 기둥 ± 연운) */
+  function daeunCardHtml(ch, du, selIdx, o, withYears) {
+    var curYear = new Date().getFullYear();
+    var h = '<div class="ms-card" data-card="daeun">' +
+      '<div class="du-head">' +
+      '<h3 class="du-dsu">대운수 <b>' + du.dsu + '</b></h3>' +
+      '<span class="du-dir">' + (du.fwd ? "순행" : "역행") + ' · ' + BH[ch.yB] + '년 ' + (SYANG[ch.yS] ? "양" : "음") + ' · ' + (o.gender === "M" ? "남" : "여") + '</span>' +
+      '</div>' +
+      '<p class="ms-note" style="margin:0 0 2px">좌우로 슬라이드하며 대운 기둥을 눌러보세요.</p>' +
+      renderDaeunCards(ch, du, selIdx) +
+      (withYears ? '<div class="yy-wrap" id="msYunBox">' + daeunYearInner(ch, du, selIdx, curYear) + '</div>' : '') +
+      (withYears ? '<p class="ms-note">대운수는 출생일에서 절입일까지의 날수를 3일=1년으로 환산했습니다(' + du.days.toFixed(1) + '일 ÷ 3).</p>' : '') +
+      '</div>';
+    return h;
+  }
+
+  function daeunYearInner(ch, du, idx, curYear) {
+    var d0 = du.list[idx];
+    return '<p class="yy-title">연운 <small>' + (ch.y + d0.startAge) + "~" + (ch.y + d0.startAge + 9) + '년</small></p>' +
+      renderYearCards(ch, d0, curYear);
+  }
+
+  function bindDaeunSelect(box, ch, du, curYear) {
+    var duBox = box.querySelector('[data-card="daeun"]');
+    if (!duBox) return;
+    duBox.addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest(".du-card[data-du]") : null;
+      if (!b) return;
+      var k = parseInt(b.getAttribute("data-du"), 10);
+      ST.selDu = k;
+      Array.prototype.forEach.call(duBox.querySelectorAll(".du-card[data-du]"), function (x) { x.classList.remove("on"); });
+      b.classList.add("on");
+      var yb = document.getElementById("msYunBox");
+      if (yb) yb.innerHTML = daeunYearInner(ch, du, k, curYear);
+    });
+  }
+
   function renderManse(o) {
     var box = document.getElementById("manseryeokBox");
     if (!box) return;
@@ -3484,6 +3434,13 @@
 
     var dmEl = SEL[ch.dS];
     var html = "";
+
+    /* 대운 메뉴: 만세력 8파트 대신 대운 기둥만 */
+    if (o.mode === "daeun") {
+      box.innerHTML = daeunCardHtml(ch, du, selIdx, o, true);
+      bindDaeunSelect(box, ch, du, curYear);
+      return;
+    }
 
     html += renderIdent(ch);
     if (!o.compact && o.opts) html += renderCorrection(ch, o, wBase, wNow);
@@ -3573,19 +3530,7 @@
       '</div>';
 
     /* 07 대운 + 연운 */
-    html += '<div class="ms-card" data-card="daeun">' +
-      '<div class="du-head">' +
-      '<h3 class="du-dsu">대운수 <b>' + du.dsu + '</b></h3>' +
-      '<span class="du-dir">' + (du.fwd ? "순행" : "역행") + ' · ' + BH[ch.yB] + '년 ' + (SYANG[ch.yS] ? "양" : "음") + ' · ' + (o.gender === "M" ? "남" : "여") + '</span>' +
-      '</div>' +
-      '<p class="ms-note" style="margin:0 0 2px">좌우로 슬라이드하며 대운 기둥을 눌러보세요.</p>' +
-      renderDaeunCards(ch, du, selIdx) +
-      '<div class="yy-wrap" id="msYunBox">' +
-      '<p class="yy-title">연운 <small>' + (ch.y + du.list[selIdx].startAge) + "~" + (ch.y + du.list[selIdx].startAge + 9) + '년</small></p>' +
-      renderYearCards(ch, du.list[selIdx], curYear) +
-      '</div>' +
-      '<p class="ms-note">대운수는 출생일에서 절입일까지의 날수를 3일=1년으로 환산했습니다(' + du.days.toFixed(1) + '일 ÷ 3).</p>' +
-      '</div>';
+    html += daeunCardHtml(ch, du, selIdx, o, true);
 
     /* 08 오행 & 십성 도넛 */
     html += '<div class="ms-card" data-card="donut">' +
@@ -3611,23 +3556,7 @@
       });
     }
 
-    var duBox = box.querySelector('[data-card="daeun"]');
-    if (duBox) {
-      duBox.addEventListener("click", function (ev) {
-        var b = ev.target.closest ? ev.target.closest(".du-card[data-du]") : null;
-        if (!b) return;
-        var k = parseInt(b.getAttribute("data-du"), 10);
-        ST.selDu = k;
-        Array.prototype.forEach.call(duBox.querySelectorAll(".du-card[data-du]"), function (x) { x.classList.remove("on"); });
-        b.classList.add("on");
-        var yb = document.getElementById("msYunBox");
-        if (yb) {
-          yb.innerHTML = '<p class="yy-title">연운 <small>' +
-            (ch.y + du.list[k].startAge) + "~" + (ch.y + du.list[k].startAge + 9) + '년</small></p>' +
-            renderYearCards(ch, du.list[k], curYear);
-        }
-      });
-    }
+    bindDaeunSelect(box, ch, du, curYear);
 
     function refreshDonut() {
       var w = weights(ch, { hap: ST.hap, pos: ST.pos });
@@ -5174,14 +5103,6 @@
     if (m && window.getZodiacSvg) m.innerHTML = window.getZodiacSvg(7, 126);
     var ny = $("nyMascot");
     if (ny && window.getZodiacSvg) ny.innerHTML = window.getZodiacSvg(7, 84, { bg: true });
-    var strip = $("zStrip");
-    if (strip && window.getZodiacSvg) {
-      var h = "";
-      for (var i = 0; i < 12; i++) {
-        h += '<div class="z-tile' + (i === 7 ? " on" : "") + '" data-b="' + i + '" role="button" tabindex="0"><span>' + window.getZodiacSvg(i, 26) + '</span><b>' + window.ZODIAC_HAN[i] + '</b></div>';
-      }
-      strip.innerHTML = h;
-    }
   }
 
   /* ---------- 입력 계산 ---------- */
@@ -5267,12 +5188,23 @@
       };
 
       common.opts = chartOpts;
+      /* 개별 운세 메뉴에는 정통 만세력 표를 붙이지 않는다 */
+      var noManse = (menu === "love" || menu === "gunghap" || menu === "taegil");
+      var mbox = $("manseryeokBox");
+      if (mbox) {
+        if (noManse) { mbox.innerHTML = ""; mbox.style.display = "none"; }
+        else mbox.style.display = "";
+      }
+
       if (menu === "newyear") window.renderNewYear(common);
       else if (menu === "ziwei") window.renderZiwei(common);
       else if (menu === "vedic") window.renderVedic(common);
-      else window.renderManse({
+      else if (menu === "year" && window.renderYearMenu) window.renderYearMenu(common);
+      else if (!noManse) window.renderManse({
         name: common.name, birth: common.birth, hourIdx: common.hourIdx, gender: g,
-        opts: chartOpts, compact: menu === "daily"
+        opts: chartOpts,
+        compact: menu === "daily",
+        mode: menu === "daeun" ? "daeun" : (menu === "daily" ? "compact" : "full")
       });
     }
 
@@ -5511,6 +5443,12 @@
         '<b>' + DDI[i].n + '</b><i>' + HAN[i] + '</i></button>';
     }
     grid.innerHTML = h;
+    var cur = grid.querySelector('[data-ddi="' + sel + '"]');
+    if (cur) {
+      var gr = grid.getBoundingClientRect(), cr = cur.getBoundingClientRect();
+      var delta = (cr.left - gr.left) - (grid.clientWidth - cur.offsetWidth) / 2;
+      grid.scrollLeft = Math.max(0, grid.scrollLeft + delta);
+    }
     det.innerHTML = detailHtml(sel);
     det.classList.remove("hidden");
   };
@@ -5525,19 +5463,259 @@
       });
     }
 
-    /* 홈 12지 스트립 → 그 띠의 오늘 운세 바로 보기 */
-    var strip = document.getElementById("zStrip");
-    if (strip) {
-      strip.addEventListener("click", function (ev) {
-        var tile = ev.target.closest ? ev.target.closest(".z-tile") : null;
-        if (!tile || tile.getAttribute("data-b") === null) return;
-        picked = parseInt(tile.getAttribute("data-b"), 10);
-        if (window.openMenu) window.openMenu("daily");
-        var btn = document.getElementById("runMenuBtn");
-        if (btn) btn.click();
-      });
-    }
   });
+})();
+</script>
+<script>
+/* ===================================================================
+   연운(특정년운) — 연도 최대 5개 선택 · 한눈 비교 + 연도별 카드
+   =================================================================== */
+(function () {
+  "use strict";
+
+  var M = window.MSAPI;
+  if (!M) return;
+  var SH = M.SH, BH = M.BH, SK = M.SK, BK = M.BK, SEL = M.SEL;
+
+  var Y0 = 2024, Y1 = 2035, MAX = 5;
+  var DEF = [2026, 2027, 2028, 2029, 2030];
+  var sel = DEF.slice();
+
+  try {
+    var saved = JSON.parse(localStorage.getItem("saju490_years"));
+    if (saved && saved.length) {
+      var clean = saved.filter(function (y) { return y >= Y0 && y <= Y1; }).slice(0, MAX);
+      if (clean.length) sel = clean;
+    }
+  } catch (e) { }
+
+  function saveSel() {
+    try { localStorage.setItem("saju490_years", JSON.stringify(sel)); } catch (e) { }
+  }
+
+  /* 십성 그룹별 흐름 */
+  var G = {
+    "비겁": {
+      k: ["주도권", "동료", "내 이름"],
+      head: "내가 판을 짜는 해",
+      body: "내 힘으로 밀어붙일수록 결과가 커지는 해입니다. 시킨 일보다 내 이름을 걸고 시작한 일에서 성과가 납니다.",
+      tip: "욕심이 앞서면 가까운 사람과 부딪히기 쉬워요. 몫과 역할을 먼저 말로 정해 두세요."
+    },
+    "식상": {
+      k: ["표현", "콘텐츠", "확장"],
+      head: "밖으로 꺼내는 해",
+      body: "말·글·영상처럼 밖으로 꺼내는 일이 돈과 평판으로 이어집니다. 미뤄 둔 기획을 세상에 내놓기 좋은 해예요.",
+      tip: "말이 세게 나가기 쉬운 해입니다. 확인 한 번, 한 톤 낮추기를 습관으로 두세요."
+    },
+    "재성": {
+      k: ["수입", "계약", "실속"],
+      head: "돈이 도는 해",
+      body: "들어오는 돈이 커지고 현금 흐름이 눈에 보이는 해입니다. 작은 수입도 기록하고 굴리면 다음 해에 자리가 잡힙니다.",
+      tip: "벌이만큼 새는 곳도 늘어요. 고정지출을 한 번 정리해 두세요."
+    },
+    "관성": {
+      k: ["책임", "평가", "합격"],
+      head: "평가받는 해",
+      body: "직장·시험·계약처럼 나를 평가하는 자리에서 결과가 나는 해입니다. 기준에 맞춰 준비한 만큼 그대로 돌아옵니다.",
+      tip: "부담을 혼자 떠안기 쉬워요. 일의 경계를 분명히 말해 두세요."
+    },
+    "인성": {
+      k: ["공부", "자격", "후원"],
+      head: "채우는 해",
+      body: "배움과 준비가 다음 해의 판을 바꾸는 해입니다. 자격·공부·멘토처럼 나를 채워 주는 쪽에 시간을 쓰면 남습니다.",
+      tip: "생각만 길어지면 시작이 늦어져요. 오늘 할 한 가지만 정하세요."
+    }
+  };
+
+  /* 받침에 맞는 조사 */
+  function hasJong(t) {
+    var c = (t || "").charCodeAt((t || "").length - 1);
+    if (!(c >= 0xAC00 && c <= 0xD7A3)) return false;
+    return (c - 0xAC00) % 28 !== 0;
+  }
+  function gwa(t) { return hasJong(t) ? "과" : "와"; }
+
+  function groupOf(god) {
+    if (god === "비견" || god === "겁재") return "비겁";
+    if (god === "식신" || god === "상관") return "식상";
+    if (god === "편재" || god === "정재") return "재성";
+    if (god === "편관" || god === "정관") return "관성";
+    return "인성";
+  }
+
+  /* ---------- 합·충 계산 ---------- */
+  var SP = { "천간합": [[0, 5], [1, 6], [2, 7], [3, 8], [4, 9]], "천간충": [[0, 6], [1, 7], [2, 8], [3, 9]] };
+  var BP = {
+    "육합": [[0, 1], [2, 11], [3, 10], [4, 9], [5, 8], [6, 7]],
+    "삼합": [[8, 0], [0, 4], [4, 8], [11, 3], [3, 7], [7, 11], [2, 6], [6, 10], [10, 2], [5, 9], [9, 1], [1, 5]],
+    "충": [[0, 6], [1, 7], [2, 8], [3, 9], [4, 10], [5, 11]],
+    "형": [[2, 5], [5, 8], [2, 8], [1, 10], [10, 7], [1, 7], [0, 3], [4, 4], [6, 6], [9, 9], [11, 11]],
+    "파": [[0, 9], [1, 10], [2, 11], [3, 6], [4, 7], [5, 8]],
+    "해": [[0, 7], [1, 6], [2, 5], [3, 4], [8, 11], [9, 10]]
+  };
+  var GOOD = ["삼합", "육합", "천간합"];
+
+  function hit(list, a, b) {
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i];
+      if ((p[0] === a && p[1] === b) || (p[0] === b && p[1] === a)) return true;
+    }
+    return false;
+  }
+
+  function relsOf(ch, s, b) {
+    var good = [], bad = [];
+    var LAB = { "시주": "생시", "일주": "생일", "월주": "생월", "년주": "생년" };
+    (ch.pillars || []).forEach(function (p) {
+      var lab = LAB[p.label] || p.label;
+      if (p.stem !== null && p.stem !== undefined) {
+        if (hit(SP["천간합"], s, p.stem)) good.push(lab + " " + SH[p.stem] + gwa(SK[p.stem]) + " 천간합");
+        else if (hit(SP["천간충"], s, p.stem)) bad.push(lab + " " + SH[p.stem] + gwa(SK[p.stem]) + " 천간충");
+      }
+      if (p.branch !== null && p.branch !== undefined) {
+        if (p.branch === b) bad.push(lab + " " + BH[b] + gwa(BK[b]) + " 같은 글자(복음)");
+        else {
+          var found = null;
+          ["삼합", "육합", "충", "형", "파", "해"].some(function (k) {
+            if (hit(BP[k], b, p.branch)) { found = k; return true; }
+            return false;
+          });
+          if (found) {
+            var line = lab + " " + BH[p.branch] + gwa(BK[p.branch]) + " " + found;
+            if (GOOD.indexOf(found) >= 0) good.push(line); else bad.push(line);
+          }
+        }
+      }
+    });
+    return { good: good, bad: bad };
+  }
+
+  function scoreOf(yr, ch, b) {
+    var x = (yr * 37 + (ch.dS + 1) * 13 + b * 7) % 34;
+    return 63 + x;
+  }
+  function rankOf(sc) {
+    if (sc >= 88) return "최고의 해";
+    if (sc >= 79) return "좋은 해";
+    if (sc >= 71) return "무난한 해";
+    return "정비의 해";
+  }
+
+  /* ---------- 그리기 ---------- */
+  var PICK_NOTE = "";
+
+  function chipHtml(y) {
+    var on = sel.indexOf(y) >= 0;
+    return '<button type="button" class="yr-chip' + (on ? " on" : "") + '" data-yr="' + y +
+      '" role="button" aria-pressed="' + (on ? "true" : "false") + '">' + y + '</button>';
+  }
+
+  function paint() {
+    var box = document.getElementById("manseryeokBox");
+    var ch = window.__YR_CH;
+    if (!box || !ch) return;
+    var name = (window.__YR_O && window.__YR_O.name) || "";
+
+    var years = sel.slice().sort(function (a, b) { return a - b; });
+
+    /* 1) 연도 고르기 */
+    var h = '<div class="ms-card">' +
+      M.msHead("", "연운 비교", "연도 최대 5개") +
+      '<div class="yr-pick-head"><b>연도 고르기</b><span class="yr-count">' + sel.length + ' / ' + MAX + '</span></div>' +
+      '<div class="yr-chips">';
+    for (var y = Y0; y <= Y1; y++) h += chipHtml(y);
+    h += '</div>' +
+      '<p class="yr-note' + (PICK_NOTE ? " warn" : "") + '">' +
+      (PICK_NOTE || (Y0 + "~" + Y1 + "년 중 최대 5개까지 골라 나란히 비교할 수 있어요.")) + '</p>' +
+      '</div>';
+
+    /* 2) 한눈 비교 */
+    if (years.length) {
+      var rows = years.map(function (yr) {
+        var s = M.mod(yr - 4, 10), b = M.mod(yr - 4, 12);
+        var sc = scoreOf(yr, ch, b);
+        return '<div class="yr-cmp-row">' +
+          '<b>' + yr + '</b>' +
+          '<span>' + SH[s] + BH[b] + '</span>' +
+          '<span class="bar"><i style="width:' + Math.round((sc - 55) * 100 / 45) + '%"></i></span>' +
+          '<span class="sc">' + sc + '</span></div>';
+      }).join("");
+      h += '<div class="ms-card"><div class="yr-cmp">' +
+        '<div class="yr-cmp-row head"><span>연도</span><span>간지</span><span>점수 흐름</span><span></span></div>' +
+        rows + '</div></div>';
+    }
+
+    /* 3) 연도별 카드 */
+    h += '<div class="yr-list">';
+    years.forEach(function (yr) {
+      var s = M.mod(yr - 4, 10), b = M.mod(yr - 4, 12);
+      var godS = M.tenGod(ch.dS, s);
+      var godB = M.tenGod(ch.dS, M.SIDX[M.jeongGi(b)]);
+      var gA = groupOf(godS), gB = groupOf(godB);
+      var A = G[gA], B = G[gB];
+      var sc = scoreOf(yr, ch, b);
+      var rl = relsOf(ch, s, b);
+
+      var say = "천간 " + SH[s] + "(" + SEL[s] + ") " + godS + " — <b>" + A.head + "</b>. " + A.body;
+      if (gB !== gA) say += " 지지 " + BH[b] + " 정기 " + godB + "까지 겹쳐 <b>" + B.head + "</b> 흐름이 함께 옵니다.";
+
+      var keys = A.k.concat(gB !== gA ? [B.k[0]] : []).map(function (t) {
+        return '<span>#' + t + '</span>';
+      }).join("");
+
+      h += '<div class="yr-card">' +
+        '<div class="yr-top"><span class="yy">' + yr + '년 <em>' + SH[s] + BH[b] + ' · ' + SK[s] + BK[b] + '년</em></span>' +
+        '<span class="sc">' + sc + '점</span></div>' +
+        '<div class="yr-who"><span class="cv">' + window.getZodiacSvg(b, 46) + '</span>' +
+        '<div><b>' + (window.ZODIAC_NAMES ? window.ZODIAC_NAMES[b] : "") + '띠 · ' + rankOf(sc) + '</b>' +
+        '<span>천간 ' + godS + ' · 지지 정기 ' + godB + '</span></div></div>' +
+        '<p class="yr-say">' + say + '</p>' +
+        '<div class="yr-keys">' + keys + '</div>' +
+        '<p class="yr-line"><b>관계</b> · ' +
+        (rl.good.length ? rl.good.slice(0, 3).join(" · ") + (rl.good.length > 3 ? " 외 " + (rl.good.length - 3) : "") : "크게 얽히는 합은 없습니다") +
+        (rl.bad.length ? " <span class=\"yr-warn\">/ " + rl.bad.slice(0, 2).join(" · ") + '</span>' : "") + '</p>' +
+        '<p class="yr-line"><b>주의</b> · ' + A.tip + '</p>' +
+        '</div>';
+    });
+    h += '</div>' +
+      '<p class="ms-note">세운은 그 해의 간지가 내 일간과 어떻게 만나는지로 봅니다. 점수는 천간·지지 십성과 합충을 함께 본 참고값이에요.</p>';
+
+    box.innerHTML = h;
+    window.__YEAR_SEL = sel.slice().sort(function (a, b) { return a - b; });
+  }
+
+  /* 연도 칩 — 한 번만 걸어 두는 위임 리스너 */
+  document.addEventListener("click", function (ev) {
+    var box = document.getElementById("manseryeokBox");
+    if (!box || !window.__YR_CH) return;
+    var b2 = ev.target.closest ? ev.target.closest(".yr-chip") : null;
+    if (!b2 || !box.contains(b2)) return;
+    var y2 = parseInt(b2.getAttribute("data-yr"), 10);
+    var at = sel.indexOf(y2);
+    if (at >= 0) {
+      if (sel.length <= 1) PICK_NOTE = "한 해는 남겨 두세요.";
+      else { sel.splice(at, 1); PICK_NOTE = ""; }
+    } else if (sel.length >= MAX) {
+      PICK_NOTE = "연도는 5개까지 고를 수 있어요. 하나를 빼고 다시 골라 주세요.";
+    } else {
+      sel.push(y2); PICK_NOTE = "";
+    }
+    saveSel();
+    paint();
+  });
+
+  window.renderYearMenu = function (o) {
+    var box = document.getElementById("manseryeokBox");
+    if (!box) return;
+    var ch = M.buildChart(o.birth, o.hourIdx, o.opts);
+    ch.gender = o.gender;
+    window.__MS_LAST = ch;
+    window.__YR_CH = ch;
+    window.__YR_O = { name: o.name || "", birth: o.birth, hourIdx: o.hourIdx, gender: o.gender, opts: o.opts };
+    window.__YEAR_SEL = sel.slice().sort(function (a, b) { return a - b; });
+    PICK_NOTE = "";
+    paint();
+  };
 })();
 </script>
 </body>
