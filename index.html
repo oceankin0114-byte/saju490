@@ -1368,7 +1368,7 @@
 
     .month-row {
       display: grid;
-      grid-template-columns: 34px 44px minmax(0, 1fr) auto;
+      grid-template-columns: 32px 48px minmax(0, 1fr) auto;
       gap: 6px;
       align-items: center;
       font-size: 11px;
@@ -1388,6 +1388,61 @@
     .mr-tag.good { background: var(--aqua); color: var(--aqua-ink); }
     .mr-tag.bad { background: #F3D9D4; color: #8E3B31; }
 
+    /* 요약 카드 — 유형 태그 · 결론 3줄 · 금기 3가지 */
+    .ny-sum { background: linear-gradient(168deg, #FFFFFF 0%, var(--surface-tint) 100%); }
+    .ny-type { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin: 0; }
+    .ny-type-pill {
+      font-family: "Jua", "Pretendard", sans-serif; font-size: 13.5px; color: var(--aqua-ink);
+      background: var(--aqua); border-radius: 999px; padding: 5px 12px; letter-spacing: -0.01em;
+    }
+    .ny-type-one { font-size: 12.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
+    .ny-type-meta { margin: 8px 0 0; font-size: 10.5px; line-height: 1.62; color: var(--ink-soft); }
+    .ny-type-meta b { color: var(--ink); font-weight: 800; }
+    .ny-sec-h {
+      display: flex; align-items: center; gap: 6px; margin: 14px 0 7px;
+      font-size: 11px; font-weight: 800; color: var(--aqua-deep); letter-spacing: -0.01em;
+    }
+    .ny-sec-h i { width: 5px; height: 5px; border-radius: 999px; background: var(--aqua); flex: 0 0 5px; }
+    .ny-core { margin: 0; padding: 0; list-style: none; counter-reset: nyc; display: flex; flex-direction: column; gap: 6px; }
+    .ny-core li {
+      counter-increment: nyc; position: relative; padding: 9px 11px 9px 30px;
+      background: #fff; border: 1px solid var(--line-soft); border-radius: 12px;
+      font-size: 12.5px; line-height: 1.62; color: var(--ink); letter-spacing: -0.01em;
+    }
+    .ny-core li::before {
+      content: counter(nyc); position: absolute; left: 10px; top: 10px; width: 15px; height: 15px;
+      border-radius: 999px; background: var(--aqua); color: var(--aqua-ink);
+      font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 9px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ny-avoid { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; }
+    .ny-avoid li {
+      display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 8px; align-items: start;
+      font-size: 11.5px; line-height: 1.58; color: var(--ink);
+      background: #FFF8F6; border: 1px solid #F3D9D4; border-radius: 11px; padding: 8px 10px;
+    }
+    .ny-avoid li b { font-size: 9.5px; font-weight: 800; color: #8E3B31; padding-top: 1px; letter-spacing: 0; }
+
+    /* 3개년 흐름 */
+    .ny-flow { display: flex; flex-direction: column; gap: 6px; }
+    .ny-step {
+      display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 9px; align-items: start;
+      background: var(--surface-soft); border-radius: 12px; padding: 9px 10px;
+    }
+    .ny-step.on { background: linear-gradient(150deg, #E4F5F6, #FFFFFF 82%); border: 1px solid rgba(43, 142, 147, 0.26); }
+    .ny-step-y { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 10px; font-weight: 800; color: var(--aqua); letter-spacing: 0; }
+    .ny-step-y em { display: block; font-family: "Jua", sans-serif; font-size: 12.5px; color: var(--ink); font-style: normal; margin-top: 2px; letter-spacing: -0.01em; }
+    .ny-step p { margin: 0; font-size: 11px; line-height: 1.58; color: var(--ink-soft); }
+    .ny-step p b { color: var(--ink); font-weight: 800; }
+    .ny-step .st-mine { display: block; margin-top: 4px; font-size: 10px; font-weight: 800; color: var(--aqua-deep); }
+    .ny-echo {
+      margin: 10px 0 0; padding: 9px 11px; border-left: 3px solid var(--aqua);
+      background: var(--surface-soft); border-radius: 0 11px 11px 0;
+      font-size: 11px; line-height: 1.62; color: var(--ink); letter-spacing: -0.01em;
+    }
+    .ny-echo b { font-weight: 800; }
+    .mr-g { display: flex; flex-direction: column; line-height: 1.3; }
+    .mr-d { font-style: normal; font-size: 8.5px; font-weight: 800; color: var(--aqua-deep); letter-spacing: 0; white-space: nowrap; }
     /* ---------- 폼 보강 ---------- */
     .time-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .check-row {
@@ -4464,6 +4519,185 @@
     "수": { color: "딥 아쿠아 · 네이비", num: "1 · 6", dir: "북쪽", habit: "잠들기 전 3줄 기록. 돈은 통장을 나눠 지킬 돈부터 떼어두세요." }
   };
 
+  /* =================================================================
+     요약 포맷 (도화도르 × 하이드 공식)
+     ① 사주 유형 한 줄 태그 ② 핵심 운세 문장 3개 ③ 이것만은 피하세요 3가지
+     ================================================================= */
+  var ELEM_ADJ = {
+    "목": "유연하게 뻗는", "화": "환하게 밝히는", "토": "묵직하게 쌓는",
+    "금": "단단하게 벼리는", "수": "조용히 스며드는"
+  };
+
+  /* 일지 12자리 = 유형의 명사 */
+  var TYPE12 = [
+    "밤의 설계자", "겨울 창고지기", "새벽 개척자", "봄의 기록자",
+    "안개의 중재자", "한낮의 몰입가", "무대의 주인", "수확의 정리꾼",
+    "가을의 기술자", "결산의 감식가", "해질녘 수호자", "깊은물 통찰자"
+  ];
+
+  /* 일지가 정미년(미토)과 만나는 자리 — 유형 태그 아래 한 줄 */
+  var TYPE12_DESC = [
+    "밤에 하던 일을 낮으로 옮기는 해 — 미토가 자수를 눌러 주니 늦은 밤보다 이른 아침이 성과를 남깁니다.",
+    "겨울 창고를 여는 해 — 미토와 축토가 부딪히니 묵혀 둔 계약·서류를 먼저 정리해야 새것이 들어옵니다.",
+    "새벽에 세운 계획이 처음 모양을 갖는 해 — 미토가 인목을 받아 주어 벌여 둔 일이 실제 수익으로 바뀝니다.",
+    "가지치기의 해 — 미토와 묘목이 부딪히니 벌인 일의 절반을 접어야 나머지 절반이 자랍니다.",
+    "안개가 걷히는 해 — 미토와 진토가 같은 흙이라 자리가 단단해지고 미루던 결정이 무게를 얻습니다.",
+    "한낮의 집중이 값이 되는 해 — 미토가 사화를 받아 몰입한 시간이 그대로 결과물이 됩니다.",
+    "무대가 넓어지는 해 — 미토와 오화가 합을 이루어 드러난 만큼 사람과 돈이 붙습니다.",
+    "내 자리에 내 해가 들어온 해 — 미토가 겹쳐 책임도 성과도 두 배가 됩니다.",
+    "기술이 값을 매기는 해 — 미토가 신금을 생해 익힌 손재주가 평가로 돌아옵니다.",
+    "결산의 해 — 미토가 유금을 받쳐 정리한 것만 남고 나머지는 떠나갑니다.",
+    "수호의 해 — 미토와 술토가 부딪히니 지킬 것과 버릴 것을 먼저 정하세요.",
+    "깊은 물이 흐르는 해 — 미토가 해수를 막으니 벌이기보다 흐름을 읽고 기다리는 편이 이깁니다."
+  ];
+
+  var SEASON = ["한겨울", "겨울 끝물", "봄의 문턱", "봄 한가운데", "봄의 끝물", "초여름",
+    "한여름", "늦여름", "초가을", "가을 한가운데", "늦가을", "초겨울"];
+
+  var GROUP_TRAIT = {
+    "비겁": "내 힘으로 밀고 나가는 자리",
+    "식상": "말과 손으로 만들어 내는 자리",
+    "재성": "현실 감각과 돈을 보는 자리",
+    "관성": "책임과 평가를 견디는 자리",
+    "인성": "배우고 받아들이는 자리"
+  };
+
+  /* 결론부터 딱 3줄 */
+  var CORE = {
+    "목": [
+      "2027년은 내가 만든 것을 세상에 내놓아야 돈이 되는 해입니다.",
+      "상반기에 벌인 작은 실험이 하반기에 이름과 값으로 정산됩니다.",
+      "혼자 키우던 아이디어 하나를 4월 안에 공개하면, 그것이 한 해의 축이 됩니다."
+    ],
+    "화": [
+      "2027년은 혼자보다 함께일 때 판이 커지는 해입니다.",
+      "올해 새로 들어온 사람이 3년 뒤 내 자리를 만들어 줍니다.",
+      "자존심을 한 번 접는 순간 성과가 두 배로 붙습니다."
+    ],
+    "토": [
+      "2027년은 벌이기보다 실력을 두껍게 만드는 해입니다.",
+      "배운 것과 자격이 연말에 값으로 바뀝니다.",
+      "새 일을 벌이지 않고 하던 일을 굳히면 2028년에 크게 쓰입니다."
+    ],
+    "금": [
+      "2027년은 맡은 자리에서 이름을 남기는 해입니다.",
+      "압박이 커지는 만큼 평가와 보상이 따라붙습니다.",
+      "도망가지 않고 끝까지 처리한 일 하나가 한 해를 바꿉니다."
+    ],
+    "수": [
+      "2027년은 돈이 보이고, 그 돈을 지키는 법을 배우는 해입니다.",
+      "버는 문이 세 번 열리고, 관리하지 않으면 한 번 크게 샙니다.",
+      "통장을 둘로 나누는 습관 하나가 연말 잔고를 바꿉니다."
+    ]
+  };
+
+  /* 이것만은 피하세요 — 재물 · 관계 · 건강 */
+  var AVOID = {
+    "목": [
+      ["재물", "계약서에 없는 구두 약속 — 7~8월엔 그 말이 곧 손실이 됩니다."],
+      ["관계", "기분이 앞서는 말 — 표현은 빠르게, 불만은 하루 뒤에."],
+      ["건강", "늦은 밤 카페인 — 화 기운이 강한 해엔 수면이 곧 체력입니다."]
+    ],
+    "화": [
+      ["재물", "사람과의 정산 미루기 — 매달 초에 끝내지 않으면 8월에 새 나갑니다."],
+      ["관계", "자존심 경쟁 — 이겨도 잃는 싸움은 내년까지 갑니다."],
+      ["건강", "과열 — 6~8월 심혈관과 수면, 야식과 카페인을 끊으세요."]
+    ],
+    "토": [
+      ["재물", "새는 구독·정산·대출 방치 — 2월·9월에 정리하지 않으면 목돈이 사라집니다."],
+      ["관계", "급한 제안에 바로 답하기 — 3일 묵히면 절반은 걸러집니다."],
+      ["건강", "밤 식사 — 5월·8월 위장이 예민해지고 12월에 체력이 꺾입니다."]
+    ],
+    "금": [
+      ["재물", "보증·대여 요청 — 8월의 단호한 거절이 2027년 재물을 지킵니다."],
+      ["관계", "아끼는 말 — 표현을 미루면 오해가 먼저 자리를 잡습니다."],
+      ["건강", "건조 방치 — 폐·호흡기·피부, 1월·10월엔 물과 보습."]
+    ],
+    "수": [
+      ["재물", "벌고 관리하지 않기 — 7월 큰 지출, 12월에 새는 돈을 봅니다."],
+      ["관계", "그리움과 미련을 섞기 — 8월에 올라오는 감정엔 먼저 이름을 붙이세요."],
+      ["건강", "밤일 — 1월·11월 신장과 체력, 수면을 앞당기면 3월부터 회복됩니다."]
+    ]
+  };
+
+  /* 2025 을사 → 2026 병오 → 2027 정미 : 3개년 흐름 */
+  var FLOW = [
+    {
+      y: 2025, gz: "을사", s: 1, b: 5, k: "선택과 결별",
+      d: "하이드는 '손잡고 갈 것과 버릴 것을 구분해야 병오년을 건넌다'고 했고, 도화도르는 이 해부터 2027년까지를 '화의 시대' 한 묶음으로 열었습니다."
+    },
+    {
+      y: 2026, gz: "병오", s: 2, b: 6, k: "60년에 한 번의 불 · 남길 것 고르기",
+      d: "두 채널 모두 이 해를 최대치로 놓았습니다. 11월은 '통했던 방법의 종말', 12월은 '무엇을 남길지 고르는 달' — 겨울에 남긴 것이 2027년의 재료가 됩니다."
+    },
+    {
+      y: 2027, gz: "정미", s: 3, b: 7, k: "결실과 내실 · 화가 흙으로", on: true,
+      d: "불이 흙을 데우는 해. 벌이는 기운이 담는 기운으로 바뀌어, 지난겨울에 고른 것이 그대로 올해의 결실이 됩니다."
+    }
+  ];
+
+  /* 같은 기운이 왔던 과거 해에 던지는 질문 */
+  var ECHO_Q = {
+    "비겁": "그때 누구와 손잡고 누구와 갈라섰는지 떠올려 보세요.",
+    "식상": "그때 내놓은 것 중 무엇이 아직 남아 있는지 세어 보세요.",
+    "재성": "그때 들어온 돈과 남은 돈의 차이를 기억해 보세요.",
+    "관성": "그때 맡았던 일 중 무엇이 아직 나를 지탱하는지 보세요.",
+    "인성": "그때 시작한 공부가 지금 어디에 닿았는지 보세요."
+  };
+
+  var JEOL = ["입춘", "경칩", "청명", "입하", "망종", "소서", "입추", "백로", "한로", "입동", "대설", "소한"];
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  /* 한국천문연구원 2027·2028년 24절기 중 12절(달이 바뀌는 날) — 정미년 12달 */
+  var TERMS_JEONGMI = {
+    1: { md: "1/6", jeol: "소한", yr: 2028 },
+    2: { md: "2/4", jeol: "입춘", yr: 2027 },
+    3: { md: "3/6", jeol: "경칩", yr: 2027 },
+    4: { md: "4/5", jeol: "청명", yr: 2027 },
+    5: { md: "5/6", jeol: "입하", yr: 2027 },
+    6: { md: "6/6", jeol: "망종", yr: 2027 },
+    7: { md: "7/7", jeol: "소서", yr: 2027 },
+    8: { md: "8/8", jeol: "입추", yr: 2027 },
+    9: { md: "9/8", jeol: "백로", yr: 2027 },
+    10: { md: "10/8", jeol: "한로", yr: 2027 },
+    11: { md: "11/8", jeol: "입동", yr: 2027 },
+    12: { md: "12/7", jeol: "대설", yr: 2027 }
+  };
+
+  /* 정미년 12달의 절입일 — 다른 해를 물으면 엔진재산으로 찾는다 */
+  function monthTerms(year) {
+    if (year === 2027) return TERMS_JEONGMI;
+    var out = {}, prev = null;
+    var d = new Date(year, 0, 1, 12, 0, 0), end = new Date(year + 1, 1, 4, 12, 0, 0);
+    while (d <= end) {
+      var key = d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+      var mo = M.buildChart(key, -1, null).mo;
+      if (mo !== prev) {
+        var month = (mo + 2) % 12; if (month === 0) month = 12;
+        if ((month >= 2 && d.getFullYear() === year) || (month === 1 && d.getFullYear() === year + 1)) {
+          out[month] = { md: (d.getMonth() + 1) + "/" + d.getDate(), jeol: JEOL[mo], yr: d.getFullYear() };
+        }
+        prev = mo;
+      }
+      d.setDate(d.getDate() + 1);
+    }
+    return out;
+  }
+
+  function ganzi(y) {
+    var s = M.mod(y - 4, 10), b = M.mod(y - 4, 12);
+    return { s: s, b: b, kr: M.SK[s] + M.BK[b], han: M.SH[s] + M.BH[b] };
+  }
+
+  /* 같은 간지가 왔던 지난 해 (60갑자) */
+  function echoYear(s, b, refY) {
+    for (var y = refY - 1; y >= refY - 60; y--) {
+      if (M.mod(y - 4, 10) === s && M.mod(y - 4, 12) === b) return y;
+    }
+    return null;
+  }
+
   function groupOfElement(dmEl, el) {
     var ELN = M.ELN, ELI = M.ELI;
     var GEN = [1, 2, 3, 4, 0], CTR = [2, 3, 4, 0, 1];
@@ -4478,6 +4712,12 @@
     var c = word.charCodeAt(word.length - 1);
     if (c < 0xAC00 || c > 0xD7A3) return word + "으로";
     return word + (((c - 0xAC00) % 28) ? "으로" : "로");
+  }
+
+  function ga(word) {
+    var c = word.charCodeAt(word.length - 1);
+    if (c < 0xAC00 || c > 0xD7A3) return word + "가";
+    return word + (((c - 0xAC00) % 28) ? "이" : "가");
   }
 
   function elementOfRelation(ch) {
@@ -4547,7 +4787,53 @@
     var who = name ? name + "님" : "내";
     var f = FORTUNE[ys.eokbu] || FORTUNE[dmEl];
 
+    /* ---------- 유형 태그 · 결론 3줄 · 금기 3가지 (도화도르 × 하이드) ---------- */
+    var dB = ch.dB, mB = ch.mB, NY = 2027;
+    var typeHan = M.SK[ch.dS] + M.BK[dB] + "형";
+    var typeOne = ELEM_ADJ[dmEl] + " " + TYPE12[dB];
+    var mGod = M.tenGod(ch.dS, M.SIDX[M.jeongGi(mB)]);
+    var mGroup = relGroup(mGod);
+    var terms = monthTerms(NY);
+    var g25 = ganzi(2025), g26 = ganzi(2026), g27 = ganzi(NY);
+    var p12 = ganzi(NY - 12), p10 = ganzi(NY - 10);
+    var p12God = M.tenGod(ch.dS, p12.s);
+    var echo60 = echoYear(g27.s, g27.b, NY);
+    var jzEcho = echoYear(6, 0, 2026);   /* 경자월 ↔ 경자년 */
+    var scEcho = echoYear(7, 1, 2027);   /* 신축월 ↔ 신축년 */
+
+    var flowHtml = FLOW.map(function (fl) {
+      var godS = M.tenGod(ch.dS, fl.s), godB = M.tenGod(ch.dS, M.SIDX[M.jeongGi(fl.b)]);
+      return '<div class="ny-step' + (fl.on ? " on" : "") + '">' +
+        '<div class="ny-step-y">' + fl.y + '<em>' + fl.gz + '</em></div>' +
+        '<p><b>' + fl.k + '</b> — ' + fl.d +
+        '<span class="st-mine">내 사주엔 ' + M.SK[fl.s] + '이 ' + godS + ' · ' + M.BK[fl.b] + '가 ' + godB + '</span></p>' +
+        '</div>';
+    }).join("");
+
+    var echoLine = '<p class="ny-echo">🕰️ <b>같은 기운이 왔던 해</b> — 12년 전 <b>' + (NY - 12) + '년 ' + p12.kr + '년</b>에 같은 미토가, 10년 전 <b>' +
+      (NY - 10) + '년 ' + p10.kr + '년</b>엔 같은 정화가 왔습니다.' +
+      (echo60 ? ' 60년 전 <b>' + echo60 + '년 ' + g27.kr + '년</b>은 아예 같은 간지입니다.' : '') +
+      '<br/>' + (NY - 12) + '년에 <b>' + p12God + '</b> 자리에서 겪은 일이 올해엔 한 단계 키워져 돌아옵니다. ' +
+      ECHO_Q[relGroup(p12God)] + '</p>';
+
     var html = "";
+
+    /* ① 요약 — 유형 태그 + 결론 3줄 + 금기 3가지 */
+    html += '<div class="ms-card ny-sum">' +
+      M.msHead("00", "올해의 결론 3줄", "도화도르 × 하이드 공식") +
+      '<div class="ny-type">' +
+      '<span class="ny-type-pill">당신은 「' + typeHan + '」</span>' +
+      '<span class="ny-type-one">' + typeOne + '</span></div>' +
+      '<p class="ny-type-meta">일간 <b>' + M.SH[ch.dS] + '(' + M.SK[ch.dS] + ') ' + dmEl + '</b> · 일지 <b>' + M.BH[dB] + '(' + M.BK[dB] + ')</b> · 월지 <b>' +
+      M.BH[mB] + '(' + M.BK[mB] + ') ' + SEASON[mB] + '</b><br/>' +
+      '월지 ' + ga(M.BK[mB]) + ' <b>' + GROUP_TRAIT[mGroup] + '</b>(' + mGod + ') — 올해 결실이 나는 자리입니다.</p>' +
+      '<p class="ms-note" style="margin-top:7px">' + TYPE12_DESC[dB] + '</p>' +
+      '<p class="ny-sec-h"><i></i>핵심 운세 문장 3개</p>' +
+      '<ol class="ny-core">' + CORE[dmEl].map(function (t) { return '<li>' + t + '</li>'; }).join("") + '</ol>' +
+      '<p class="ny-sec-h"><i></i>이것만은 피하세요</p>' +
+      '<ul class="ny-avoid">' + AVOID[dmEl].map(function (a) { return '<li><b>' + a[0] + '</b><span>' + a[1] + '</span></li>'; }).join("") + '</ul>' +
+      '</div>';
+
     html += '<div class="ms-card">' +
       M.msHead("01", "2027 정미년 총론", "丁未年 · 붉은 불 + 양의 토") +
       '<div class="kw-row">' + d.kw.map(function (k) { return '<span class="kw">' + k + '</span>'; }).join("") + '</div>' +
@@ -4563,6 +4849,14 @@
       (st.stage >= 4 ? "기운이 강한 편이라 쓰는 쪽(표현·재물·책임)으로 흘려보내는 것이 핵심입니다." : "기운이 얇은 편이라 몸과 기반을 먼저 세우고 나가는 것이 순서입니다.") + '</p>' +
       '</div>';
 
+    /* ② 3개년 흐름 — 2025 을사 → 2026 병오 → 2027 정미 */
+    html += '<div class="ms-card">' +
+      M.msHead("02", "3개년 흐름 · 을사 → 병오 → 정미", "2025 → 2027") +
+      '<p class="ms-note" style="margin:0 0 9px">두 채널 모두 한 해를 따로 보지 않고 <b>3~4년 묶음</b>으로 읽습니다. 2025년에 고른 것이 2026년 겨울에 걸러지고, 2027년에 형태를 얻는 순서입니다.</p>' +
+      '<div class="ny-flow">' + flowHtml + '</div>' +
+      echoLine +
+      '</div>';
+
     /* ❄️ 겨울 브릿지 */
     var jzS = 6, jzB = 0;   /* 경자: 庚子 */
     var scS = 7, scB = 1;   /* 신축: 辛丑 */
@@ -4572,7 +4866,7 @@
     var scRel = incomingRel(ch, scS, scB);
 
     html += '<div class="ms-card winter">' +
-      M.msHead("02", "겨울 준비 전략", "2026.12 경자월 ~ 2027.01 신축월") +
+      M.msHead("03", "겨울 준비 전략", "2026.12 경자월 ~ 2027.01 신축월") +
       '<p class="winter-lead">❄️ 정미년은 1월 1일이 아니라 <b>2027년 2월 4일 입춘</b>부터 시작합니다. 그 전 두 달, ' +
       '<b>경자월(12/7~1/4)</b>과 <b>신축월(1/5~2/3)</b>은 병오년의 강한 불기운을 물로 가라앉히고, 올해 만든 결실을 금(金)에서 수(水)로 넘기는 브릿지 구간입니다.</p>' +
       '<div class="winter-two">' +
@@ -4585,6 +4879,7 @@
       '<p>천간 신금이 <b>' + ro(scGod) + '</b>, 지지 축토가 <b>' + ro(scBr) + '</b> 들어옵니다. ' +
       (scRel.length ? scRel.slice(0, 2).join(", ") + "의 관계가 생깁니다." : "합충이 크지 않아 정리와 준비에 쓰기 좋은 달입니다.") + '</p></div>' +
       '</div>' +
+      (jzEcho && scEcho ? '<p class="ny-echo">🕰️ <b>경자월은 ' + jzEcho + '년 경자년, 신축월은 ' + scEcho + '년 신축년</b>과 같은 글자입니다. 그해 12월·1월에 겪은 일이 이번 겨울에 압축되어 돌아옵니다 — 그때 무엇을 남겼는지 떠올려 보세요.</p>' : '') +
       '<div class="res-block" style="background:var(--surface-tint)">' +
       '<h4>🧊 이번 겨울에 해야 할 세 가지</h4>' +
       '<p>① <b>확장 멈추기</b> — 동지(일양생) 전후로 무리한 투자·보증·동업 제안은 정중히 미루세요. 지금 벌이기보다 지키는 달입니다.<br/>' +
@@ -4601,13 +4896,15 @@
     var paid = document.getElementById("paidContent");
     if (paid) {
       var goodMonths = [], badMonths = [];
-      var rows = MONTHS.map(function (m) {
+      var rows = MONTHS.map(function (m, mi) {
         var g2 = groupOfElement(dmEl, m[2]);
         var tag = "";
         if (m[2] === ys.eokbu) { tag = "좋은 달"; goodMonths.push(m[0]); }
         else if (m[2] === ys.johu) { tag = "좋은 달"; goodMonths.push(m[0]); }
         else if (g2 === "관성") { tag = "주의"; badMonths.push(m[0]); }
-        return '<div class="month-row"><span class="mr-m">' + m[0] + '</span><span class="mr-g">' + m[1] + '</span>' +
+        var tm = terms[mi + 1] || null;
+        return '<div class="month-row"><span class="mr-m">' + m[0] + '</span>' +
+          '<span class="mr-g">' + m[1] + (tm ? '<i class="mr-d">' + tm.md + ' ' + tm.jeol + '</i>' : '') + '</span>' +
           '<span class="mr-t">' + TAGS[g2][0] + '</span>' + (tag ? '<span class="mr-tag ' + (tag === "좋은 달" ? "good" : "bad") + '">' + tag + '</span>' : "") + '</div>';
       }).join("");
 
@@ -4616,7 +4913,8 @@
         '<div class="res-block"><h4>💼 직장 · 사업 · 학업운</h4><p>' + d.work + '</p></div>' +
         '<div class="res-block"><h4>💘 애정 · 대인운</h4><p>' + d.love + '</p></div>' +
         '<div class="res-block"><h4>🩺 건강운</h4><p>' + d.health + '</p></div>' +
-        '<div class="res-block"><h4>📅 1~12월 월별 운세</h4>' + rows +
+        '<div class="res-block"><h4>📅 1~12월 월별 운세 · 절입일 기준</h4>' +
+        '<p style="margin:-2px 0 8px;font-size:10.5px;line-height:1.55;color:var(--ink-soft)">달은 양력 1일이 아니라 <b>절입일</b>에 바뀝니다. 정미년은 <b>2027년 2월 4일 10시 46분 입춘</b>에 열리고, 2027년 1월 1일~2월 3일은 아직 병오년 말입니다. 작은 날짜가 그 달의 문이 열리는 절입일이고, <b>1월(계축)</b>은 이듬해 1월입니다. (한국천문연구원 2027·2028 절기 기준)</p>' + rows +
         '<p style="margin-top:8px">특히 좋은 달: <b>' + (goodMonths.join(", ") || "6월 · 10월") + '</b> / 조심할 달: <b>' + (badMonths.join(", ") || "해당 없음") + '</b></p></div>' +
         '<div class="res-block"><h4>🍀 신비운 처방전</h4>' +
         '<p><b>행운의 색</b> ' + f.color + ' &nbsp;·&nbsp; <b>행운의 숫자</b> ' + f.num + ' &nbsp;·&nbsp; <b>행운의 방향</b> ' + f.dir + '<br/>' +
